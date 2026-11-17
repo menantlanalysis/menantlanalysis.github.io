@@ -131,6 +131,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     stae.charts.renderTimeSeries("country-chart", aggregated, allEvents,
         `Total Nighttime Luminosity: ${country.displayName}`);
 
+    // --- Methodology / data note ---
+    if (country.data_note) {
+        const chartEl = document.getElementById("country-chart");
+        if (chartEl && !document.getElementById("country-data-note")) {
+            const note = document.createElement("p");
+            note.id = "country-data-note";
+            note.className = "data-note";
+            note.style.cssText = "font-size:0.85rem;opacity:0.8;margin:0.5rem 0 1rem;padding:0.6rem 0.8rem;border-left:3px solid #f5b942;";
+            note.textContent = country.data_note;
+            chartEl.insertAdjacentElement("afterend", note);
+        }
+    }
+
     // --- Stat boxes ---
     function setStat(id, value) {
         const el = document.getElementById(id);

@@ -81,12 +81,22 @@ stae.data = (() => {
     }
 
     function aggregateCountryData(allMuniData) {
-        const allDates = [
-            ...new Set(Object.values(allMuniData).flat().map(d => d.date))
+        // Governorates flagged in_total = 0 (not yet reprocessed with the
+        // background-subtracted method) are shown on their own but kept out
+        // of the national total so the total uses one consistent method.
+        const muniArrays = Object.values(allMuniData)
+            .filter(m => m.length > 0 && m[0].in_total !== 0);
+        let allDates = [
+            ...new Set(muniArrays.flat().map(d => d.date))
         ].sort();
+        // For background-subtracted series, start the total once every included
+        // governorate has data, so early partial sums don't look like a drop.
+        if (muniArrays.some(m => m[0].method === "bgsub_v1")) {
+            const start = muniArrays.map(m => m[0].date).sort().pop();
+            allDates = allDates.filter(d => d >= start);
+        }
 
         const aggregated = allDates.map(date => ({ date, luminosity: 0 }));
-        const muniArrays = Object.values(allMuniData);
 
         for (const muniData of muniArrays) {
             if (muniData.length === 0) continue;

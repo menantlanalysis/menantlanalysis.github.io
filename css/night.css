@@ -413,3 +413,185 @@ details.data-note p { margin: 0.6rem 0 0; padding: 0.6rem 0.9rem; border-left: 2
 
 /* districts without population figures */
 #dtable.dt-nopop th:nth-child(4), #dtable.dt-nopop td:nth-child(4) { display: none; }
+
+/* ============================================================
+   Mobile UX (phone-width): contain the 3D view, keep HUD readable,
+   no horizontal page overflow, subnav can be swiped.
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Don't set overflow-x on html/body: a non-visible overflow-x forces
+       overflow-y to auto and makes body the scroller, which breaks sticky
+       subnav and .reveal IntersectionObserver (charts stayed at opacity 0). */
+    img, video { max-width: 100%; }
+    .modebar, .modebar-container { display: none !important; }
+
+    /* Title sits on a solid surface so 3D columns / hero image can't show through */
+    .country-stage, .stage-hero { overflow: hidden; background: var(--color-bg); }
+    .country-stage__title, .stage-hero__title {
+        position: relative; z-index: 4;
+        background: var(--color-bg);
+        max-width: none;
+    }
+    .country-stage .hero__bg { display: none; }
+
+    /* 3D scape: clipped stage, chips + legend live outside the canvas */
+    .scape, .stage-hero .scape, .country-stage .scape {
+        display: grid;
+        grid-template-areas:
+            "stage"
+            "chips"
+            "places"
+            "legend"
+            "note"
+            "bottom";
+        grid-template-rows: auto auto auto auto auto auto;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: hidden;
+        isolation: isolate;
+        background: #070b18;
+    }
+    .scape__stage {
+        grid-area: stage;
+        position: relative !important;
+        inset: auto !important;
+        height: min(48vh, 380px);
+        min-height: 260px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    .scape__hud { position: relative; inset: auto; display: contents; z-index: 2; }
+    .scape__top {
+        grid-area: stage;
+        align-self: start;
+        position: relative !important;
+        top: auto !important; right: auto !important; left: auto !important;
+        max-width: none !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        gap: 6px !important;
+        padding: 8px 10px 18px;
+        background: linear-gradient(180deg, rgba(7,11,24,0.94) 0%, rgba(7,11,24,0.78) 62%, transparent 100%);
+        z-index: 3;
+        pointer-events: none;
+    }
+    .scape__top > * { pointer-events: auto; flex: 0 0 auto; }
+    .scape__menu { position: relative !important; }
+    .scape__pop { left: auto; right: 0; width: min(270px, calc(100vw - 24px)); z-index: 6; }
+    .seg button { padding: 0.35rem 0.62rem !important; font-size: 0.72rem; }
+    .gear-l { display: none; }
+    .scape__chips, .scape__places, .scape__legend, .scape__note, .scape__bottom {
+        position: relative !important;
+        left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
+        max-width: none !important;
+    }
+    .scape__chips, .scape__places { position: relative !important; }
+    .scape__chips {
+        grid-area: chips;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 8px 2.2rem 0 10px;
+        gap: 6px;
+        background: #070b18;
+    }
+    .scape__places {
+        grid-area: places;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 8px 2.2rem 8px 10px;
+        gap: 6px;
+        background: #070b18;
+    }
+    .scape::after {
+        content: "";
+        grid-area: chips;
+        justify-self: end;
+        width: 2rem;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, #070b18);
+        z-index: 2;
+    }
+    .scape__places button, .scape__places span, .scape__chips button { flex: 0 0 auto; }
+    .scape__legend {
+        grid-area: legend;
+        padding: 0 12px 8px;
+        background: #070b18;
+        align-items: flex-start;
+        text-align: left;
+        max-width: none;
+    }
+    .scape__legend .lg-bar { display: none; }
+    .scape__note {
+        grid-area: note;
+        display: block;
+        padding: 0 12px 8px;
+        background: #070b18;
+        max-width: none;
+        white-space: normal;
+    }
+    .scape__bottom {
+        grid-area: bottom;
+        margin: 0;
+        padding: 8px 12px 12px;
+        border-radius: 0;
+        background: #070b18;
+        border: 0;
+        border-top: 1px solid var(--color-border);
+        backdrop-filter: none;
+        gap: 10px;
+    }
+    .scape__info {
+        grid-area: stage;
+        align-self: start;
+        justify-self: end;
+        position: relative;
+        top: auto; right: auto;
+        margin: 52px 10px 0 0;
+        width: min(200px, 58%);
+        z-index: 3;
+        background: rgba(8,12,26,0.94);
+    }
+    .scape__tip { z-index: 4; }
+    .scape__fallback { grid-area: stage; position: relative; }
+
+    /* Subnav: swipe sideways, fade on the trailing edge so tabs don't look chopped */
+    .subnav { overflow: hidden; }
+    .subnav__inner {
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        gap: 1.1rem;
+        padding: 0 2.4rem 0 1.1rem;
+    }
+    .subnav__inner::-webkit-scrollbar { display: none; }
+    .subnav a { font-size: 0.78rem; }
+    .subnav::after {
+        content: "";
+        position: absolute;
+        right: 0; top: 0; bottom: 0;
+        width: 2rem;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(6,9,20,0.98));
+    }
+
+    /* Stat cards wrap cleanly; long labels don't force a horizontal scroll */
+    .stat-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .stat-box { min-width: 0 !important; padding: 0.85rem 0.6rem; overflow-wrap: anywhere; }
+    .stat-box__label { white-space: normal; letter-spacing: 0.04em; line-height: 1.35; }
+
+    /* Tables and wide figures stay inside the viewport */
+    .ztable-wrap, .dt-scroll, .ctable-wrap { max-width: 100%; overflow-x: auto; }
+    .hero-tiles { gap: 8px; }
+    .tile { min-width: 0; flex: 1 1 calc(33% - 8px); }
+}
+@media (max-width: 360px) {
+    .stat-row { grid-template-columns: 1fr !important; }
+    .scape__stage { height: min(48vh, 360px); min-height: 240px; }
+}

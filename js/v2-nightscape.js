@@ -71,7 +71,9 @@ function mount(root, opts) {
     // ---------- projection ----------
     const lon0 = 36, lat0 = 27, cosl = Math.cos(lat0 * Math.PI / 180), K = 2.2;
     const P = (lon, lat) => [(lon - lon0) * cosl * K, (lat - lat0) * K];
-    const HL = focus ? 7 : 17, HC = focus ? 7 : 13;      // max heights: light, change
+    const small = () => (stage.clientWidth || window.innerWidth || 800) < 768;
+    const lightH = () => small() ? (focus ? 3.4 : 8) : (focus ? 7 : 17);
+    const changeH = () => small() ? (focus ? 3.4 : 6.5) : (focus ? 7 : 13);
 
     // ---------- stats for scales ----------
     const dens = [];
@@ -171,6 +173,7 @@ function mount(root, opts) {
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     controls.autoRotate = !reduceMotion && !focus;
     const DIR = new THREE.Vector3(-0.18, 0.6, 0.78).normalize();
+    const DIR_MOBILE = new THREE.Vector3(-0.1, 0.84, 0.53).normalize();
     function bboxOf(cs) {
         let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
         for (const k of cs) for (const g of byCountry[k] || []) for (const poly of g.polys) for (const [lo, la] of poly[0]) {
@@ -179,14 +182,17 @@ function mount(root, opts) {
         return { cx: (a + b) / 2, cz: (c + d) / 2, r: Math.max(8, Math.hypot(b - a, d - c) / 2) };
     }
     function viewFor(cs) {
-        const bb = bboxOf(cs), aspect = camera.aspect || 1.6;
+        const bb = bboxOf(cs), aspect = camera.aspect || 1.6, mobile = small();
         const fitV = bb.r / Math.tan(camera.fov * Math.PI / 360), fitH = bb.r / (Math.tan(camera.fov * Math.PI / 360) * aspect);
-        return { target: new THREE.Vector3(bb.cx, 2, bb.cz), dist: Math.min(380, Math.max(cs.length === 1 ? 18 : 40, Math.max(fitV * (focus ? 1.1 : 0.78), fitH * (cs.length === 1 ? (aspect < 1 ? 1.1 : focus ? 1.12 : 0.9) : (aspect < 1 ? 0.95 : 0.7))))) };
+        const kV = mobile ? (cs.length === 1 ? 1.12 : 1.05) : (focus ? 1.1 : 0.78);
+        const kH = mobile ? (cs.length === 1 ? 1.08 : 1.0) : (cs.length === 1 ? (aspect < 1 ? 1.1 : focus ? 1.12 : 0.9) : (aspect < 1 ? 0.95 : 0.7));
+        return { target: new THREE.Vector3(bb.cx, mobile ? 1.1 : 2, bb.cz), dist: Math.min(380, Math.max(cs.length === 1 ? (mobile ? 16 : 18) : 40, Math.max(fitV * kV, fitH * kH))) };
     }
     let tween = null, selectedCountry = focus, selectedGov = null, hover = null;
     function flyTo(cs, instant) {
-        const v = viewFor(cs), dir = instant ? DIR.clone() : camera.position.clone().sub(controls.target).normalize();
-        if (cs.length === 1) dir.lerp(new THREE.Vector3(-0.1, 0.72, 0.68).normalize(), 0.5).normalize();
+        const v = viewFor(cs), mobile = small();
+        const dir = instant ? (mobile ? DIR_MOBILE : DIR).clone() : camera.position.clone().sub(controls.target).normalize();
+        if (cs.length === 1) dir.lerp(new THREE.Vector3(-0.1, mobile ? 0.88 : 0.72, mobile ? 0.48 : 0.68).normalize(), mobile ? 0.7 : 0.5).normalize();
         const toPos = v.target.clone().add(dir.multiplyScalar(v.dist));
         if (instant) { camera.position.copy(toPos); controls.target.copy(v.target); controls.update(); return; }
         tween = { t0: performance.now(), dur: 1400, fp: camera.position.clone(), ft: controls.target.clone(), tp: toPos, tt: v.target };
@@ -213,12 +219,12 @@ function mount(root, opts) {
             if (usesHex(g.c)) { o.tgt = 0.05; o.tcol = PLATE.clone(); continue; }
             const dim = !focus && selectedCountry && g.c !== selectedCountry;
             if (mode === "light") {
-                const t = lNorm(g.d[m]); o.tgt = 0.4 + HL * t; o.tcol = magma(0.06 + 0.94 * Math.pow(t, 0.9));
+                const t = lNorm(g.d[m]); o.tgt = 0.4 + lightH() * t; o.tcol = magma(0.06 + 0.94 * Math.pow(t, 0.9));
             } else {
                 let y, cc;
                 if (mode === "change") { y = yoy(g, m); cc = cChange(y); }
                 else { g.base = g.base != null ? g.base : g.v.slice(0, 12).reduce((a, b) => a + b, 0) / 12; y = g.base > 1e-6 ? g.v[m] / g.base - 1 : null; cc = cChangeCap(y, 4); }
-                cc *= clamp01(Math.log1p(g.d[m] / d0) / Math.log1p(2)); o.tgt = cc * HC || 0.05;
+                cc *= clamp01(Math.log1p(g.d[m] / d0) / Math.log1p(2)); o.tgt = cc * changeH() || 0.05;
                 const k = Math.pow(Math.abs(cc), 0.7); o.tcol = NEUTRAL.clone().lerp(cc >= 0 ? UP : DOWN, y == null ? 0 : 0.25 + 0.75 * k);
             }
             if (dim) { o.tgt = o.tgt > 0 ? o.tgt * 0.2 + 0.05 : o.tgt * 0.2; o.tcol.lerp(PLATE, 0.45); }
@@ -558,7 +564,7 @@ function mount(root, opts) {
     // ---------- loop ----------
     function resize() {
         const w = stage.clientWidth || 800, h = stage.clientHeight || 500;
-        renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 600 ? 50 : 38;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 600 ? (focus ? 44 : 48) : 38;
         applyVO(true); dirty = true;
         if (!resize.done) { resize.done = true; flyTo(focus ? [focus] : ORDER, true); }
     }

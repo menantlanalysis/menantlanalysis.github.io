@@ -160,8 +160,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     Plotly.newPlot($("flare-series"), [
         { x: rows.map(r => r.date), y: rows.map(r => r.luminosity), mode: "markers", name: "All light", marker: { color: "rgba(180,190,215,0.7)", size: 6 } },
         { x: rows.map(r => r.date), y: rows.map(r => r.luminosity_flarefree), mode: "markers", name: "Flares removed", marker: { color: "#8ecbff", size: 7 } }
-    ], { font: FONT, height: 400, title: { text: `${Z.cap(country)}: nightly light, ${rows.length} nights clear over at least half the country`, font: { size: isMobile() ? 14 : 17 }, x: 0.5 },
-        yaxis: { rangemode: "tozero" }, xaxis: { type: "date" }, margin: { l: 60, r: 10, t: 50, b: 80 }, legend: { orientation: "h", y: -0.16, x: 0.5, xanchor: "center" } },
-        { displayModeBar: false, responsive: true });
+    ], { font: FONT, height: isMobile() ? 360 : 400,
+        title: { text: isMobile() ? `${Z.cap(country)} · ${rows.length} clear nights` : `${Z.cap(country)}: nightly light, ${rows.length} nights clear over at least half the country`,
+            font: { size: isMobile() ? 13 : 17 }, x: 0.5, xanchor: "center" },
+        yaxis: { rangemode: "tozero" }, xaxis: { type: "date" },
+        margin: isMobile() ? { l: 42, r: 8, t: 44, b: 96 } : { l: 60, r: 10, t: 50, b: 80 },
+        legend: { orientation: "h", y: -0.18, x: 0.5, xanchor: "center" } },
+        { displayModeBar: false, responsive: true, displaylogo: false });
     observeReveal();
 });

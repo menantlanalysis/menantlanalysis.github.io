@@ -134,7 +134,8 @@ export class HexLayer {
         tile.aH0.needsUpdate = tile.aH1.needsUpdate = tile.aC0.needsUpdate = tile.aC1.needsUpdate = true;
         tile.mat.uniforms.uT.value = instant ? 1 : 0; if (instant) { tile.aH0.array.set(tile.aH1.array); tile.aC0.array.set(tile.aC1.array); }
         this.uni.uMode.value = mode === "light" ? 0 : 1;
-        tile.mat.uniforms.uHmax.value = (mode === "light" ? HMAX.light : HMAX.change)[tile.res];
+        const hs = (typeof window !== "undefined" && window.innerWidth < 768) ? 0.58 : 1;
+        tile.mat.uniforms.uHmax.value = (mode === "light" ? HMAX.light : HMAX.change)[tile.res] * hs;
     }
     computeBase(tile) { const b = new Float32Array(tile.n); for (let i = 0; i < tile.n; i++) b[i] = this.baseline(tile, i); return b; }
     // ------------------------------------------------------------------ picking
@@ -147,7 +148,7 @@ export class HexLayer {
         const i = tile.map.get((q + 32768) * 65536 + (r + 32768)); return i == null ? -1 : i;
     }
     height(tile, i) {
-        const mode = tile.mode || "light", hm = (mode === "light" ? HMAX.light : HMAX.change)[tile.res];
+        const mode = tile.mode || "light", hs = (typeof window !== "undefined" && window.innerWidth < 768) ? 0.58 : 1, hm = (mode === "light" ? HMAX.light : HMAX.change)[tile.res] * hs;
         return mode === "light" ? 0.015 + tile.hNow[i] * hm : tile.hNow[i] * hm;
     }
     pick(origin, dir) {

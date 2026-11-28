@@ -184,19 +184,22 @@ stae.map = (() => {
             walkCoords(feature.geometry.coordinates);
         });
 
+        const isMobile = window.innerWidth < 768;
+        const plotH = isMobile ? 440 : 550;
+        const titleH = title ? (isMobile ? 36 : 60) : 0;
+        const barH = isMobile ? 64 : 0;
         const centerLon = (minLon + maxLon) / 2;
         const centerLat = (Math.atan(Math.sinh((Math.log(Math.tan(Math.PI / 4 + maxLat * Math.PI / 360)) + Math.log(Math.tan(Math.PI / 4 + minLat * Math.PI / 360))) / 2)) * 180) / Math.PI;
         const span = Math.max(maxLon - minLon, maxLat - minLat);
-        // Fit the country to the container (web-mercator: 512 px tiles) with a little padding
-        const mapW = Math.max(el.clientWidth || 800, 320), mapH = 550 - (title ? 60 : 0);
+        // Fit the selected country to the visible map pane (web-mercator: 512 px tiles)
+        const mapW = Math.max(el.clientWidth || 0, 280), mapH = Math.max(plotH - titleH - barH, 200);
         const lonSpan = Math.max(maxLon - minLon, 0.2), latSpan = Math.max(maxLat - minLat, 0.2);
         const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
         const latFrac = Math.max((mercY(maxLat) - mercY(minLat)) / (2 * Math.PI), 1e-4);
+        const pad = isMobile ? 0.15 : 0.25;   // less padding on a narrow phone, so the country fills the frame
         const zoom = Math.max(1.5, Math.min(9, Math.min(
             Math.log2(mapW / 512 / (lonSpan / 360)),
-            Math.log2(mapH / 512 / latFrac)) - 0.25));
-
-        const isMobile = window.innerWidth < 768;
+            Math.log2(mapH / 512 / latFrac)) - pad));
         const choropleth = {
             type: "choroplethmap",
             geojson: geojson,
@@ -219,30 +222,47 @@ stae.map = (() => {
 
         if (isMobile) {
             choropleth.colorbar = {
-                title: { text: "Change vs last year (%)" },
                 orientation: "h",
-                y: 1, yanchor: "bottom",
+                thickness: 12,
+                thicknessmode: "pixels",
+                len: 0.78,
+                lenmode: "fraction",
                 x: 0.5, xanchor: "center",
-                len: 0.9, lenmode: "fraction"
+                y: -0.02, yanchor: "top",
+                title: { text: "Change vs last year (%)", side: "bottom", font: { size: 11, family: "Space Grotesk, Inter, sans-serif" } },
+                tickfont: { size: 10 },
+                tickangle: 0,
+                outlinewidth: 0
             };
         }
 
         const countryDone = Plotly.newPlot(el, [choropleth], {
-            title: title ? { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: 18 }, x: 0.5 } : undefined,
-            height: 550,
+            title: title ? { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: isMobile ? 14 : 18 }, x: 0.5, xanchor: "center" } : undefined,
+            height: plotH,
             autosize: true,
             map: {
                 style: "dark",
                 center: { lon: centerLon, lat: centerLat },
                 zoom: zoom
             },
-            margin: { l: 0, r: 0, t: title ? 60 : 0, b: 0 },
+            margin: isMobile ? { l: 8, r: 8, t: title ? 40 : 8, b: 72 } : { l: 0, r: 0, t: title ? 60 : 0, b: 0 },
             paper_bgcolor: "rgba(0,0,0,0)"
         }, { responsive: true, displayModeBar: false });
 
+        const fitCountry = () => {
+            try {
+                const sub = el._fullLayout && (el._fullLayout.map || el._fullLayout.mapbox);
+                const ml = sub && sub._subplot && (sub._subplot.map || sub._subplot.mapgl || sub._subplot.view);
+                if (ml && typeof ml.fitBounds === "function") {
+                    ml.fitBounds([[minLon, minLat], [maxLon, maxLat]], { padding: isMobile ? 36 : 48, duration: 0, maxZoom: 8 });
+                }
+            } catch (e) { /* keep computed center/zoom */ }
+        };
+        countryDone.then(fitCountry).catch(() => {});
+
         // Industrial-area overlay (js/v2-zones.js), if loaded
         if (stae.zones && stae.zones.decorateCountryMap) {
-            countryDone.then(() => stae.zones.decorateCountryMap(el)).catch(() => {});
+            countryDone.then(() => stae.zones.decorateCountryMap(el)).then(fitCountry).catch(() => {});
         }
 
         // Hide maplibre controls

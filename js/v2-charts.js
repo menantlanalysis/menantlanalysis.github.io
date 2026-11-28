@@ -78,7 +78,7 @@ stae.charts = (() => {
                 marker: { color: "rgba(142, 203, 255, 0.18)" }
             }
         ], {
-            title: { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: isMobile ? 14 : 18 }, x: 0.5 },
+            title: { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: isMobile ? 13 : 18 }, x: 0.5, xanchor: "center", y: 0.98, yanchor: "top", pad: { t: 2, b: 8 } },
             xaxis: {
                 title: isMobile ? undefined : "Date",
                 rangeslider: { visible: true },
@@ -90,12 +90,12 @@ stae.charts = (() => {
             annotations: opts.gapNotes || [],
             showlegend: !isMobile,
             legend: { x: 1, xanchor: "right", y: 1 },
-            margin: isMobile ? { l: 35, r: 10, t: 40, b: 30 } : { l: 60, r: 20, t: 60, b: 50 },
+            margin: isMobile ? { l: 38, r: 10, t: 52, b: 32 } : { l: 60, r: 20, t: 60, b: 50 },
             dragmode: "pan",
             paper_bgcolor: "rgba(0,0,0,0)",
             plot_bgcolor: "rgba(0,0,0,0)",
             font: { family: "Space Grotesk, Inter, sans-serif" }
-        }, { responsive: true });
+        }, { responsive: true, displayModeBar: !isMobile, displaylogo: false });
 
         // Adaptive bar aggregation: monthly when zoomed in, quarterly when zoomed out
         const barTraceIndex = 2;

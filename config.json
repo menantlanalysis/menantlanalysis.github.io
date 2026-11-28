@@ -1,1023 +1,1244 @@
 {
-    "countries": {
-        "syria": {
-            "displayName": "Syria",
-            "monthly": [
-                {
-                    "month": "2025-10",
-                    "path": "images/syria/monthly/2025-10.jpeg"
-                },
-                {
-                    "month": "2025-11",
-                    "path": "images/syria/monthly/2025-11.jpeg"
-                },
-                {
-                    "month": "2025-12",
-                    "path": "images/syria/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/syria/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-02",
-                    "path": "images/syria/monthly/2026-02.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/syria/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/syria/monthly/2026-04.jpeg"
-                },
-                {
-                    "month": "2026-05",
-                    "path": "images/syria/monthly/2026-05.jpeg"
-                },
-                {
-                    "month": "2026-06",
-                    "path": "images/syria/monthly/2026-06.jpeg"
-                },
-                {
-                    "month": "2026-07",
-                    "path": "images/syria/monthly/2026-07.jpeg"
-                },
-                {
-                    "month": "2026-08",
-                    "path": "images/syria/monthly/2026-08.jpeg"
-                },
-                {
-                    "month": "2026-09",
-                    "path": "images/syria/monthly/2026-09.jpeg"
-                },
-                {
-                    "month": "2026-10",
-                    "path": "images/syria/monthly/2026-10.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-10",
-                    "path": "images/syria/monthly/2025-10.jpeg"
-                },
-                "latest": {
-                    "date": "2026-10",
-                    "path": "images/syria/monthly/2026-10.jpeg"
-                }
-            },
-            "diff": "images/syria/diff.jpeg",
-            "map": "maps/syria.json",
-            "municipalities": {
-                "homs_(hims)": {
-                    "csv": "tables/syria/homs_(hims)/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/homs_(hims)/data_raw.csv"
-                },
-                "tartus": {
-                    "csv": "tables/syria/tartus/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/tartus/data_raw.csv"
-                },
-                "rif_dimashq": {
-                    "csv": "tables/syria/rif_dimashq/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/rif_dimashq/data_raw.csv"
-                },
-                "hasaka_(al_haksa)": {
-                    "csv": "tables/syria/hasaka_(al_haksa)/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/hasaka_(al_haksa)/data_raw.csv"
-                },
-                "ar_raqqah": {
-                    "csv": "tables/syria/ar_raqqah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/ar_raqqah/data_raw.csv"
-                },
-                "aleppo": {
-                    "csv": "tables/syria/aleppo/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/aleppo/data_raw.csv"
-                },
-                "idlib": {
-                    "csv": "tables/syria/idlib/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/idlib/data_raw.csv"
-                },
-                "lattakia": {
-                    "csv": "tables/syria/lattakia/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/lattakia/data_raw.csv"
-                },
-                "as_suwayda'": {
-                    "csv": "tables/syria/as_suwayda'/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/as_suwayda'/data_raw.csv"
-                },
-                "dar`a": {
-                    "csv": "tables/syria/dar`a/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/dar`a/data_raw.csv"
-                },
-                "dayr_az_zawr": {
-                    "csv": "tables/syria/dayr_az_zawr/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/dayr_az_zawr/data_raw.csv"
-                },
-                "quneitra": {
-                    "csv": "tables/syria/quneitra/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/quneitra/data_raw.csv"
-                },
-                "hamah": {
-                    "csv": "tables/syria/hamah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/hamah/data_raw.csv"
-                },
-                "damascus": {
-                    "csv": "tables/syria/damascus/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/syria/damascus/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+  "countries": {
+    "syria": {
+      "displayName": "Syria",
+      "monthly": [
+        {
+          "month": "2025-10",
+          "path": "images/syria/monthly/2025-10.jpeg"
         },
-        "lebanon": {
-            "displayName": "Lebanon",
-            "monthly": [
-                {
-                    "month": "2025-12",
-                    "path": "images/lebanon/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/lebanon/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/lebanon/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/lebanon/monthly/2026-04.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-12",
-                    "path": "images/lebanon/monthly/2025-12.jpeg"
-                },
-                "latest": {
-                    "date": "2026-04",
-                    "path": "images/lebanon/monthly/2026-04.jpeg"
-                }
-            },
-            "diff": "images/lebanon/diff.jpeg",
-            "map": "maps/lebanon.json",
-            "municipalities": {
-                "north": {
-                    "csv": "tables/lebanon/north/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/north/data_raw.csv"
-                },
-                "baalbek-el_hermel": {
-                    "csv": "tables/lebanon/baalbek-el_hermel/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/baalbek-el_hermel/data_raw.csv"
-                },
-                "mount_lebanon": {
-                    "csv": "tables/lebanon/mount_lebanon/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/mount_lebanon/data_raw.csv"
-                },
-                "south": {
-                    "csv": "tables/lebanon/south/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/south/data_raw.csv"
-                },
-                "el_nabatieh": {
-                    "csv": "tables/lebanon/el_nabatieh/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/el_nabatieh/data_raw.csv"
-                },
-                "akkar": {
-                    "csv": "tables/lebanon/akkar/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/akkar/data_raw.csv"
-                },
-                "bekaa": {
-                    "csv": "tables/lebanon/bekaa/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/bekaa/data_raw.csv"
-                },
-                "beirut": {
-                    "csv": "tables/lebanon/beirut/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/lebanon/beirut/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+        {
+          "month": "2025-11",
+          "path": "images/syria/monthly/2025-11.jpeg"
         },
-        "yemen": {
-            "displayName": "Yemen",
-            "monthly": [
-                {
-                    "month": "2025-10",
-                    "path": "images/yemen/monthly/2025-10.jpeg"
-                },
-                {
-                    "month": "2025-11",
-                    "path": "images/yemen/monthly/2025-11.jpeg"
-                },
-                {
-                    "month": "2025-12",
-                    "path": "images/yemen/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/yemen/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-02",
-                    "path": "images/yemen/monthly/2026-02.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/yemen/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/yemen/monthly/2026-04.jpeg"
-                },
-                {
-                    "month": "2026-05",
-                    "path": "images/yemen/monthly/2026-05.jpeg"
-                },
-                {
-                    "month": "2026-06",
-                    "path": "images/yemen/monthly/2026-06.jpeg"
-                },
-                {
-                    "month": "2026-07",
-                    "path": "images/yemen/monthly/2026-07.jpeg"
-                },
-                {
-                    "month": "2026-08",
-                    "path": "images/yemen/monthly/2026-08.jpeg"
-                },
-                {
-                    "month": "2026-09",
-                    "path": "images/yemen/monthly/2026-09.jpeg"
-                },
-                {
-                    "month": "2026-10",
-                    "path": "images/yemen/monthly/2026-10.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-10",
-                    "path": "images/yemen/monthly/2025-10.jpeg"
-                },
-                "latest": {
-                    "date": "2026-10",
-                    "path": "images/yemen/monthly/2026-10.jpeg"
-                }
-            },
-            "diff": "images/yemen/diff.jpeg",
-            "map": "maps/yemen.json",
-            "municipalities": {
-                "ibb": {
-                    "csv": "tables/yemen/ibb/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/ibb/data_raw.csv"
-                },
-                "abyan": {
-                    "csv": "tables/yemen/abyan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/abyan/data_raw.csv"
-                },
-                "sana'a_city": {
-                    "csv": "tables/yemen/sana'a_city/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/sana'a_city/data_raw.csv"
-                },
-                "al_bayda": {
-                    "csv": "tables/yemen/al_bayda/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/al_bayda/data_raw.csv"
-                },
-                "ta'iz": {
-                    "csv": "tables/yemen/ta'iz/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/ta'iz/data_raw.csv"
-                },
-                "al_jawf": {
-                    "csv": "tables/yemen/al_jawf/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/al_jawf/data_raw.csv"
-                },
-                "hajjah": {
-                    "csv": "tables/yemen/hajjah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/hajjah/data_raw.csv"
-                },
-                "al_hodeidah": {
-                    "csv": "tables/yemen/al_hodeidah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/al_hodeidah/data_raw.csv"
-                },
-                "hadramawt": {
-                    "csv": "tables/yemen/hadramawt/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/hadramawt/data_raw.csv"
-                },
-                "dhamar": {
-                    "csv": "tables/yemen/dhamar/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/dhamar/data_raw.csv"
-                },
-                "shabwah": {
-                    "csv": "tables/yemen/shabwah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/shabwah/data_raw.csv"
-                },
-                "sa'dah": {
-                    "csv": "tables/yemen/sa'dah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/sa'dah/data_raw.csv"
-                },
-                "sana'a": {
-                    "csv": "tables/yemen/sana'a/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/sana'a/data_raw.csv"
-                },
-                "aden": {
-                    "csv": "tables/yemen/aden/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/aden/data_raw.csv"
-                },
-                "lahj": {
-                    "csv": "tables/yemen/lahj/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/lahj/data_raw.csv"
-                },
-                "ma'rib": {
-                    "csv": "tables/yemen/ma'rib/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/ma'rib/data_raw.csv"
-                },
-                "al_mahwit": {
-                    "csv": "tables/yemen/al_mahwit/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/al_mahwit/data_raw.csv"
-                },
-                "al_maharah": {
-                    "csv": "tables/yemen/al_maharah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/al_maharah/data_raw.csv"
-                },
-                "amran": {
-                    "csv": "tables/yemen/amran/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/amran/data_raw.csv"
-                },
-                "ad_dali'": {
-                    "csv": "tables/yemen/ad_dali'/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/ad_dali'/data_raw.csv"
-                },
-                "raymah": {
-                    "csv": "tables/yemen/raymah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/raymah/data_raw.csv"
-                },
-                "socotra": {
-                    "csv": "tables/yemen/socotra/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/yemen/socotra/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+        {
+          "month": "2025-12",
+          "path": "images/syria/monthly/2025-12.jpeg"
         },
-        "libya": {
-            "displayName": "Libya",
-            "monthly": [
-                {
-                    "month": "2025-10",
-                    "path": "images/libya/monthly/2025-10.jpeg"
-                },
-                {
-                    "month": "2025-11",
-                    "path": "images/libya/monthly/2025-11.jpeg"
-                },
-                {
-                    "month": "2025-12",
-                    "path": "images/libya/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/libya/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-02",
-                    "path": "images/libya/monthly/2026-02.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/libya/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/libya/monthly/2026-04.jpeg"
-                },
-                {
-                    "month": "2026-05",
-                    "path": "images/libya/monthly/2026-05.jpeg"
-                },
-                {
-                    "month": "2026-06",
-                    "path": "images/libya/monthly/2026-06.jpeg"
-                },
-                {
-                    "month": "2026-08",
-                    "path": "images/libya/monthly/2026-08.jpeg"
-                },
-                {
-                    "month": "2026-09",
-                    "path": "images/libya/monthly/2026-09.jpeg"
-                },
-                {
-                    "month": "2026-10",
-                    "path": "images/libya/monthly/2026-10.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-10",
-                    "path": "images/libya/monthly/2025-10.jpeg"
-                },
-                "latest": {
-                    "date": "2026-10",
-                    "path": "images/libya/monthly/2026-10.jpeg"
-                }
-            },
-            "diff": "images/libya/diff.jpeg",
-            "map": "maps/libya.json",
-            "municipalities": {
-                "nalut": {
-                    "csv": "tables/libya/nalut/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/nalut/data_raw.csv"
-                },
-                "an_nuqat_al_khams": {
-                    "csv": "tables/libya/an_nuqat_al_khams/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/an_nuqat_al_khams/data_raw.csv"
-                },
-                "al_kufrah": {
-                    "csv": "tables/libya/al_kufrah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_kufrah/data_raw.csv"
-                },
-                "murzuq": {
-                    "csv": "tables/libya/murzuq/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/murzuq/data_raw.csv"
-                },
-                "al_butnan": {
-                    "csv": "tables/libya/al_butnan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_butnan/data_raw.csv"
-                },
-                "oases": {
-                    "csv": "tables/libya/oases/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/oases/data_raw.csv"
-                },
-                "ash_shati'": {
-                    "csv": "tables/libya/ash_shati'/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/ash_shati'/data_raw.csv"
-                },
-                "ghat": {
-                    "csv": "tables/libya/ghat/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/ghat/data_raw.csv"
-                },
-                "surt": {
-                    "csv": "tables/libya/surt/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/surt/data_raw.csv"
-                },
-                "misratah": {
-                    "csv": "tables/libya/misratah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/misratah/data_raw.csv"
-                },
-                "al_marqab": {
-                    "csv": "tables/libya/al_marqab/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_marqab/data_raw.csv"
-                },
-                "tr\u00edpoli": {
-                    "csv": "tables/libya/tr\u00edpoli/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/tr\u00edpoli/data_raw.csv"
-                },
-                "az_zawiyah": {
-                    "csv": "tables/libya/az_zawiyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/az_zawiyah/data_raw.csv"
-                },
-                "derna": {
-                    "csv": "tables/libya/derna/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/derna/data_raw.csv"
-                },
-                "al_jabal_al_akhdar": {
-                    "csv": "tables/libya/al_jabal_al_akhdar/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_jabal_al_akhdar/data_raw.csv"
-                },
-                "al_marj": {
-                    "csv": "tables/libya/al_marj/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_marj/data_raw.csv"
-                },
-                "benghazi": {
-                    "csv": "tables/libya/benghazi/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/benghazi/data_raw.csv"
-                },
-                "al_jifarah": {
-                    "csv": "tables/libya/al_jifarah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_jifarah/data_raw.csv"
-                },
-                "al_jabal_al_gharbi": {
-                    "csv": "tables/libya/al_jabal_al_gharbi/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_jabal_al_gharbi/data_raw.csv"
-                },
-                "al_jufrah": {
-                    "csv": "tables/libya/al_jufrah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/al_jufrah/data_raw.csv"
-                },
-                "sabha": {
-                    "csv": "tables/libya/sabha/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/sabha/data_raw.csv"
-                },
-                "wadi_al_hayaa": {
-                    "csv": "tables/libya/wadi_al_hayaa/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/libya/wadi_al_hayaa/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+        {
+          "month": "2026-01",
+          "path": "images/syria/monthly/2026-01.jpeg"
         },
-        "iran": {
-            "displayName": "Iran",
-            "monthly": [
-                {
-                    "month": "2025-10",
-                    "path": "images/iran/monthly/2025-10.jpeg"
-                },
-                {
-                    "month": "2025-11",
-                    "path": "images/iran/monthly/2025-11.jpeg"
-                },
-                {
-                    "month": "2025-12",
-                    "path": "images/iran/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/iran/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-02",
-                    "path": "images/iran/monthly/2026-02.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/iran/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/iran/monthly/2026-04.jpeg"
-                },
-                {
-                    "month": "2026-05",
-                    "path": "images/iran/monthly/2026-05.jpeg"
-                },
-                {
-                    "month": "2026-06",
-                    "path": "images/iran/monthly/2026-06.jpeg"
-                },
-                {
-                    "month": "2026-07",
-                    "path": "images/iran/monthly/2026-07.jpeg"
-                },
-                {
-                    "month": "2026-08",
-                    "path": "images/iran/monthly/2026-08.jpeg"
-                },
-                {
-                    "month": "2026-09",
-                    "path": "images/iran/monthly/2026-09.jpeg"
-                },
-                {
-                    "month": "2026-10",
-                    "path": "images/iran/monthly/2026-10.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-10",
-                    "path": "images/iran/monthly/2025-10.jpeg"
-                },
-                "latest": {
-                    "date": "2026-10",
-                    "path": "images/iran/monthly/2026-10.jpeg"
-                }
-            },
-            "diff": "images/iran/diff.jpeg",
-            "map": "maps/iran.json",
-            "municipalities": {
-                "west_azarbaijan": {
-                    "csv": "tables/iran/west_azarbaijan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/west_azarbaijan/data_raw.csv"
-                },
-                "east_azarbaijan": {
-                    "csv": "tables/iran/east_azarbaijan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/east_azarbaijan/data_raw.csv"
-                },
-                "ardebil": {
-                    "csv": "tables/iran/ardebil/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/ardebil/data_raw.csv"
-                },
-                "gilan": {
-                    "csv": "tables/iran/gilan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/gilan/data_raw.csv"
-                },
-                "kordestan": {
-                    "csv": "tables/iran/kordestan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/kordestan/data_raw.csv"
-                },
-                "kermanshah": {
-                    "csv": "tables/iran/kermanshah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/kermanshah/data_raw.csv"
-                },
-                "ilam": {
-                    "csv": "tables/iran/ilam/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/ilam/data_raw.csv"
-                },
-                "khuzestan": {
-                    "csv": "tables/iran/khuzestan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/khuzestan/data_raw.csv"
-                },
-                "north_khorasan": {
-                    "csv": "tables/iran/north_khorasan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/north_khorasan/data_raw.csv"
-                },
-                "golestan": {
-                    "csv": "tables/iran/golestan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/golestan/data_raw.csv"
-                },
-                "razavi_khorasan": {
-                    "csv": "tables/iran/razavi_khorasan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/razavi_khorasan/data_raw.csv"
-                },
-                "south_khorasan": {
-                    "csv": "tables/iran/south_khorasan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/south_khorasan/data_raw.csv"
-                },
-                "sistan_and_baluchestan": {
-                    "csv": "tables/iran/sistan_and_baluchestan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/sistan_and_baluchestan/data_raw.csv"
-                },
-                "bushehr": {
-                    "csv": "tables/iran/bushehr/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/bushehr/data_raw.csv"
-                },
-                "hormozgan": {
-                    "csv": "tables/iran/hormozgan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/hormozgan/data_raw.csv"
-                },
-                "mazandaran": {
-                    "csv": "tables/iran/mazandaran/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/mazandaran/data_raw.csv"
-                },
-                "semnan": {
-                    "csv": "tables/iran/semnan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/semnan/data_raw.csv"
-                },
-                "zanjan": {
-                    "csv": "tables/iran/zanjan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/zanjan/data_raw.csv"
-                },
-                "qazvin": {
-                    "csv": "tables/iran/qazvin/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/qazvin/data_raw.csv"
-                },
-                "markazi": {
-                    "csv": "tables/iran/markazi/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/markazi/data_raw.csv"
-                },
-                "esfahan": {
-                    "csv": "tables/iran/esfahan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/esfahan/data_raw.csv"
-                },
-                "chahar_mahall_and_bakhtiari": {
-                    "csv": "tables/iran/chahar_mahall_and_bakhtiari/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/chahar_mahall_and_bakhtiari/data_raw.csv"
-                },
-                "kohgiluyeh_and_buyer_ahmad": {
-                    "csv": "tables/iran/kohgiluyeh_and_buyer_ahmad/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/kohgiluyeh_and_buyer_ahmad/data_raw.csv"
-                },
-                "fars": {
-                    "csv": "tables/iran/fars/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/fars/data_raw.csv"
-                },
-                "kerman": {
-                    "csv": "tables/iran/kerman/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/kerman/data_raw.csv"
-                },
-                "hamadan": {
-                    "csv": "tables/iran/hamadan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/hamadan/data_raw.csv"
-                },
-                "lorestan": {
-                    "csv": "tables/iran/lorestan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/lorestan/data_raw.csv"
-                },
-                "yazd": {
-                    "csv": "tables/iran/yazd/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/yazd/data_raw.csv"
-                },
-                "qom": {
-                    "csv": "tables/iran/qom/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/qom/data_raw.csv"
-                },
-                "tehran": {
-                    "csv": "tables/iran/tehran/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/tehran/data_raw.csv"
-                },
-                "alborz": {
-                    "csv": "tables/iran/alborz/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/iran/alborz/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+        {
+          "month": "2026-02",
+          "path": "images/syria/monthly/2026-02.jpeg"
         },
-        "egypt": {
-            "displayName": "Egypt",
-            "monthly": [
-                {
-                    "month": "2025-10",
-                    "path": "images/egypt/monthly/2025-10.jpeg"
-                },
-                {
-                    "month": "2025-11",
-                    "path": "images/egypt/monthly/2025-11.jpeg"
-                },
-                {
-                    "month": "2025-12",
-                    "path": "images/egypt/monthly/2025-12.jpeg"
-                },
-                {
-                    "month": "2026-01",
-                    "path": "images/egypt/monthly/2026-01.jpeg"
-                },
-                {
-                    "month": "2026-02",
-                    "path": "images/egypt/monthly/2026-02.jpeg"
-                },
-                {
-                    "month": "2026-03",
-                    "path": "images/egypt/monthly/2026-03.jpeg"
-                },
-                {
-                    "month": "2026-04",
-                    "path": "images/egypt/monthly/2026-04.jpeg"
-                },
-                {
-                    "month": "2026-05",
-                    "path": "images/egypt/monthly/2026-05.jpeg"
-                },
-                {
-                    "month": "2026-06",
-                    "path": "images/egypt/monthly/2026-06.jpeg"
-                },
-                {
-                    "month": "2026-07",
-                    "path": "images/egypt/monthly/2026-07.jpeg"
-                },
-                {
-                    "month": "2026-08",
-                    "path": "images/egypt/monthly/2026-08.jpeg"
-                },
-                {
-                    "month": "2026-09",
-                    "path": "images/egypt/monthly/2026-09.jpeg"
-                },
-                {
-                    "month": "2026-10",
-                    "path": "images/egypt/monthly/2026-10.jpeg"
-                }
-            ],
-            "lightbox": {
-                "earliest": {
-                    "date": "2025-10",
-                    "path": "images/egypt/monthly/2025-10.jpeg"
-                },
-                "latest": {
-                    "date": "2026-10",
-                    "path": "images/egypt/monthly/2026-10.jpeg"
-                }
-            },
-            "diff": "images/egypt/diff.jpeg",
-            "map": "maps/egypt.json",
-            "municipalities": {
-                "shamal_sina'": {
-                    "csv": "tables/egypt/shamal_sina'/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/shamal_sina'/data_raw.csv"
-                },
-                "aswan": {
-                    "csv": "tables/egypt/aswan/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/aswan/data_raw.csv"
-                },
-                "al_bahr_al_ahmar": {
-                    "csv": "tables/egypt/al_bahr_al_ahmar/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_bahr_al_ahmar/data_raw.csv"
-                },
-                "matruh": {
-                    "csv": "tables/egypt/matruh/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/matruh/data_raw.csv"
-                },
-                "al_wadi_at_jadid": {
-                    "csv": "tables/egypt/al_wadi_at_jadid/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_wadi_at_jadid/data_raw.csv"
-                },
-                "as_suways": {
-                    "csv": "tables/egypt/as_suways/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/as_suways/data_raw.csv"
-                },
-                "janub_sina'": {
-                    "csv": "tables/egypt/janub_sina'/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/janub_sina'/data_raw.csv"
-                },
-                "bur_sa`id": {
-                    "csv": "tables/egypt/bur_sa`id/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/bur_sa`id/data_raw.csv"
-                },
-                "ad_daqahliyah": {
-                    "csv": "tables/egypt/ad_daqahliyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/ad_daqahliyah/data_raw.csv"
-                },
-                "ash_sharqiyah": {
-                    "csv": "tables/egypt/ash_sharqiyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/ash_sharqiyah/data_raw.csv"
-                },
-                "al_isma`iliyah": {
-                    "csv": "tables/egypt/al_isma`iliyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_isma`iliyah/data_raw.csv"
-                },
-                "dumyat": {
-                    "csv": "tables/egypt/dumyat/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/dumyat/data_raw.csv"
-                },
-                "kafr_ash_shaykh": {
-                    "csv": "tables/egypt/kafr_ash_shaykh/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/kafr_ash_shaykh/data_raw.csv"
-                },
-                "al_buhayrah": {
-                    "csv": "tables/egypt/al_buhayrah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_buhayrah/data_raw.csv"
-                },
-                "al_iskandariyah": {
-                    "csv": "tables/egypt/al_iskandariyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_iskandariyah/data_raw.csv"
-                },
-                "al_qahirah": {
-                    "csv": "tables/egypt/al_qahirah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_qahirah/data_raw.csv"
-                },
-                "al_jizah": {
-                    "csv": "tables/egypt/al_jizah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_jizah/data_raw.csv"
-                },
-                "al_minya": {
-                    "csv": "tables/egypt/al_minya/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_minya/data_raw.csv"
-                },
-                "al_fayyum": {
-                    "csv": "tables/egypt/al_fayyum/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_fayyum/data_raw.csv"
-                },
-                "bani_suwayf": {
-                    "csv": "tables/egypt/bani_suwayf/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/bani_suwayf/data_raw.csv"
-                },
-                "al_minufiyah": {
-                    "csv": "tables/egypt/al_minufiyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_minufiyah/data_raw.csv"
-                },
-                "al_qalyubiyah": {
-                    "csv": "tables/egypt/al_qalyubiyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_qalyubiyah/data_raw.csv"
-                },
-                "al_gharbiyah": {
-                    "csv": "tables/egypt/al_gharbiyah/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/al_gharbiyah/data_raw.csv"
-                },
-                "suhaj": {
-                    "csv": "tables/egypt/suhaj/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/suhaj/data_raw.csv"
-                },
-                "qina": {
-                    "csv": "tables/egypt/qina/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/qina/data_raw.csv"
-                },
-                "asyut": {
-                    "csv": "tables/egypt/asyut/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/asyut/data_raw.csv"
-                },
-                "luxor": {
-                    "csv": "tables/egypt/luxor/data.csv",
-                    "method": "bgsub_v1",
-                    "raw_csv": "tables/egypt/luxor/data_raw.csv"
-                }
-            },
-            "method": "bgsub_v1",
-            "data_note": "Method update (20 Nov 2026): values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it), now available from 2020 through Oct 2026 for all governorates after a full reprocess of the VNP46A1 tiles (including h22v05). The previous raw-sum series mixed in a non-human background (which caused, e.g., an artificial 2024 drop); that series is kept in each governorate's data_raw.csv. For a small number of tile-edge areas, the reference raw series was updated to the reprocessed raw sums, which differ slightly from the earlier pipeline at tile boundaries."
+        {
+          "month": "2026-03",
+          "path": "images/syria/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/syria/monthly/2026-04.jpeg"
+        },
+        {
+          "month": "2026-05",
+          "path": "images/syria/monthly/2026-05.jpeg"
+        },
+        {
+          "month": "2026-06",
+          "path": "images/syria/monthly/2026-06.jpeg"
+        },
+        {
+          "month": "2026-07",
+          "path": "images/syria/monthly/2026-07.jpeg"
+        },
+        {
+          "month": "2026-08",
+          "path": "images/syria/monthly/2026-08.jpeg"
+        },
+        {
+          "month": "2026-09",
+          "path": "images/syria/monthly/2026-09.jpeg"
+        },
+        {
+          "month": "2026-10",
+          "path": "images/syria/monthly/2026-10.jpeg"
         }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-10",
+          "path": "images/syria/monthly/2025-10.jpeg"
+        },
+        "latest": {
+          "date": "2026-10",
+          "path": "images/syria/monthly/2026-10.jpeg"
+        }
+      },
+      "diff": "images/syria/diff.jpeg",
+      "map": "maps/syria.json",
+      "municipalities": {
+        "homs_(hims)": {
+          "csv": "tables/syria/homs_(hims)/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/homs_(hims)/data_raw.csv"
+        },
+        "tartus": {
+          "csv": "tables/syria/tartus/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/tartus/data_raw.csv"
+        },
+        "rif_dimashq": {
+          "csv": "tables/syria/rif_dimashq/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/rif_dimashq/data_raw.csv"
+        },
+        "hasaka_(al_haksa)": {
+          "csv": "tables/syria/hasaka_(al_haksa)/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/hasaka_(al_haksa)/data_raw.csv"
+        },
+        "ar_raqqah": {
+          "csv": "tables/syria/ar_raqqah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/ar_raqqah/data_raw.csv"
+        },
+        "aleppo": {
+          "csv": "tables/syria/aleppo/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/aleppo/data_raw.csv"
+        },
+        "idlib": {
+          "csv": "tables/syria/idlib/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/idlib/data_raw.csv"
+        },
+        "lattakia": {
+          "csv": "tables/syria/lattakia/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/lattakia/data_raw.csv"
+        },
+        "as_suwayda'": {
+          "csv": "tables/syria/as_suwayda'/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/as_suwayda'/data_raw.csv"
+        },
+        "dar`a": {
+          "csv": "tables/syria/dar`a/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/dar`a/data_raw.csv"
+        },
+        "dayr_az_zawr": {
+          "csv": "tables/syria/dayr_az_zawr/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/dayr_az_zawr/data_raw.csv"
+        },
+        "quneitra": {
+          "csv": "tables/syria/quneitra/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/quneitra/data_raw.csv"
+        },
+        "hamah": {
+          "csv": "tables/syria/hamah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/hamah/data_raw.csv"
+        },
+        "damascus": {
+          "csv": "tables/syria/damascus/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/syria/damascus/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
     },
-    "last_run_date": "2026-11-02"
+    "lebanon": {
+      "displayName": "Lebanon",
+      "monthly": [
+        {
+          "month": "2025-12",
+          "path": "images/lebanon/monthly/2025-12.jpeg"
+        },
+        {
+          "month": "2026-01",
+          "path": "images/lebanon/monthly/2026-01.jpeg"
+        },
+        {
+          "month": "2026-03",
+          "path": "images/lebanon/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/lebanon/monthly/2026-04.jpeg"
+        }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-12",
+          "path": "images/lebanon/monthly/2025-12.jpeg"
+        },
+        "latest": {
+          "date": "2026-04",
+          "path": "images/lebanon/monthly/2026-04.jpeg"
+        }
+      },
+      "diff": "images/lebanon/diff.jpeg",
+      "map": "maps/lebanon.json",
+      "municipalities": {
+        "north": {
+          "csv": "tables/lebanon/north/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/north/data_raw.csv"
+        },
+        "baalbek-el_hermel": {
+          "csv": "tables/lebanon/baalbek-el_hermel/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/baalbek-el_hermel/data_raw.csv"
+        },
+        "mount_lebanon": {
+          "csv": "tables/lebanon/mount_lebanon/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/mount_lebanon/data_raw.csv"
+        },
+        "south": {
+          "csv": "tables/lebanon/south/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/south/data_raw.csv"
+        },
+        "el_nabatieh": {
+          "csv": "tables/lebanon/el_nabatieh/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/el_nabatieh/data_raw.csv"
+        },
+        "akkar": {
+          "csv": "tables/lebanon/akkar/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/akkar/data_raw.csv"
+        },
+        "bekaa": {
+          "csv": "tables/lebanon/bekaa/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/bekaa/data_raw.csv"
+        },
+        "beirut": {
+          "csv": "tables/lebanon/beirut/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/lebanon/beirut/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+    },
+    "jordan": {
+      "displayName": "Jordan",
+      "map": "maps/jordan.json",
+      "method": "bgsub_v1",
+      "municipalities": {
+        "ma'an": {
+          "csv": "tables/jordan/ma'an/data.csv",
+          "method": "bgsub_v1"
+        },
+        "karak": {
+          "csv": "tables/jordan/karak/data.csv",
+          "method": "bgsub_v1"
+        },
+        "madaba": {
+          "csv": "tables/jordan/madaba/data.csv",
+          "method": "bgsub_v1"
+        },
+        "balqa": {
+          "csv": "tables/jordan/balqa/data.csv",
+          "method": "bgsub_v1"
+        },
+        "jerash": {
+          "csv": "tables/jordan/jerash/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ajloun": {
+          "csv": "tables/jordan/ajloun/data.csv",
+          "method": "bgsub_v1"
+        },
+        "irbid": {
+          "csv": "tables/jordan/irbid/data.csv",
+          "method": "bgsub_v1"
+        },
+        "mafraq": {
+          "csv": "tables/jordan/mafraq/data.csv",
+          "method": "bgsub_v1"
+        },
+        "tafilah": {
+          "csv": "tables/jordan/tafilah/data.csv",
+          "method": "bgsub_v1"
+        },
+        "aqaba": {
+          "csv": "tables/jordan/aqaba/data.csv",
+          "method": "bgsub_v1"
+        },
+        "amman": {
+          "csv": "tables/jordan/amman/data.csv",
+          "method": "bgsub_v1"
+        },
+        "zarqa": {
+          "csv": "tables/jordan/zarqa/data.csv",
+          "method": "bgsub_v1"
+        }
+      },
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+    },
+    "iraq": {
+      "displayName": "Iraq",
+      "map": "maps/iraq.json",
+      "method": "bgsub_v1",
+      "municipalities": {
+        "al-anbar": {
+          "csv": "tables/iraq/al-anbar/data.csv",
+          "method": "bgsub_v1"
+        },
+        "karbala": {
+          "csv": "tables/iraq/karbala/data.csv",
+          "method": "bgsub_v1"
+        },
+        "an-najaf": {
+          "csv": "tables/iraq/an-najaf/data.csv",
+          "method": "bgsub_v1"
+        },
+        "babil": {
+          "csv": "tables/iraq/babil/data.csv",
+          "method": "bgsub_v1"
+        },
+        "baghdad": {
+          "csv": "tables/iraq/baghdad/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al-qadisiyah": {
+          "csv": "tables/iraq/al-qadisiyah/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al-muthanna": {
+          "csv": "tables/iraq/al-muthanna/data.csv",
+          "method": "bgsub_v1"
+        },
+        "dhi_qar": {
+          "csv": "tables/iraq/dhi_qar/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al-basrah": {
+          "csv": "tables/iraq/al-basrah/data.csv",
+          "method": "bgsub_v1"
+        },
+        "maysan": {
+          "csv": "tables/iraq/maysan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "wasit": {
+          "csv": "tables/iraq/wasit/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ninawa": {
+          "csv": "tables/iraq/ninawa/data.csv",
+          "method": "bgsub_v1"
+        },
+        "dohuk": {
+          "csv": "tables/iraq/dohuk/data.csv",
+          "method": "bgsub_v1"
+        },
+        "salah_al-din": {
+          "csv": "tables/iraq/salah_al-din/data.csv",
+          "method": "bgsub_v1"
+        },
+        "diyala": {
+          "csv": "tables/iraq/diyala/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kirkuk": {
+          "csv": "tables/iraq/kirkuk/data.csv",
+          "method": "bgsub_v1"
+        },
+        "erbil": {
+          "csv": "tables/iraq/erbil/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al-sulaimaniyah": {
+          "csv": "tables/iraq/al-sulaimaniyah/data.csv",
+          "method": "bgsub_v1"
+        }
+      },
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+    },
+    "egypt": {
+      "displayName": "Egypt",
+      "monthly": [
+        {
+          "month": "2025-10",
+          "path": "images/egypt/monthly/2025-10.jpeg"
+        },
+        {
+          "month": "2025-11",
+          "path": "images/egypt/monthly/2025-11.jpeg"
+        },
+        {
+          "month": "2025-12",
+          "path": "images/egypt/monthly/2025-12.jpeg"
+        },
+        {
+          "month": "2026-01",
+          "path": "images/egypt/monthly/2026-01.jpeg"
+        },
+        {
+          "month": "2026-02",
+          "path": "images/egypt/monthly/2026-02.jpeg"
+        },
+        {
+          "month": "2026-03",
+          "path": "images/egypt/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/egypt/monthly/2026-04.jpeg"
+        },
+        {
+          "month": "2026-05",
+          "path": "images/egypt/monthly/2026-05.jpeg"
+        },
+        {
+          "month": "2026-06",
+          "path": "images/egypt/monthly/2026-06.jpeg"
+        },
+        {
+          "month": "2026-07",
+          "path": "images/egypt/monthly/2026-07.jpeg"
+        },
+        {
+          "month": "2026-08",
+          "path": "images/egypt/monthly/2026-08.jpeg"
+        },
+        {
+          "month": "2026-09",
+          "path": "images/egypt/monthly/2026-09.jpeg"
+        },
+        {
+          "month": "2026-10",
+          "path": "images/egypt/monthly/2026-10.jpeg"
+        }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-10",
+          "path": "images/egypt/monthly/2025-10.jpeg"
+        },
+        "latest": {
+          "date": "2026-10",
+          "path": "images/egypt/monthly/2026-10.jpeg"
+        }
+      },
+      "diff": "images/egypt/diff.jpeg",
+      "map": "maps/egypt.json",
+      "municipalities": {
+        "shamal_sina'": {
+          "csv": "tables/egypt/shamal_sina'/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/shamal_sina'/data_raw.csv"
+        },
+        "aswan": {
+          "csv": "tables/egypt/aswan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/aswan/data_raw.csv"
+        },
+        "al_bahr_al_ahmar": {
+          "csv": "tables/egypt/al_bahr_al_ahmar/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_bahr_al_ahmar/data_raw.csv"
+        },
+        "matruh": {
+          "csv": "tables/egypt/matruh/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/matruh/data_raw.csv"
+        },
+        "al_wadi_at_jadid": {
+          "csv": "tables/egypt/al_wadi_at_jadid/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_wadi_at_jadid/data_raw.csv"
+        },
+        "as_suways": {
+          "csv": "tables/egypt/as_suways/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/as_suways/data_raw.csv"
+        },
+        "janub_sina'": {
+          "csv": "tables/egypt/janub_sina'/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/janub_sina'/data_raw.csv"
+        },
+        "bur_sa`id": {
+          "csv": "tables/egypt/bur_sa`id/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/bur_sa`id/data_raw.csv"
+        },
+        "ad_daqahliyah": {
+          "csv": "tables/egypt/ad_daqahliyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/ad_daqahliyah/data_raw.csv"
+        },
+        "ash_sharqiyah": {
+          "csv": "tables/egypt/ash_sharqiyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/ash_sharqiyah/data_raw.csv"
+        },
+        "al_isma`iliyah": {
+          "csv": "tables/egypt/al_isma`iliyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_isma`iliyah/data_raw.csv"
+        },
+        "dumyat": {
+          "csv": "tables/egypt/dumyat/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/dumyat/data_raw.csv"
+        },
+        "kafr_ash_shaykh": {
+          "csv": "tables/egypt/kafr_ash_shaykh/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/kafr_ash_shaykh/data_raw.csv"
+        },
+        "al_buhayrah": {
+          "csv": "tables/egypt/al_buhayrah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_buhayrah/data_raw.csv"
+        },
+        "al_iskandariyah": {
+          "csv": "tables/egypt/al_iskandariyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_iskandariyah/data_raw.csv"
+        },
+        "al_qahirah": {
+          "csv": "tables/egypt/al_qahirah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_qahirah/data_raw.csv"
+        },
+        "al_jizah": {
+          "csv": "tables/egypt/al_jizah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_jizah/data_raw.csv"
+        },
+        "al_minya": {
+          "csv": "tables/egypt/al_minya/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_minya/data_raw.csv"
+        },
+        "al_fayyum": {
+          "csv": "tables/egypt/al_fayyum/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_fayyum/data_raw.csv"
+        },
+        "bani_suwayf": {
+          "csv": "tables/egypt/bani_suwayf/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/bani_suwayf/data_raw.csv"
+        },
+        "al_minufiyah": {
+          "csv": "tables/egypt/al_minufiyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_minufiyah/data_raw.csv"
+        },
+        "al_qalyubiyah": {
+          "csv": "tables/egypt/al_qalyubiyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_qalyubiyah/data_raw.csv"
+        },
+        "al_gharbiyah": {
+          "csv": "tables/egypt/al_gharbiyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/al_gharbiyah/data_raw.csv"
+        },
+        "suhaj": {
+          "csv": "tables/egypt/suhaj/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/suhaj/data_raw.csv"
+        },
+        "qina": {
+          "csv": "tables/egypt/qina/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/qina/data_raw.csv"
+        },
+        "asyut": {
+          "csv": "tables/egypt/asyut/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/asyut/data_raw.csv"
+        },
+        "luxor": {
+          "csv": "tables/egypt/luxor/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/egypt/luxor/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+    },
+    "sudan": {
+      "displayName": "Sudan",
+      "map": "maps/sudan.json",
+      "method": "bgsub_v1",
+      "municipalities": {
+        "abyei_pca": {
+          "csv": "tables/sudan/abyei_pca/data.csv",
+          "method": "bgsub_v1"
+        },
+        "gezira": {
+          "csv": "tables/sudan/gezira/data.csv",
+          "method": "bgsub_v1"
+        },
+        "blue_nile": {
+          "csv": "tables/sudan/blue_nile/data.csv",
+          "method": "bgsub_v1"
+        },
+        "central_darfur": {
+          "csv": "tables/sudan/central_darfur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "east_darfur": {
+          "csv": "tables/sudan/east_darfur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "gedaref": {
+          "csv": "tables/sudan/gedaref/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kassala": {
+          "csv": "tables/sudan/kassala/data.csv",
+          "method": "bgsub_v1"
+        },
+        "khartoum": {
+          "csv": "tables/sudan/khartoum/data.csv",
+          "method": "bgsub_v1"
+        },
+        "north_darfur": {
+          "csv": "tables/sudan/north_darfur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "north_kordofan": {
+          "csv": "tables/sudan/north_kordofan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "northern": {
+          "csv": "tables/sudan/northern/data.csv",
+          "method": "bgsub_v1"
+        },
+        "red_sea": {
+          "csv": "tables/sudan/red_sea/data.csv",
+          "method": "bgsub_v1"
+        },
+        "river_nile": {
+          "csv": "tables/sudan/river_nile/data.csv",
+          "method": "bgsub_v1"
+        },
+        "sennar": {
+          "csv": "tables/sudan/sennar/data.csv",
+          "method": "bgsub_v1"
+        },
+        "south_darfur": {
+          "csv": "tables/sudan/south_darfur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "south_kordofan": {
+          "csv": "tables/sudan/south_kordofan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "west_darfur": {
+          "csv": "tables/sudan/west_darfur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "west_kordofan": {
+          "csv": "tables/sudan/west_kordofan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "white_nile": {
+          "csv": "tables/sudan/white_nile/data.csv",
+          "method": "bgsub_v1"
+        }
+      },
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+    },
+    "libya": {
+      "displayName": "Libya",
+      "monthly": [
+        {
+          "month": "2025-10",
+          "path": "images/libya/monthly/2025-10.jpeg"
+        },
+        {
+          "month": "2025-11",
+          "path": "images/libya/monthly/2025-11.jpeg"
+        },
+        {
+          "month": "2025-12",
+          "path": "images/libya/monthly/2025-12.jpeg"
+        },
+        {
+          "month": "2026-01",
+          "path": "images/libya/monthly/2026-01.jpeg"
+        },
+        {
+          "month": "2026-02",
+          "path": "images/libya/monthly/2026-02.jpeg"
+        },
+        {
+          "month": "2026-03",
+          "path": "images/libya/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/libya/monthly/2026-04.jpeg"
+        },
+        {
+          "month": "2026-05",
+          "path": "images/libya/monthly/2026-05.jpeg"
+        },
+        {
+          "month": "2026-06",
+          "path": "images/libya/monthly/2026-06.jpeg"
+        },
+        {
+          "month": "2026-08",
+          "path": "images/libya/monthly/2026-08.jpeg"
+        },
+        {
+          "month": "2026-09",
+          "path": "images/libya/monthly/2026-09.jpeg"
+        },
+        {
+          "month": "2026-10",
+          "path": "images/libya/monthly/2026-10.jpeg"
+        }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-10",
+          "path": "images/libya/monthly/2025-10.jpeg"
+        },
+        "latest": {
+          "date": "2026-10",
+          "path": "images/libya/monthly/2026-10.jpeg"
+        }
+      },
+      "diff": "images/libya/diff.jpeg",
+      "map": "maps/libya.json",
+      "municipalities": {
+        "nalut": {
+          "csv": "tables/libya/nalut/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/nalut/data_raw.csv"
+        },
+        "an_nuqat_al_khams": {
+          "csv": "tables/libya/an_nuqat_al_khams/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/an_nuqat_al_khams/data_raw.csv"
+        },
+        "al_kufrah": {
+          "csv": "tables/libya/al_kufrah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_kufrah/data_raw.csv"
+        },
+        "murzuq": {
+          "csv": "tables/libya/murzuq/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/murzuq/data_raw.csv"
+        },
+        "al_butnan": {
+          "csv": "tables/libya/al_butnan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_butnan/data_raw.csv"
+        },
+        "oases": {
+          "csv": "tables/libya/oases/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/oases/data_raw.csv"
+        },
+        "ash_shati'": {
+          "csv": "tables/libya/ash_shati'/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/ash_shati'/data_raw.csv"
+        },
+        "ghat": {
+          "csv": "tables/libya/ghat/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/ghat/data_raw.csv"
+        },
+        "surt": {
+          "csv": "tables/libya/surt/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/surt/data_raw.csv"
+        },
+        "misratah": {
+          "csv": "tables/libya/misratah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/misratah/data_raw.csv"
+        },
+        "al_marqab": {
+          "csv": "tables/libya/al_marqab/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_marqab/data_raw.csv"
+        },
+        "tr\u00edpoli": {
+          "csv": "tables/libya/tr\u00edpoli/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/tr\u00edpoli/data_raw.csv"
+        },
+        "az_zawiyah": {
+          "csv": "tables/libya/az_zawiyah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/az_zawiyah/data_raw.csv"
+        },
+        "derna": {
+          "csv": "tables/libya/derna/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/derna/data_raw.csv"
+        },
+        "al_jabal_al_akhdar": {
+          "csv": "tables/libya/al_jabal_al_akhdar/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_jabal_al_akhdar/data_raw.csv"
+        },
+        "al_marj": {
+          "csv": "tables/libya/al_marj/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_marj/data_raw.csv"
+        },
+        "benghazi": {
+          "csv": "tables/libya/benghazi/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/benghazi/data_raw.csv"
+        },
+        "al_jifarah": {
+          "csv": "tables/libya/al_jifarah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_jifarah/data_raw.csv"
+        },
+        "al_jabal_al_gharbi": {
+          "csv": "tables/libya/al_jabal_al_gharbi/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_jabal_al_gharbi/data_raw.csv"
+        },
+        "al_jufrah": {
+          "csv": "tables/libya/al_jufrah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/al_jufrah/data_raw.csv"
+        },
+        "sabha": {
+          "csv": "tables/libya/sabha/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/sabha/data_raw.csv"
+        },
+        "wadi_al_hayaa": {
+          "csv": "tables/libya/wadi_al_hayaa/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/libya/wadi_al_hayaa/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Libya has no usable nights in July 2026 (the satellite tiles covering most of the country are missing for that month); that month is left as a gap."
+    },
+    "yemen": {
+      "displayName": "Yemen",
+      "monthly": [
+        {
+          "month": "2025-10",
+          "path": "images/yemen/monthly/2025-10.jpeg"
+        },
+        {
+          "month": "2025-11",
+          "path": "images/yemen/monthly/2025-11.jpeg"
+        },
+        {
+          "month": "2025-12",
+          "path": "images/yemen/monthly/2025-12.jpeg"
+        },
+        {
+          "month": "2026-01",
+          "path": "images/yemen/monthly/2026-01.jpeg"
+        },
+        {
+          "month": "2026-02",
+          "path": "images/yemen/monthly/2026-02.jpeg"
+        },
+        {
+          "month": "2026-03",
+          "path": "images/yemen/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/yemen/monthly/2026-04.jpeg"
+        },
+        {
+          "month": "2026-05",
+          "path": "images/yemen/monthly/2026-05.jpeg"
+        },
+        {
+          "month": "2026-06",
+          "path": "images/yemen/monthly/2026-06.jpeg"
+        },
+        {
+          "month": "2026-07",
+          "path": "images/yemen/monthly/2026-07.jpeg"
+        },
+        {
+          "month": "2026-08",
+          "path": "images/yemen/monthly/2026-08.jpeg"
+        },
+        {
+          "month": "2026-09",
+          "path": "images/yemen/monthly/2026-09.jpeg"
+        },
+        {
+          "month": "2026-10",
+          "path": "images/yemen/monthly/2026-10.jpeg"
+        }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-10",
+          "path": "images/yemen/monthly/2025-10.jpeg"
+        },
+        "latest": {
+          "date": "2026-10",
+          "path": "images/yemen/monthly/2026-10.jpeg"
+        }
+      },
+      "diff": "images/yemen/diff.jpeg",
+      "map": "maps/yemen.json",
+      "municipalities": {
+        "ibb": {
+          "csv": "tables/yemen/ibb/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/ibb/data_raw.csv"
+        },
+        "abyan": {
+          "csv": "tables/yemen/abyan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/abyan/data_raw.csv"
+        },
+        "sana'a_city": {
+          "csv": "tables/yemen/sana'a_city/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/sana'a_city/data_raw.csv"
+        },
+        "al_bayda": {
+          "csv": "tables/yemen/al_bayda/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/al_bayda/data_raw.csv"
+        },
+        "ta'iz": {
+          "csv": "tables/yemen/ta'iz/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/ta'iz/data_raw.csv"
+        },
+        "al_jawf": {
+          "csv": "tables/yemen/al_jawf/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/al_jawf/data_raw.csv"
+        },
+        "hajjah": {
+          "csv": "tables/yemen/hajjah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/hajjah/data_raw.csv"
+        },
+        "al_hodeidah": {
+          "csv": "tables/yemen/al_hodeidah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/al_hodeidah/data_raw.csv"
+        },
+        "hadramawt": {
+          "csv": "tables/yemen/hadramawt/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/hadramawt/data_raw.csv"
+        },
+        "dhamar": {
+          "csv": "tables/yemen/dhamar/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/dhamar/data_raw.csv"
+        },
+        "shabwah": {
+          "csv": "tables/yemen/shabwah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/shabwah/data_raw.csv"
+        },
+        "sa'dah": {
+          "csv": "tables/yemen/sa'dah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/sa'dah/data_raw.csv"
+        },
+        "sana'a": {
+          "csv": "tables/yemen/sana'a/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/sana'a/data_raw.csv"
+        },
+        "aden": {
+          "csv": "tables/yemen/aden/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/aden/data_raw.csv"
+        },
+        "lahj": {
+          "csv": "tables/yemen/lahj/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/lahj/data_raw.csv"
+        },
+        "ma'rib": {
+          "csv": "tables/yemen/ma'rib/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/ma'rib/data_raw.csv"
+        },
+        "al_mahwit": {
+          "csv": "tables/yemen/al_mahwit/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/al_mahwit/data_raw.csv"
+        },
+        "al_maharah": {
+          "csv": "tables/yemen/al_maharah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/al_maharah/data_raw.csv"
+        },
+        "amran": {
+          "csv": "tables/yemen/amran/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/amran/data_raw.csv"
+        },
+        "ad_dali'": {
+          "csv": "tables/yemen/ad_dali'/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/ad_dali'/data_raw.csv"
+        },
+        "raymah": {
+          "csv": "tables/yemen/raymah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/raymah/data_raw.csv"
+        },
+        "socotra": {
+          "csv": "tables/yemen/socotra/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/yemen/socotra/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+    },
+    "iran": {
+      "displayName": "Iran",
+      "monthly": [
+        {
+          "month": "2025-10",
+          "path": "images/iran/monthly/2025-10.jpeg"
+        },
+        {
+          "month": "2025-11",
+          "path": "images/iran/monthly/2025-11.jpeg"
+        },
+        {
+          "month": "2025-12",
+          "path": "images/iran/monthly/2025-12.jpeg"
+        },
+        {
+          "month": "2026-01",
+          "path": "images/iran/monthly/2026-01.jpeg"
+        },
+        {
+          "month": "2026-02",
+          "path": "images/iran/monthly/2026-02.jpeg"
+        },
+        {
+          "month": "2026-03",
+          "path": "images/iran/monthly/2026-03.jpeg"
+        },
+        {
+          "month": "2026-04",
+          "path": "images/iran/monthly/2026-04.jpeg"
+        },
+        {
+          "month": "2026-05",
+          "path": "images/iran/monthly/2026-05.jpeg"
+        },
+        {
+          "month": "2026-06",
+          "path": "images/iran/monthly/2026-06.jpeg"
+        },
+        {
+          "month": "2026-07",
+          "path": "images/iran/monthly/2026-07.jpeg"
+        },
+        {
+          "month": "2026-08",
+          "path": "images/iran/monthly/2026-08.jpeg"
+        },
+        {
+          "month": "2026-09",
+          "path": "images/iran/monthly/2026-09.jpeg"
+        },
+        {
+          "month": "2026-10",
+          "path": "images/iran/monthly/2026-10.jpeg"
+        }
+      ],
+      "lightbox": {
+        "earliest": {
+          "date": "2025-10",
+          "path": "images/iran/monthly/2025-10.jpeg"
+        },
+        "latest": {
+          "date": "2026-10",
+          "path": "images/iran/monthly/2026-10.jpeg"
+        }
+      },
+      "diff": "images/iran/diff.jpeg",
+      "map": "maps/iran.json",
+      "municipalities": {
+        "west_azarbaijan": {
+          "csv": "tables/iran/west_azarbaijan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/west_azarbaijan/data_raw.csv"
+        },
+        "east_azarbaijan": {
+          "csv": "tables/iran/east_azarbaijan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/east_azarbaijan/data_raw.csv"
+        },
+        "ardebil": {
+          "csv": "tables/iran/ardebil/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/ardebil/data_raw.csv"
+        },
+        "gilan": {
+          "csv": "tables/iran/gilan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/gilan/data_raw.csv"
+        },
+        "kordestan": {
+          "csv": "tables/iran/kordestan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/kordestan/data_raw.csv"
+        },
+        "kermanshah": {
+          "csv": "tables/iran/kermanshah/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/kermanshah/data_raw.csv"
+        },
+        "ilam": {
+          "csv": "tables/iran/ilam/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/ilam/data_raw.csv"
+        },
+        "khuzestan": {
+          "csv": "tables/iran/khuzestan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/khuzestan/data_raw.csv"
+        },
+        "north_khorasan": {
+          "csv": "tables/iran/north_khorasan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/north_khorasan/data_raw.csv"
+        },
+        "golestan": {
+          "csv": "tables/iran/golestan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/golestan/data_raw.csv"
+        },
+        "razavi_khorasan": {
+          "csv": "tables/iran/razavi_khorasan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/razavi_khorasan/data_raw.csv"
+        },
+        "south_khorasan": {
+          "csv": "tables/iran/south_khorasan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/south_khorasan/data_raw.csv"
+        },
+        "sistan_and_baluchestan": {
+          "csv": "tables/iran/sistan_and_baluchestan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/sistan_and_baluchestan/data_raw.csv"
+        },
+        "bushehr": {
+          "csv": "tables/iran/bushehr/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/bushehr/data_raw.csv"
+        },
+        "hormozgan": {
+          "csv": "tables/iran/hormozgan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/hormozgan/data_raw.csv"
+        },
+        "mazandaran": {
+          "csv": "tables/iran/mazandaran/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/mazandaran/data_raw.csv"
+        },
+        "semnan": {
+          "csv": "tables/iran/semnan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/semnan/data_raw.csv"
+        },
+        "zanjan": {
+          "csv": "tables/iran/zanjan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/zanjan/data_raw.csv"
+        },
+        "qazvin": {
+          "csv": "tables/iran/qazvin/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/qazvin/data_raw.csv"
+        },
+        "markazi": {
+          "csv": "tables/iran/markazi/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/markazi/data_raw.csv"
+        },
+        "esfahan": {
+          "csv": "tables/iran/esfahan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/esfahan/data_raw.csv"
+        },
+        "chahar_mahall_and_bakhtiari": {
+          "csv": "tables/iran/chahar_mahall_and_bakhtiari/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/chahar_mahall_and_bakhtiari/data_raw.csv"
+        },
+        "kohgiluyeh_and_buyer_ahmad": {
+          "csv": "tables/iran/kohgiluyeh_and_buyer_ahmad/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/kohgiluyeh_and_buyer_ahmad/data_raw.csv"
+        },
+        "fars": {
+          "csv": "tables/iran/fars/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/fars/data_raw.csv"
+        },
+        "kerman": {
+          "csv": "tables/iran/kerman/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/kerman/data_raw.csv"
+        },
+        "hamadan": {
+          "csv": "tables/iran/hamadan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/hamadan/data_raw.csv"
+        },
+        "lorestan": {
+          "csv": "tables/iran/lorestan/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/lorestan/data_raw.csv"
+        },
+        "yazd": {
+          "csv": "tables/iran/yazd/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/yazd/data_raw.csv"
+        },
+        "qom": {
+          "csv": "tables/iran/qom/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/qom/data_raw.csv"
+        },
+        "tehran": {
+          "csv": "tables/iran/tehran/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/tehran/data_raw.csv"
+        },
+        "alborz": {
+          "csv": "tables/iran/alborz/data.csv",
+          "method": "bgsub_v1",
+          "raw_csv": "tables/iran/alborz/data_raw.csv"
+        }
+      },
+      "method": "bgsub_v1",
+      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+    }
+  },
+  "last_run_date": "2026-11-28",
+  "data_through": "2026-10"
 }

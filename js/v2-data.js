@@ -4,7 +4,9 @@
 window.stae = window.stae || {};
 
 stae.data = (() => {
-    const API_BASE_URL = "https://menantlanalysis.github.io/";
+    // Local preview (localhost) reads files from the same folder; the live site uses the absolute URL.
+    const API_BASE_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "" : "https://menantlanalysis.github.io/";
     const _cache = {};
 
     async function fetchJSON(path) {

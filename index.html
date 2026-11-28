@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b16">
     <meta property="og:title" content="Middle East & North Africa Nighttime Lights">
     <meta property="og:description" content="Satellite measurements reveal how conflict, sanctions, and recovery reshape the region's electrical grid.">
     <meta property="og:type" content="website">
@@ -10,17 +11,22 @@
     <meta property="og:image" content="https://menantlanalysis.github.io/display.jpeg">
     <title>Middle East & North Africa Nighttime Lights</title>
     <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/night.css">
 </head>
 <body>
 
-<!-- Masthead -->
 <header class="masthead" id="masthead">
     <div class="masthead__inner">
-        <a href="index.html" class="masthead__logo">Nighttime Lights</a>
+        <a href="index.html" class="masthead__logo"><span class="logo-dot"></span>Nighttime Lights</a>
         <button class="masthead__hamburger" id="nav-toggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
         </button>
         <ul class="masthead__nav" id="main-nav">
+            <li><a href="index.html" class="active">Overview</a></li>
+            <li class="has-menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Countries &#9662;</button>
+                <ul class="menu">
+                    <li><a href="country.html?country=egypt">Egypt</a></li><li><a href="country.html?country=iran">Iran</a></li><li><a href="country.html?country=iraq">Iraq</a></li><li><a href="country.html?country=jordan">Jordan</a></li><li><a href="country.html?country=lebanon">Lebanon</a></li><li><a href="country.html?country=libya">Libya</a></li><li><a href="country.html?country=sudan">Sudan</a></li><li><a href="country.html?country=syria">Syria</a></li><li><a href="country.html?country=yemen">Yemen</a></li>
+                </ul></li>
             <li><a href="articles/index.html">Articles</a></li>
             <li><a href="methodology.pdf">Methodology</a></li>
             <li><a href="mailto:menantlanalysis@gmail.com">Contact</a></li>
@@ -28,39 +34,70 @@
     </div>
 </header>
 
-<!-- Hero -->
-<section class="hero" id="hero">
-    <div class="hero__bg" style="background-image: url('display.jpeg');"></div>
-    <div class="hero__content">
-        <h1 class="hero__title">Tracking Light Across the Middle East &amp; North Africa</h1>
-        <p class="hero__subtitle">Nightly satellite measurements reveal how conflict, sanctions, and recovery reshape the region's economic activity.</p>
+<!-- Centrepiece: the region at night, in 3D -->
+<section class="stage-hero" id="hero">
+    <div class="stage-hero__title">
+        <span class="kicker">Nighttime lights data</span>
+        <h1 id="hero-headline">Explore nighttime lights across the Middle East &amp; North Africa</h1>
+        <p id="hero-sub">Monthly satellite measurements of night-time light (NASA VIIRS) for nine countries, down to governorates and districts. 2020 to present.</p>
+        <p class="hero-status" id="hero-status">Updated monthly</p>
     </div>
-    <div class="hero__scroll-indicator">&darr;</div>
+    <div class="scape" id="scape-hero"></div>
+    <div class="stage-hero__fade"></div>
 </section>
 
-<!-- Map Section -->
-<section class="section" id="map-section">
+
+<!-- Countries: compact sortable table -->
+<section class="section" id="cards-section">
     <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
-            <h2>Explore by Country</h2>
-            <p>Click a country on the map to explore its nighttime luminosity trends.</p>
+            <h2>Countries</h2>
+            <p>Total night-time light per country. Select a country for its trend, districts and industrial areas.</p>
         </div>
-        <div class="map-container reveal" id="region-map">
-            <div class="skeleton skeleton--chart"></div>
+        <div class="ztable-wrap reveal">
+            <table id="ctable" class="ctable">
+                <thead><tr>
+                    <th data-sort="name">Country</th>
+                    <th data-sort="latest" class="num" title="Total lit radiance, 3-month average (nW/cm²/sr summed over the country)">Total light, <span id="ct-month">latest</span></th>
+                    <th data-sort="yoy" class="num">vs a year ago</th>
+                    <th data-sort="since" class="num" id="ct-since">vs 2020</th>
+                    <th>Trend</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
         </div>
+        <p class="figure-note reveal">Same series as the 3D explorer above. Click a column to sort.</p>
     </div>
 </section>
 
-<!-- Country Cards -->
-<section class="section section--warm" id="cards-section">
-    <div class="container--full">
+
+<!-- Industrial areas -->
+<section class="section section--warm" id="industrial">
+    <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
-            <h2>Country Overview</h2>
+            <h2>Industrial areas</h2>
+            <p id="zones-overview-sub">Industrial cities, refineries, ports and free zones, tracked on their own.</p>
         </div>
-        <div class="cards-grid reveal" id="country-cards">
-            <!-- Populated by JS -->
+        <div class="zone-country-links reveal" id="zone-country-links"></div>
+        <p class="figure-note reveal">To see them in 3D, open Layers in the view above and switch on Industrial areas. Each country page has its own industrial section.</p>
+    </div>
+</section>
+
+<!-- Breakdown: where the light comes from (collapsed) -->
+<section class="section section--tight" id="breakdown-section">
+    <div class="container--wide">
+        <div class="fold">
+            <button class="fold__head" aria-expanded="false"><span><h3>Where the light comes from</h3><small>How much is gas flares, industry or everyday life, and how each changed.</small></span><i class="fold__chev"></i></button>
+            <div class="fold__body"><div id="breakdown-body">
+                <p class="zone-prelim" data-zones-prelim hidden></p>
+                <div class="breakdown-grid">
+                    <div class="chart-container" id="breakdown-share"><div class="skeleton skeleton--chart"></div></div>
+                    <div class="chart-container" id="breakdown-yoy"><div class="skeleton skeleton--chart"></div></div>
+                </div>
+                <p class="figure-note">Gas flares burn all night and can hide or fake a trend, so they are separated out. Change here compares January–October 2026 with the same months of 2025, so it can differ from the latest-month figures in the table above.</p>
+            </div></div>
         </div>
     </div>
 </section>
@@ -69,12 +106,11 @@
 <section class="section" id="methodology-section">
     <div class="callout reveal">
         <div class="section-divider"></div>
-        <p>Our data comes from NASA's VNP46A1 product — nightly radiance from the VIIRS Day/Night Band sensor aboard the Suomi NPP satellite, distributed via the LADSWEB archive. By tracking luminosity across municipalities, we build a proxy for economic activity, infrastructure health, and the impact of conflict on civilian life.</p>
+        <p>Our data comes from NASA's VNP46A1 product, nightly radiance from the VIIRS Day/Night Band sensor aboard the Suomi NPP satellite, distributed via the LADSWEB archive. By tracking luminosity across municipalities, we build a proxy for economic activity, infrastructure health, and the impact of conflict on civilian life.</p>
         <a href="methodology.pdf">Read the full methodology &rarr;</a>
     </div>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
     <div class="footer__inner">
         <span>&copy; 2025&ndash;2026 Nighttime Lights Analysis</span>
@@ -90,13 +126,22 @@
 <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/science@1.9.3/science.v1.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 
 <!-- App modules -->
+<script src="js/v2-theme.js"></script>
 <script src="js/v2-data.js"></script>
 <script src="js/v2-stats.js"></script>
 <script src="js/v2-charts.js"></script>
+<script src="js/v2-zones.js"></script>
 <script src="js/v2-map.js"></script>
+<script src="js/v2-tiles.js"></script>
 <script src="js/v2-landing.js"></script>
+<script src="js/v2-folds.js"></script>
+<script src="js/v2-landing-zones.js"></script>
+<script src="js/v2-nav.js"></script>
+<script type="module" src="js/v2-nightscape.js"></script>
+<script src="js/v2-scape-boot.js"></script>
 
 <!-- Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-20740W8TXW"></script>

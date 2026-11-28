@@ -57,12 +57,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         footerDate.textContent = `Last updated: ${config.last_run_date}`;
     }
 
+    const sanitizeName = name => name.replace(/\//g, "_").replace(/ /g, "_").trim().toLowerCase();
+
     // --- Hero ---
     const muniCount = Object.keys(country.municipalities).length;
     document.getElementById("hero-title").textContent = country.displayName;
-    document.getElementById("hero-subtitle").textContent =
-        `${muniCount} governorates tracked`;
-    document.getElementById("hero-bg").style.backgroundImage =
+    document.getElementById("hero-subtitle").textContent = "";
+    if (country.lightbox) document.getElementById("hero-bg").style.backgroundImage =
         `url('${API}${country.lightbox.latest.path}')`;
 
     // --- Satellite comparison (Juxtapose) ---
@@ -80,8 +81,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // --- Diff image ---
-    document.getElementById("diff-image").src = API + country.diff;
+    // --- Diff image (countries without satellite plates: hide the "Then and now" fold) ---
+    if (country.diff) document.getElementById("diff-image").src = API + country.diff;
+    if (!country.lightbox && !country.diff) {
+        const f = document.getElementById("fold-then-now"); if (f) f.style.display = "none";
+        const t = document.querySelector("#more .fold-group__title p"); if (t) t.textContent = "Each region on its own, and how we handle gas flares.";
+    }
 
     // --- Monthly Satellite Slider ---
     if (country.monthly && country.monthly.length > 0) {
@@ -98,6 +103,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
         const monthlySection = document.getElementById("monthly-section");
         if (monthlySection) monthlySection.style.display = "none";
+        const fm = document.getElementById("fold-monthly"); if (fm) fm.style.display = "none";
     }
 
     // --- Load municipality data + GeoJSON ---
@@ -118,28 +124,42 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // --- Update hero subtitle with YoY ---
-    if (countryStats && countryStats.yoy != null) {
-        const f = stae.stats.formatChange(countryStats.yoy);
-        const dir = countryStats.yoy >= 0 ? "increased" : "decreased";
-        document.getElementById("hero-subtitle").textContent =
-            `${muniCount} governorates tracked \u00B7 Luminosity has ${dir} ${Math.abs(countryStats.yoy).toFixed(1)}% year over year`;
-    }
+    // --- Hero: data-through line and neutral figures (same series as the 3D explorer, the trend line and the stat boxes) ---
+    let D = null, F = null;
+    try {
+        D = await stae.tiles.load(); const T = stae.tiles; F = T.figures(D, countryKey);
+        document.getElementById("hero-status").innerHTML = T.statusLine(D, config.last_run_date);
+        if (F) {
+            const set = (id, txt, cls) => { const e = document.getElementById(id); e.textContent = txt; if (cls !== undefined) e.className = cls; };
+            set("ht-month", T.monthLabel(F.month)); set("ht-latest", T.fmtVal(F.latest));
+            set("ht-yoy", T.fmtPct(F.yoy), T.cls(F.yoy)); set("ht-since", T.fmtPct(F.since), T.cls(F.since));
+            document.getElementById("ht-since-l").textContent = `vs ${F.sinceFrom}`;
+            document.getElementById("hero-tiles").hidden = false;
+        }
+    } catch (e) { console.warn("hero figures unavailable", e); }
 
-    // --- Time series chart ---
+    // --- Time series chart: nightly totals + the same monthly series as the headline figures ---
     const allEvents = (country.events || []).map(e => ({ ...e, color: "country" }));
+    const chartOpts = {};
+    if (F) {
+        chartOpts.trend = { x: D.months.map(m => m + "-15"), y: F.series, name: "3-month average" };
+        const gaps = (D.gaps && D.gaps[countryKey]) || [];
+        chartOpts.gapShapes = gaps.map(m => ({ type: "rect", xref: "x", yref: "paper", x0: m + "-01", x1: m + "-28", y0: 0, y1: 1, fillcolor: "rgba(255,179,71,0.16)", line: { width: 0 } }));
+        chartOpts.gapNotes = gaps.map(m => ({ x: m + "-15", y: 1, yref: "paper", yanchor: "bottom", text: `No data ${stae.tiles.monthLabel(m)}`, showarrow: false, font: { size: 11, color: "#ffb347" } }));
+    }
     stae.charts.renderTimeSeries("country-chart", aggregated, allEvents,
-        `Total Nighttime Luminosity: ${country.displayName}`);
+        `Night-time light: ${country.displayName}`, chartOpts);
 
     // --- Methodology / data note ---
     if (country.data_note) {
         const chartEl = document.getElementById("country-chart");
         if (chartEl && !document.getElementById("country-data-note")) {
-            const note = document.createElement("p");
+            const note = document.createElement("details");
             note.id = "country-data-note";
             note.className = "data-note";
-            note.style.cssText = "font-size:0.85rem;opacity:0.8;margin:0.5rem 0 1rem;padding:0.6rem 0.8rem;border-left:3px solid #f5b942;";
-            note.textContent = country.data_note;
+            const sum = document.createElement("summary"); sum.textContent = "About this data";
+            const body = document.createElement("p"); body.textContent = country.data_note;
+            note.append(sum, body);
             chartEl.insertAdjacentElement("afterend", note);
         }
     }
@@ -152,16 +172,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         el.className = `stat-box__value stat-box__value--${f.cls}`;
         el.textContent = f.text;
     }
-    if (countryStats) {
-        setStat("stat-yoy", countryStats.yoy);
-        setStat("stat-ytd", countryStats.ytd);
-        setStat("stat-qtd", countryStats.qtd);
-        setStat("stat-peak", countryStats.peak);
-    }
+    if (F) {
+        // same monthly series as the tiles: this year so far vs the same months last year (months present in both)
+        const s = F.series, n = s.length - 1, yr = D.months[n].slice(0, 4), py = String(+yr - 1);
+        let a = 0, b = 0, k = 0;
+        D.months.forEach((m, i) => { if (m.startsWith(yr)) { const j = D.months.indexOf(py + m.slice(4)); if (j >= 0 && s[i] != null && s[j] != null) { a += s[i]; b += s[j]; k++; } } });
+        setStat("stat-ytd", k && b > 0 ? (a / b - 1) * 100 : null);
+        const lbl = document.getElementById("stat-ytd-l"); if (lbl) lbl.textContent = `${stae.tiles.monthLabel(yr + "-01").slice(0, 3)}–${stae.tiles.monthLabel(D.months[n]).slice(0, 3)} ${yr} vs ${py}`;
+        let hi = -1, lo = -1;
+        s.forEach((v, i) => { if (v == null) return; if (hi < 0 || v > s[hi]) hi = i; if (lo < 0 || v < s[lo]) lo = i; });
+        const put = (id, i) => { const e = document.getElementById(id); if (e && i >= 0) { e.textContent = stae.tiles.monthLabel(D.months[i]); e.className = "stat-box__value stat-box__value--neutral"; } };
+        put("stat-hi", hi); put("stat-lo", lo);
+    } else { const sb = document.getElementById("stat-boxes"); if (sb) sb.style.display = "none"; }
 
     // --- Country choropleth map ---
     stae.map.renderCountryMap("country-map", muniYoY, geojsonData,
-        "Year-over-Year Peak Regional Luminosity Shift", (muniKey) => {
+        "Change vs a year ago", (muniKey) => {
             const card = document.getElementById(`muni-card-${muniKey}`);
             if (!card) return;
             card.setAttribute("open", "");
@@ -170,7 +196,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // --- Municipality cards ---
     const muniCardsEl = document.getElementById("muni-cards");
-    const sanitize = name => name.replace(/\//g, "_").replace(/ /g, "_").trim().toLowerCase();
+    const sanitize = sanitizeName;
     const formatName = key => key.replace(/_\(.*\)|_/g, " ").replace(/\b\w/g, l => l.toUpperCase()).trim();
 
     // Sort municipalities by |YoY| descending
@@ -277,6 +303,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
+    // keep the events list short: first five, rest on request
+    (function () {
+        const tl = document.getElementById("events-timeline"), extra = tl ? tl.querySelectorAll(".is-extra") : [];
+        if (!extra.length) return;
+        tl.classList.add("is-collapsed");
+        const btn = document.createElement("button"); btn.className = "events-more"; btn.textContent = `Show all ${extra.length + 5} events`;
+        btn.addEventListener("click", () => { tl.classList.remove("is-collapsed"); btn.remove(); });
+        tl.insertAdjacentElement("afterend", btn);
+    })();
+
     // Observe new reveal elements (muni cards added dynamically)
     document.querySelectorAll(".muni-card.reveal").forEach(el => revealObserver.observe(el));
 
@@ -284,6 +320,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const rawEvents = country.events || [];
     if (rawEvents.length > 0) {
         document.getElementById("events-section").style.display = "";
+        const evLink = document.getElementById("subnav-events"); if (evLink) evLink.style.display = "";
         const timeline = document.getElementById("events-timeline");
 
         const allTimelineEvents = rawEvents
@@ -305,6 +342,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </div>
                 <div class="timeline__chart" id="${chartId}"></div>
             `;
+            if (i >= 5) item.classList.add("is-extra");
             timeline.appendChild(item);
 
             // Slice: 3 months before → 3 months after

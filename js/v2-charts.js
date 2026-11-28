@@ -9,7 +9,8 @@ stae.charts = (() => {
         el.querySelectorAll(".skeleton").forEach(s => s.remove());
     }
 
-    function renderTimeSeries(containerId, data, events, title) {
+    function renderTimeSeries(containerId, data, events, title, opts) {
+        opts = opts || {};
         const el = document.getElementById(containerId);
         if (!el) return;
         clearSkeleton(el);
@@ -54,25 +55,30 @@ stae.charts = (() => {
                 y: data.map(d => d.luminosity),
                 mode: "markers",
                 type: "scatter",
-                name: "Data Points",
-                marker: { color: "#1a7f37", opacity: 0.5, size: 4 }
+                name: "Each night",
+                marker: { color: "#2ee6a6", opacity: 0.55, size: 4 }
             },
-            {
+            // opts.trend: {x, y, name} — a monthly series (e.g. the one behind the headline figures) drawn instead of
+            // the LOESS fit, so the line and the figures above it always agree; null values are gaps (no data).
+            opts.trend ? {
+                x: opts.trend.x, y: opts.trend.y, mode: "lines+markers", name: opts.trend.name || "Monthly",
+                connectgaps: false, line: { color: "#8ecbff", width: 3 }, marker: { size: 4, color: "#8ecbff" }
+            } : {
                 x: smoothed.map(d => d.date),
                 y: smoothed.map(d => d.value),
                 mode: "lines",
-                name: "LOESS Fit",
-                line: { color: "#326891", width: 3 }
+                name: "Smoothed trend",
+                line: { color: "#8ecbff", width: 3 }
             },
-            {
+            opts.trend ? { x: [], y: [], type: "bar", visible: false, showlegend: false } : {
                 x: monthly.map(d => d.date),
                 y: monthly.map(d => d.value),
                 type: "bar",
                 name: "Monthly Avg",
-                marker: { color: "rgba(50, 104, 145, 0.2)" }
+                marker: { color: "rgba(142, 203, 255, 0.18)" }
             }
         ], {
-            title: { text: title, font: { family: "Georgia, serif", size: isMobile ? 14 : 18 }, x: 0.5 },
+            title: { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: isMobile ? 14 : 18 }, x: 0.5 },
             xaxis: {
                 title: isMobile ? undefined : "Date",
                 rangeslider: { visible: true },
@@ -80,21 +86,21 @@ stae.charts = (() => {
                 range: [priorDate.toISOString().slice(0, 10), latestDate.toISOString().slice(0, 10)]
             },
             yaxis: { title: isMobile ? undefined : "Luminosity (nW/sr/cm\u00B2)" },
-            shapes: [],
-            annotations: [],
+            shapes: opts.gapShapes || [],
+            annotations: opts.gapNotes || [],
             showlegend: !isMobile,
             legend: { x: 1, xanchor: "right", y: 1 },
             margin: isMobile ? { l: 35, r: 10, t: 40, b: 30 } : { l: 60, r: 20, t: 60, b: 50 },
             dragmode: "pan",
             paper_bgcolor: "rgba(0,0,0,0)",
             plot_bgcolor: "rgba(0,0,0,0)",
-            font: { family: "Georgia, serif" }
+            font: { family: "Space Grotesk, Inter, sans-serif" }
         }, { responsive: true });
 
         // Adaptive bar aggregation: monthly when zoomed in, quarterly when zoomed out
         const barTraceIndex = 2;
-        const defaultBarColor = "rgba(50, 104, 145, 0.2)";
-        const activeBarColor = "rgba(50, 104, 145, 0.6)";
+        const defaultBarColor = "rgba(142, 203, 255, 0.18)";
+        const activeBarColor = "rgba(142, 203, 255, 0.55)";
         let currentBarMode = "monthly";
 
         function quarterLabel(d) {
@@ -103,6 +109,7 @@ stae.charts = (() => {
         }
 
         function updateBars() {
+            if (opts.trend) return;
             // Measure actual bar pixel width from the plot area
             const plotWidth = el._fullLayout ? el._fullLayout.width - el._fullLayout.margin.l - el._fullLayout.margin.r : el.clientWidth;
             const xRange = el._fullLayout && el._fullLayout.xaxis ? el._fullLayout.xaxis.range : null;
@@ -135,7 +142,7 @@ stae.charts = (() => {
         el.on("plotly_click", (eventData) => {
             if (!eventData || !eventData.points || !eventData.points.length) return;
             const pt = eventData.points[0];
-            if (pt.curveNumber !== barTraceIndex) return;
+            if (pt.curveNumber !== barTraceIndex || opts.trend) return;
             const src = currentBarMode === "quarterly" ? quarterly : monthly;
             const colors = src.map((_, i) =>
                 i === pt.pointIndex ? activeBarColor : defaultBarColor
@@ -153,8 +160,8 @@ stae.charts = (() => {
             btn.addEventListener("click", () => {
                 visible = !visible;
                 Plotly.relayout(el, {
-                    shapes: visible ? eventShapes : [],
-                    annotations: visible ? eventAnnotations : []
+                    shapes: (visible ? eventShapes : []).concat(opts.gapShapes || []),
+                    annotations: (visible ? eventAnnotations : []).concat(opts.gapNotes || [])
                 });
                 btn.textContent = visible ? "Hide Events" : "Show Events";
                 btn.classList.toggle("chart-events-toggle--active", visible);
@@ -190,7 +197,7 @@ stae.charts = (() => {
             yVals = science.stats.loess().bandwidth(0.3)(numDates, values);
         } catch { /* use raw */ }
 
-        const color = opts && opts.color ? opts.color : "#326891";
+        const color = opts && opts.color ? opts.color : "#8ecbff";
 
         // Optional shaded range (e.g. event period)
         const shapes = [];
@@ -221,7 +228,7 @@ stae.charts = (() => {
             xaxis.tickmode = "array";
             xaxis.tickvals = [first, last];
             xaxis.ticktext = [fmtDate(first), fmtDate(last)];
-            xaxis.tickfont = { size: 9, family: "Helvetica Neue, Arial, sans-serif", color: "#999" };
+            xaxis.tickfont = { size: 9, family: "Helvetica Neue, Arial, sans-serif", color: "#8d97b4" };
         }
 
         const h = el.clientHeight || 80;
@@ -232,7 +239,7 @@ stae.charts = (() => {
             mode: "lines",
             line: { color, width: 2 },
             fill: "tozeroy",
-            fillcolor: color.replace(")", ", 0.1)").replace("rgb", "rgba"),
+            fillcolor: "rgba(142, 203, 255, 0.16)",
             hoverinfo: "skip"
         }], {
             height: h,

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Areas — Nighttime Lights</title>
+<meta name="robots" content="noindex">
+<script>
+  // Industrial areas now live inside each country's deep dive.
+  (function () {
+    var q = new URLSearchParams(location.search), c = q.get("country"), z = q.get("zone");
+    if (c) location.replace("country.html?country=" + encodeURIComponent(c) + (z ? "&zone=" + encodeURIComponent(z) : "") + "#industrial");
+    else location.replace("index.html#industrial");
+  })();
+</script>
+</head>
+<body><p><a href="index.html#industrial">Industrial areas</a> are now part of each country's page.</p></body>
+</html>

@@ -3,40 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b16">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://menantlanalysis.github.io/">
     <title>Nighttime Lights</title>
     <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/night.css">
     <link rel="stylesheet" href="https://s3.amazonaws.com/cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css">
 </head>
 <body>
 
-<!-- Masthead -->
 <header class="masthead" id="masthead">
     <div class="masthead__inner">
-        <a href="index.html" class="masthead__back">&larr; <span class="masthead__back-full">Back to Overview</span><span class="masthead__back-short">Back</span></a>
-        <a href="index.html" class="masthead__logo">Nighttime Lights</a>
+        <a href="index.html" class="masthead__logo"><span class="logo-dot"></span>Nighttime Lights</a>
         <button class="masthead__hamburger" id="nav-toggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
         </button>
         <ul class="masthead__nav" id="main-nav">
+            <li><a href="index.html">Overview</a></li>
+            <li class="has-menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Countries &#9662;</button>
+                <ul class="menu">
+                    <li><a href="country.html?country=egypt">Egypt</a></li><li><a href="country.html?country=iran">Iran</a></li><li><a href="country.html?country=iraq">Iraq</a></li><li><a href="country.html?country=jordan">Jordan</a></li><li><a href="country.html?country=lebanon">Lebanon</a></li><li><a href="country.html?country=libya">Libya</a></li><li><a href="country.html?country=sudan">Sudan</a></li><li><a href="country.html?country=syria">Syria</a></li><li><a href="country.html?country=yemen">Yemen</a></li>
+                </ul></li>
+            <li><a href="articles/index.html">Articles</a></li>
             <li><a href="methodology.pdf">Methodology</a></li>
             <li><a href="mailto:menantlanalysis@gmail.com">Contact</a></li>
         </ul>
     </div>
 </header>
 
-<!-- Hero (populated by JS) -->
-<section class="hero hero--short" id="country-hero">
+<!-- Hero: this country in 3D -->
+<section class="country-stage" id="country-hero">
     <div class="hero__bg" id="hero-bg"></div>
-    <div class="hero__content">
-        <h1 class="hero__title" id="hero-title">Loading...</h1>
-        <p class="hero__subtitle" id="hero-subtitle"></p>
+    <div class="country-stage__title">
+        <span class="kicker">Country</span>
+        <h1 id="hero-title">Loading...</h1>
+        <p class="hero-status" id="hero-status">Updated monthly</p>
+        <div class="hero-tiles" id="hero-tiles" hidden>
+            <div class="tile"><span>Total light, <i id="ht-month"></i></span><b id="ht-latest"></b></div>
+            <div class="tile"><span>vs a year ago</span><b id="ht-yoy"></b></div>
+            <div class="tile"><span id="ht-since-l">vs 2020</span><b id="ht-since"></b></div>
+        </div>
+        <p id="hero-subtitle" hidden></p>
+    </div>
+    <div class="scape" id="scape-country"></div>
+</section>
+
+<nav class="subnav" id="subnav" aria-label="On this page">
+    <div class="subnav__inner">
+        <a href="#trend">Trend</a><a href="#governorates">Map</a><a href="#districts">Districts</a>
+        <a href="#industrial">Industrial areas</a><a href="#events-section" id="subnav-events" style="display:none">Events</a><a href="#more">More detail</a>
+    </div>
+</nav>
+
+<!-- Time Series Chart -->
+<section class="section" id="trend">
+    <div class="container--wide">
+        <div class="section-header reveal">
+            <hr class="section-header__rule">
+            <h2>How the light has changed</h2>
+            <p>Total night-time light for the whole country: each night, and the 3-month average behind the figures above.</p>
+        </div>
+        <div class="chart-container reveal" id="country-chart">
+            <div class="skeleton skeleton--chart"></div>
+        </div>
+        <div class="stat-row reveal" id="stat-boxes">
+            <div class="stat-box"><div class="stat-box__label" id="stat-ytd-l">This year so far vs last year</div><div id="stat-ytd" class="stat-box__value stat-box__value--neutral">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Brightest month since 2020</div><div id="stat-hi" class="stat-box__value stat-box__value--neutral">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Dimmest month since 2020</div><div id="stat-lo" class="stat-box__value stat-box__value--neutral">...</div></div>
+        </div>
     </div>
 </section>
 
-<!-- Satellite Comparison -->
-<section class="section" id="comparison-section">
+
+
+
+
+
+
+
+
+<!-- Regional Choropleth -->
+<section class="section" id="governorates">
+    <div class="container--wide">
+        <div class="section-header reveal">
+            <hr class="section-header__rule">
+            <h2>Region by region</h2>
+            <p>Green = brighter than a year ago, red = dimmer. Click a region to see its detail.</p>
+        </div>
+        <div class="map-container reveal" id="country-map">
+            <div class="skeleton skeleton--chart"></div>
+        </div>
+    </div>
+</section>
+<!-- District breakdown (ADM2) -->
+<section class="section" id="districts" style="display: none;">
+    <div class="container--wide">
+        <div class="section-header reveal">
+            <hr class="section-header__rule">
+            <h2>District by district</h2>
+            <p id="districts-sub">Finer than governorates: mean light in each district.</p>
+        </div>
+        <p class="zone-prelim reveal" id="dt-pending" hidden></p>
+        <div id="dt-wrap" class="reveal">
+            <div class="dt-tools"><input id="dt-search" type="search" placeholder="Find a district…" aria-label="Find a district"><select id="dt-adm1" aria-label="Filter by governorate"><option value="">All governorates</option></select></div>
+            <div class="ztable-wrap dt-scroll">
+                <table id="dtable">
+                    <thead><tr>
+                        <th data-sort="name">District</th><th data-sort="adm1">Governorate</th>
+                        <th data-sort="area" class="num">Area (km²)</th><th data-sort="pop" class="num">Population</th>
+                        <th data-sort="now" class="num" title="nW/cm²/sr, area-weighted mean over the district">Mean light</th><th data-sort="yoy" class="num" id="dt-year-head">vs year earlier</th>
+                        <th data-sort="since" class="num" id="dt-since-head">Since 2020</th><th>Trend</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="figure-note" id="districts-note"></p>
+        </div>
+    </div>
+</section>
+<!-- Industrial areas (per-zone detail lives here) -->
+<section class="section section--warm" id="industrial" style="display: none;">
+    <div class="container--wide">
+        <div class="section-header reveal">
+            <hr class="section-header__rule">
+            <h2>Industrial areas</h2>
+            <p id="zones-section-sub"></p>
+        </div>
+        <p class="zone-prelim reveal" data-zones-prelim hidden></p>
+        <div class="stat-row reveal">
+            <div class="stat-box"><div class="stat-box__label">Areas tracked</div><div id="zs-count" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Brighter than last year</div><div id="zs-up" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Median change</div><div id="zs-median" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Industrial share of light</div><div id="zs-share" class="stat-box__value">...</div></div>
+        </div>
+        <div class="map-container reveal" id="zones-map" style="margin-top: var(--space-lg);"><div class="skeleton skeleton--chart"></div></div>
+        <div class="zone-toolbar">
+            <label class="zone-toolbar__toggle"><input type="checkbox" id="tg-flares" checked> <span class="zone-swatch zone-swatch--flare"></span> Flares we exclude</label>
+            <label class="zone-toolbar__toggle" id="tg-stacks-wrap"><input type="checkbox" id="tg-stacks"> <span class="zone-swatch zone-swatch--stack"></span> Refinery / LNG stacks (not yet masked)</label>
+        </div>
+        <div class="ztable-wrap reveal" style="margin-top: var(--space-xl);">
+            <table class="ztable" id="ztable">
+                <thead><tr>
+                    <th data-sort="name">Area</th><th data-sort="type">Type</th>
+                    <th data-sort="area_km2" class="num">Land (km²)</th><th data-sort="rad_px_y0" class="num"><span class="y0"></span> (nW/px)</th>
+                    <th data-sort="rad_px_y1" class="num"><span class="y1"></span> (nW/px)</th><th data-sort="yoy_pct" class="num">Change</th>
+                    <th data-sort="lp_intensity" class="num">Brighter lights</th><th data-sort="lp_litshare" class="num">More area lit</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p class="figure-note">Click a row to open the area. "Brighter lights" and "More area lit" split the change (log points) into how much each lit pixel brightened versus how many more pixels are lit.</p>
+
+        <div id="zdetail" style="display:none; margin-top: var(--space-xl);">
+            <div class="section-header"><h3 id="zd-title" style="font-size:1.8rem">Area</h3><p id="zd-sub"></p></div>
+            <div class="stat-row" id="zd-stats">
+                <div class="stat-box"><div class="stat-box__label"><span class="y0"></span> light per pixel</div><div id="zd-y0" class="stat-box__value">...</div></div>
+                <div class="stat-box"><div class="stat-box__label"><span class="y1"></span> light per pixel</div><div id="zd-y1" class="stat-box__value">...</div></div>
+                <div class="stat-box"><div class="stat-box__label">Change</div><div id="zd-yoy" class="stat-box__value">...</div></div>
+                <div class="stat-box"><div class="stat-box__label">Flare pixels removed</div><div id="zd-flare" class="stat-box__value">...</div></div>
+            </div>
+            <div class="zdetail-grid">
+                <div class="chart-container" id="zd-chart" style="min-height:380px;"></div>
+                <div class="map-container" id="zd-map" style="min-height:300px;height:300px;"></div>
+            </div>
+            <dl class="zfacts" id="zd-facts"></dl>
+        </div>
+    </div>
+</section>
+<!-- Events Timeline -->
+<section class="section" id="events-section" style="display: none;">
+    <div class="container--wide">
+        <div class="section-header reveal">
+            <hr class="section-header__rule">
+            <h2>Key events</h2>
+        </div>
+        <div class="timeline reveal" id="events-timeline"></div>
+    </div>
+</section>
+<!-- More detail: secondary material, collapsed -->
+<section class="section fold-group" id="more">
+    <div class="container--wide">
+        <div class="fold-group__title"><h2>More detail</h2><p>Satellite images, each region on its own, and how we handle gas flares.</p></div>
+    <div class="fold" id="fold-then-now">
+        <button class="fold__head" aria-expanded="false"><span><h3>Then and now</h3><small>Satellite images, side by side</small></span><i class="fold__chev"></i></button>
+        <div class="fold__body"><div id="then-now">
     <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
@@ -49,30 +200,12 @@
             <figcaption class="diff-image__caption">Difference map: green indicates increased luminosity, red indicates decrease.</figcaption>
         </figure>
     </div>
-</section>
-
-<!-- Time Series Chart -->
-<section class="section section--warm" id="chart-section">
-    <div class="container--wide">
-        <div class="section-header reveal">
-            <hr class="section-header__rule">
-            <h2>The Trend</h2>
-            <p>Aggregated nighttime luminosity across all governorates.</p>
-        </div>
-        <div class="chart-container reveal" id="country-chart">
-            <div class="skeleton skeleton--chart"></div>
-        </div>
-        <div class="stat-row reveal" id="stat-boxes">
-            <div class="stat-box"><div class="stat-box__label">Year over Year</div><div id="stat-yoy" class="stat-box__value stat-box__value--neutral">...</div></div>
-            <div class="stat-box"><div class="stat-box__label">Year to Date</div><div id="stat-ytd" class="stat-box__value stat-box__value--neutral">...</div></div>
-            <div class="stat-box"><div class="stat-box__label">Quarter to Date</div><div id="stat-qtd" class="stat-box__value stat-box__value--neutral">...</div></div>
-            <div class="stat-box"><div class="stat-box__label">Peak to Peak</div><div id="stat-peak" class="stat-box__value stat-box__value--neutral">...</div></div>
-        </div>
+</div>
+</div>
     </div>
-</section>
-
-<!-- Monthly Satellite Imagery -->
-<section class="section" id="monthly-section">
+    <div class="fold" id="fold-monthly">
+        <button class="fold__head" aria-expanded="false"><span><h3>Month-by-month satellite view</h3><small>The last year, one image per month</small></span><i class="fold__chev"></i></button>
+        <div class="fold__body"><div id="monthly-section">
     <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
@@ -92,24 +225,12 @@
             <div class="monthly-slider__current" id="monthly-current-label"></div>
         </div>
     </div>
-</section>
-
-<!-- Regional Choropleth -->
-<section class="section section--warm" id="choropleth-section">
-    <div class="container--wide">
-        <div class="section-header reveal">
-            <hr class="section-header__rule">
-            <h2>Governorate by Governorate</h2>
-            <p>Year-over-year peak luminosity change by region.</p>
-        </div>
-        <div class="map-container reveal" id="country-map">
-            <div class="skeleton skeleton--chart"></div>
-        </div>
+</div>
+</div>
     </div>
-</section>
-
-<!-- Municipality Cards -->
-<section class="section" id="muni-section">
+    <div class="fold" id="fold-details">
+        <button class="fold__head" aria-expanded="false"><span><h3>Every governorate</h3><small>Trend and timelapse for each one</small></span><i class="fold__chev"></i></button>
+        <div class="fold__body"><div id="details">
     <div class="container--full">
         <div class="section-header reveal">
             <hr class="section-header__rule">
@@ -120,20 +241,34 @@
             <!-- Populated by JS -->
         </div>
     </div>
-</section>
-
-<!-- Events Timeline -->
-<section class="section section--warm" id="events-section" style="display: none;">
+</div>
+</div>
+    </div>
+    <div class="fold" id="fold-flares">
+        <button class="fold__head" aria-expanded="false"><span><h3>How we handle gas flares</h3><small>Flares burn all night and are left out of our figures</small></span><i class="fold__chev"></i></button>
+        <div class="fold__body"><div id="flares" style="display: none;">
     <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
-            <h2>Key Events</h2>
+            <h2>Setting Flares Aside</h2>
+            <p>Gas flaring is bright, constant and has nothing to do with lighting. We remove it before measuring.</p>
         </div>
-        <div class="timeline reveal" id="events-timeline"></div>
+        <p class="zone-prelim reveal" data-zones-prelim hidden></p>
+        <div class="stat-row reveal">
+            <div class="stat-box"><div class="stat-box__label">All light vs last year</div><div id="fl-all" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Flares removed vs last year</div><div id="fl-free" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Light from flares</div><div id="fl-share" class="stat-box__value">...</div></div>
+            <div class="stat-box"><div class="stat-box__label">Flare sites excluded</div><div id="fl-sites" class="stat-box__value">...</div></div>
+        </div>
+        <div class="chart-container reveal" id="flare-series" style="margin-top: var(--space-lg);"></div>
+        <ul class="method-list reveal" id="method-list"></ul>
+    </div>
+</div>
+</div>
+    </div>
     </div>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
     <div class="footer__inner">
         <span>&copy; 2025&ndash;2026 Nighttime Lights Analysis</span>
@@ -150,14 +285,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/science@1.9.3/science.v1.min.js"></script>
 <script src="https://s3.amazonaws.com/cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 
 <!-- App modules -->
+<script src="js/v2-theme.js"></script>
 <script src="js/v2-data.js"></script>
 <script src="js/v2-stats.js"></script>
 <script src="js/v2-charts.js"></script>
+<script src="js/v2-zones.js"></script>
 <script src="js/v2-map.js"></script>
 <script src="js/v2-monthly-slider.js"></script>
+<script src="js/v2-tiles.js"></script>
 <script src="js/v2-country.js"></script>
+<script src="js/v2-country-zones.js"></script>
+<script src="js/v2-country-districts.js"></script>
+<script src="js/v2-folds.js"></script>
+<script src="js/v2-nav.js"></script>
+<script type="module" src="js/v2-nightscape.js"></script>
+<script src="js/v2-scape-boot.js"></script>
 
 <!-- Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-20740W8TXW"></script>

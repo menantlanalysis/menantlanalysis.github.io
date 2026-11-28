@@ -5,7 +5,7 @@ window.stae = window.stae || {};
 
 stae.map = (() => {
 
-    const COUNTRY_KEYS = ["syria", "lebanon", "yemen", "libya", "iran", "egypt"];
+    const COUNTRY_KEYS = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
 
     /**
      * Render the MENA region map on the landing page.
@@ -37,7 +37,7 @@ stae.map = (() => {
             const label = key.charAt(0).toUpperCase() + key.slice(1);
             const hoverTexts = locations.map(name => `<b>${label}</b><br>${name}`);
 
-            const fillColor = "rgba(50, 104, 145, 0.45)";
+            const fillColor = "rgba(98, 150, 230, 0.30)";
 
             traces.push({
                 type: "choroplethmap",
@@ -49,7 +49,7 @@ stae.map = (() => {
                 showscale: false,
                 hoverinfo: "text",
                 hovertext: hoverTexts,
-                marker: { line: { color: "#ffffff", width: 1.5 } },
+                marker: { line: { color: "rgba(190,210,255,0.75)", width: 1.2 } },
                 name: key
             });
             countryOrder.push(key);
@@ -60,7 +60,7 @@ stae.map = (() => {
             height: 550,
             autosize: true,
             map: {
-                style: "light",
+                style: "dark",
                 center: { lon: 40, lat: 27 },
                 zoom: 3.2
             },
@@ -75,11 +75,17 @@ stae.map = (() => {
             layout.map.zoom = 2.2;
         }
 
-        Plotly.newPlot(el, traces, layout, {
+        const regionSeq = (el._zoneSeq = (el._zoneSeq || 0) + 1);
+        const regionDone = Plotly.newPlot(el, traces, layout, {
             responsive: true,
             displayModeBar: false,
             scrollZoom: false
         });
+
+        // Industrial-area overlay (js/v2-zones.js), if loaded; skipped if the map was redrawn meanwhile
+        if (stae.zones && stae.zones.decorateRegionMap) {
+            regionDone.then(() => { if (el._zoneSeq === regionSeq) stae.zones.decorateRegionMap(el, () => el._zoneSeq === regionSeq); }).catch(() => {});
+        }
 
         // --- Pointer cursor on the map canvas ---
         const mapCanvas = el.querySelector(".maplibregl-canvas");
@@ -95,17 +101,17 @@ stae.map = (() => {
 
             // Restore previous if any
             if (hoveredIdx >= 0 && hoveredIdx < countryOrder.length) {
-                Plotly.restyle(el, { "marker.line.width": 1.5, "marker.line.color": "#ffffff" }, [hoveredIdx]);
+                Plotly.restyle(el, { "marker.line.width": 1.2, "marker.line.color": "rgba(190,210,255,0.75)" }, [hoveredIdx]);
             }
             hoveredIdx = idx;
-            Plotly.restyle(el, { "marker.line.width": 2.5, "marker.line.color": "#326891" }, [idx]);
+            Plotly.restyle(el, { "marker.line.width": 2.5, "marker.line.color": "#8ecbff" }, [idx]);
         });
 
         el.on("plotly_unhover", (eventData) => {
             if (!eventData.points || !eventData.points.length) return;
             const idx = eventData.points[0].curveNumber;
             if (idx < countryOrder.length) {
-                Plotly.restyle(el, { "marker.line.width": 1.5, "marker.line.color": "#ffffff" }, [idx]);
+                Plotly.restyle(el, { "marker.line.width": 1.2, "marker.line.color": "rgba(190,210,255,0.75)" }, [idx]);
             }
             if (idx === hoveredIdx) hoveredIdx = -1;
         });
@@ -151,10 +157,10 @@ stae.map = (() => {
             if (yoy != null) {
                 zValues.push(yoy);
                 const f = stae.stats.formatChange(yoy);
-                hoverTexts.push(`${name}<br>YoY: ${f.text}`);
+                hoverTexts.push(`${name}<br>vs last year: ${f.text}`);
             } else {
                 zValues.push(0);
-                hoverTexts.push(`${name}<br>YoY: N/A`);
+                hoverTexts.push(`${name}<br>vs last year: n/a`);
             }
         });
 
@@ -164,14 +170,6 @@ stae.map = (() => {
         let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
         geojson.features.forEach(feature => {
             if (!feature.geometry || !feature.geometry.coordinates) return;
-            const coords = feature.geometry.coordinates.flat(3);
-            for (let i = 0; i < coords.length; i += 2) {
-                if (Number.isFinite(coords[i]) && Number.isFinite(coords[i+1])) {
-                    minLon = Math.min(minLon, coords[i]);
-                    maxLon = Math.max(maxLon, coords[i]);
-                    // coords might be [lon, lat] pairs in nested arrays
-                }
-            }
             // Use proper traversal for nested geometry
             const walkCoords = (c) => {
                 if (typeof c[0] === "number") {
@@ -187,9 +185,16 @@ stae.map = (() => {
         });
 
         const centerLon = (minLon + maxLon) / 2;
-        const centerLat = (minLat + maxLat) / 2;
+        const centerLat = (Math.atan(Math.sinh((Math.log(Math.tan(Math.PI / 4 + maxLat * Math.PI / 360)) + Math.log(Math.tan(Math.PI / 4 + minLat * Math.PI / 360))) / 2)) * 180) / Math.PI;
         const span = Math.max(maxLon - minLon, maxLat - minLat);
-        let zoom = span > 40 ? 2 : span > 20 ? 3 : span > 10 ? 4 : span > 5 ? 5 : span > 2 ? 6 : 7;
+        // Fit the country to the container (web-mercator: 512 px tiles) with a little padding
+        const mapW = Math.max(el.clientWidth || 800, 320), mapH = 550 - (title ? 60 : 0);
+        const lonSpan = Math.max(maxLon - minLon, 0.2), latSpan = Math.max(maxLat - minLat, 0.2);
+        const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+        const latFrac = Math.max((mercY(maxLat) - mercY(minLat)) / (2 * Math.PI), 1e-4);
+        const zoom = Math.max(1.5, Math.min(9, Math.min(
+            Math.log2(mapW / 512 / (lonSpan / 360)),
+            Math.log2(mapH / 512 / latFrac)) - 0.25));
 
         const isMobile = window.innerWidth < 768;
         const choropleth = {
@@ -200,21 +205,21 @@ stae.map = (() => {
             zmin: -maxAbs,
             zmax: maxAbs,
             featureidkey: "properties.name",
-            colorscale: [[0, "#cf222e"], [0.5, "#ffffff"], [1, "#1a7f37"]],
+            colorscale: [[0, "#ff4d6d"], [0.5, "#2a3350"], [1, "#2ee6a6"]],
             autocolorscale: false,
             colorbar: {
-                title: { text: "Peak YoY (%)" },
+                title: { text: "Change vs last year (%)" },
                 titleside: "right"
             },
             hoverinfo: "text",
             hovertext: hoverTexts,
-            marker: { line: { color: "white", width: 0.8 } },
-            name: "YoY Change"
+            marker: { line: { color: "rgba(255,255,255,0.35)", width: 0.8 } },
+            name: "Change vs last year"
         };
 
         if (isMobile) {
             choropleth.colorbar = {
-                title: { text: "Peak YoY (%)" },
+                title: { text: "Change vs last year (%)" },
                 orientation: "h",
                 y: 1, yanchor: "bottom",
                 x: 0.5, xanchor: "center",
@@ -222,18 +227,23 @@ stae.map = (() => {
             };
         }
 
-        Plotly.newPlot(el, [choropleth], {
-            title: title ? { text: title, font: { family: "Georgia, serif", size: 18 }, x: 0.5 } : undefined,
+        const countryDone = Plotly.newPlot(el, [choropleth], {
+            title: title ? { text: title, font: { family: "Space Grotesk, Inter, sans-serif", size: 18 }, x: 0.5 } : undefined,
             height: 550,
             autosize: true,
             map: {
-                style: "light",
+                style: "dark",
                 center: { lon: centerLon, lat: centerLat },
                 zoom: zoom
             },
             margin: { l: 0, r: 0, t: title ? 60 : 0, b: 0 },
             paper_bgcolor: "rgba(0,0,0,0)"
         }, { responsive: true, displayModeBar: false });
+
+        // Industrial-area overlay (js/v2-zones.js), if loaded
+        if (stae.zones && stae.zones.decorateCountryMap) {
+            countryDone.then(() => stae.zones.decorateCountryMap(el)).catch(() => {});
+        }
 
         // Hide maplibre controls
         const ctrl = el.querySelector(".maplibregl-control-container");

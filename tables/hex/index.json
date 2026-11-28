@@ -1,0 +1,106 @@
+{
+ "schema_version": 1,
+ "countries": {
+  "egypt": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "iran": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "iraq": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "jordan": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "lebanon": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "libya": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": [
+    "2026-07"
+   ]
+  },
+  "sudan": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "syria": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  },
+  "yemen": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6,
+    7
+   ],
+   "gaps": []
+  }
+ }
+}

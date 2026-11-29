@@ -173,9 +173,9 @@ function mount(root, opts) {
     controls.screenSpacePanning = false;                                   // two-finger pan slides along the ground
     renderer.domElement.style.touchAction = "pan-y";                       // OrbitControls forces "none", which trapped the page under the 3D view
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    controls.autoRotate = !reduceMotion && !focus;
-    const DIR = new THREE.Vector3(-0.18, 0.6, 0.78).normalize();
-    const DIR_MOBILE = new THREE.Vector3(-0.1, 0.84, 0.53).normalize();
+    controls.autoRotate = false;        // the default view is top-down, north up: a slow spin would turn the map in its own plane
+    // default view: looking straight down, north up (a ~4 degree lean keeps the tallest columns readable); drag to tilt
+    const TOP = new THREE.Vector3(0, 1, 0.07).normalize();
     function bboxOf(cs) {
         let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
         for (const k of cs) for (const g of byCountry[k] || []) for (const poly of g.polys) for (const [lo, la] of poly[0]) {
@@ -193,8 +193,7 @@ function mount(root, opts) {
     let tween = null, selectedCountry = focus, selectedGov = null, hover = null;
     function flyTo(cs, instant) {
         const v = viewFor(cs), mobile = small();
-        const dir = instant ? (mobile ? DIR_MOBILE : DIR).clone() : camera.position.clone().sub(controls.target).normalize();
-        if (cs.length === 1) dir.lerp(new THREE.Vector3(-0.1, mobile ? 0.88 : 0.72, mobile ? 0.48 : 0.68).normalize(), mobile ? 0.7 : 0.5).normalize();
+        const dir = TOP.clone();
         const toPos = v.target.clone().add(dir.multiplyScalar(v.dist));
         if (instant) { camera.position.copy(toPos); controls.target.copy(v.target); controls.update(); return; }
         tween = { t0: performance.now(), dur: 1400, fp: camera.position.clone(), ft: controls.target.clone(), tp: toPos, tt: v.target };
@@ -353,22 +352,26 @@ function mount(root, opts) {
     // A full-width 3D view that grabs every touch would trap the page; one that grabs none cannot be navigated. So on touch screens
     // the view starts in scroll mode and a button switches it to explore mode (and back). Mouse input is not affected.
     const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    let engaged = false, exploreBtn = null;
+    let engaged = false, exploreBtn = null, exploreHint = null;
     const panBox = bboxOf(ORDER);
     function setEngaged(on) {
         engaged = on; root.classList.toggle("scape--engaged", on);
         controls.touches = on ? { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN } : { ONE: -1, TWO: THREE.TOUCH.DOLLY_ROTATE };
         controls.enablePan = on; controls.rotateSpeed = on ? 0.8 : 1; renderer.domElement.style.touchAction = on ? "none" : "pan-y";
         if (on) { interacted = true; controls.autoRotate = false; tween = null; }
-        if (exploreBtn) { exploreBtn.setAttribute("aria-pressed", on); exploreBtn.querySelector("b").textContent = on ? "Done" : "Explore 3D"; exploreBtn.querySelector("small").textContent = on ? "drag to rotate \u00b7 pinch to zoom \u00b7 two fingers to pan" : "tap to rotate and zoom";
-            exploreBtn.classList.toggle("hint", on); clearTimeout(setEngaged.t); if (on) setEngaged.t = setTimeout(() => exploreBtn.classList.remove("hint"), 3500); }
+        if (exploreBtn) {
+            exploreBtn.setAttribute("aria-pressed", on); exploreBtn.querySelector("b").textContent = on ? "Done" : "Explore 3D";
+            clearTimeout(setEngaged.t); exploreHint.hidden = !on; exploreHint.classList.remove("gone");
+            if (on) setEngaged.t = setTimeout(() => exploreHint.classList.add("gone"), 2200);      // tiny how-to line, gone after a moment
+        }
         dirty = true;
     }
     if (coarse) {
         exploreBtn = document.createElement("button"); exploreBtn.type = "button"; exploreBtn.className = "scape__explore"; exploreBtn.setAttribute("aria-pressed", "false");
-        exploreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a1.6 1.6 0 0 1 1.6 1.6V11l1.3-.4a1.5 1.5 0 0 1 1.8.9l.2.5 1-.2a1.5 1.5 0 0 1 1.7 1.1l.6 2.4c.6 2.7-.3 5.2-2.4 6.6H11.6c-1.2-1-2.5-2.7-3.6-4.6l-1.6-2.8a1.4 1.4 0 0 1 2.3-1.5l1.3 1.3V3.6A1.6 1.6 0 0 1 12 2z"/></svg><span><b>Explore 3D</b><small>tap to rotate and zoom</small></span>';
+        exploreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a1.6 1.6 0 0 1 1.6 1.6V11l1.3-.4a1.5 1.5 0 0 1 1.8.9l.2.5 1-.2a1.5 1.5 0 0 1 1.7 1.1l.6 2.4c.6 2.7-.3 5.2-2.4 6.6H11.6c-1.2-1-2.5-2.7-3.6-4.6l-1.6-2.8a1.4 1.4 0 0 1 2.3-1.5l1.3 1.3V3.6A1.6 1.6 0 0 1 12 2z"/></svg><b>Explore 3D</b>';
+        exploreHint = document.createElement("div"); exploreHint.className = "scape__explore-hint"; exploreHint.textContent = "drag to tilt \u00b7 pinch to zoom \u00b7 2 fingers to pan"; exploreHint.hidden = true;
         exploreBtn.addEventListener("click", () => setEngaged(!engaged));
-        hud.appendChild(exploreBtn);
+        hud.appendChild(exploreBtn); hud.appendChild(exploreHint);
         // leave explore mode when the view scrolls away, so the page is never left in a mode the user cannot see
         new IntersectionObserver(es => { if (!es[0].isIntersecting && engaged) setEngaged(false); }, { threshold: 0 }).observe(root);
     }
@@ -517,7 +520,7 @@ function mount(root, opts) {
         const pl = PLACES[k]; if (!pl) return;
         selectedCountry = pl[2]; selectedGov = null; selectedHex = null; placeRing(null); targets();
         if (root.parentElement) root.parentElement.classList.add('is-focused');
-        const [x, y] = P(pl[0], pl[1]), target = new THREE.Vector3(x, 0.15, -y), dir = new THREE.Vector3(-0.1, 0.78, 0.62).normalize();
+        const [x, y] = P(pl[0], pl[1]), target = new THREE.Vector3(x, 0.15, -y), dir = TOP.clone();
         tween = { t0: performance.now(), dur: 2000, fp: camera.position.clone(), ft: controls.target.clone(), tp: target.clone().add(dir.multiplyScalar(pl[3])), tt: target };
         controls.autoRotate = false; interacted = true; updateHUD();
     }
@@ -613,7 +616,7 @@ function mount(root, opts) {
         if (tween) {
             const t = Math.min(1, (now - tween.t0) / tween.dur), e = ease(t);
             camera.position.lerpVectors(tween.fp, tween.tp, e); controls.target.lerpVectors(tween.ft, tween.tt, e); dirty = true;
-            if (t >= 1) { tween = null; if (!interacted && !focus && !selectedCountry) controls.autoRotate = !reduceMotion; }
+            if (t >= 1) { tween = null; }
         }
         let moving = false;
         for (const g of govs) {

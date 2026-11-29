@@ -98,7 +98,7 @@ export class HexLayer {
         const aH0 = mk("aH0", 1), aH1 = mk("aH1", 1), aC0 = mk("aC0", 1), aC1 = mk("aC1", 1);
         const aFl = mk("aFl", 1); for (let i = 0; i < n; i++) aFl.array[i] = d.fl[i] / 100; aFl.setUsage(T.StaticDrawUsage);
         const mat = new T.ShaderMaterial({
-            uniforms: Object.assign({ uT: { value: 1 }, uHmax: { value: 5 }, uGrow: { value: 0 }, uR: { value: R * SC * (res => res === 7 ? 0.95 : 1)(L.res) } }, this.uni),
+            uniforms: Object.assign({ uT: { value: 1 }, uHmax: { value: 5 }, uGrow: { value: 0 }, uGrey: { value: 0 }, uR: { value: R * SC * (res => res === 7 ? 0.95 : 1)(L.res) } }, this.uni),
             vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, transparent: false
         });
         const mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.visible = false; this.group.add(mesh);
@@ -210,7 +210,7 @@ void main() {
 }`;
 const FS = /* glsl */`
 uniform vec3 uP0, uP1, uP2, uP3, uP4, uUp, uDown, uNeutral, uFlare, uFogColor;
-uniform float uMode, uFogNear, uFogFar, uShowFl;
+uniform float uMode, uFogNear, uFogFar, uShowFl, uGrey;
 varying float vC, vShade, vDepth, vFl;
 vec3 magma(float t) {
     t = clamp(t, 0.0, 1.0) * 4.0;
@@ -224,6 +224,7 @@ void main() {
     if (uMode < 0.5) c = magma(0.06 + 0.94 * pow(clamp(vC, 0.0, 1.0), 0.9));
     else { float k = pow(abs(vC), 0.7); c = mix(uNeutral, vC >= 0.0 ? uUp : uDown, abs(vC) < 0.002 ? 0.0 : 0.3 + 0.7 * k); c = mix(c, vec3(1.0), 0.22 * k * k); }   // strong changes glow
     if (uShowFl > 0.5 && vFl > 0.03) c = mix(c, uFlare, 0.55);
+    if (uGrey > 0.001) { float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(c, vec3(0.05 + 0.4 * l) * vec3(0.93, 0.96, 1.0), 0.92 * uGrey); }     // another country is selected: this one goes muted grey
     c *= vShade;
     float f = clamp((vDepth - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
     c = mix(c, uFogColor, f);

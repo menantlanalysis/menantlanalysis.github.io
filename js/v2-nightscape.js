@@ -205,6 +205,9 @@ function mount(root, opts) {
     const initialMonth = opts.month != null ? opts.month : NM - 1;
 
     const PLATE = new THREE.Color("#101830");
+    // a country that is not selected goes to a muted grey (same lightness as its colour, so strong spots still read as brighter grey)
+    const greyOf = c => { const l = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b, v = 0.05 + 0.4 * l; return new THREE.Color(v * 0.93, v * 0.96, v); };
+    const dimmedC = c => !focus && !!selectedCountry && c !== selectedCountry;
     const usesHex = c => detail === "fine" && hexReady.has(c) && hexCovers(c);
     function hexCovers(c) {
         if (isGap(c, Math.round(month))) return false;
@@ -228,7 +231,7 @@ function mount(root, opts) {
                 cc *= clamp01(Math.log1p(g.d[m] / d0) / Math.log1p(2)); o.tgt = Math.abs(cc) * changeH() || 0.05;      // height = size of the change (up for both signs)
                 const k = Math.pow(Math.abs(cc), 0.7); o.tcol = NEUTRAL.clone().lerp(cc >= 0 ? UP : DOWN, y == null ? 0 : 0.3 + 0.7 * k).lerp(new THREE.Color(1, 1, 1), 0.22 * k * k);
             }
-            if (dim) { o.tgt = o.tgt > 0 ? o.tgt * 0.2 + 0.05 : o.tgt * 0.2; o.tcol.lerp(PLATE, 0.45); }
+            if (dim) { o.tgt = o.tgt > 0 ? o.tgt * 0.2 + 0.05 : o.tgt * 0.2; o.tcol = greyOf(o.tcol).lerp(PLATE, 0.2); }
         }
         hexTargets(); dirty = true; updateHUD();
     }
@@ -507,7 +510,7 @@ function mount(root, opts) {
         if (root.parentElement) root.parentElement.classList.toggle('is-focused', !!c);
         hud.querySelectorAll("[data-fly]").forEach(b => b.classList.toggle("active", b.dataset.fly === (c || "")));
         flyTo(c ? [c] : ORDER); targets(); lodAt = 0; updatePlaces();
-        for (const k in labels) labels[k].visible = !c || k !== c;
+        for (const k in labels) { labels[k].visible = !c || k !== c; labels[k].material.opacity = c ? 0.45 : 1; }       // other countries' names recede with their lights
     }
     hud.querySelectorAll("[data-fly]").forEach(b => b.addEventListener("click", () => { interacted = true; selectCountry(b.dataset.fly); }));
 
@@ -523,6 +526,7 @@ function mount(root, opts) {
         const [x, y] = P(pl[0], pl[1]), target = new THREE.Vector3(x, 0.15, -y), dir = TOP.clone();
         tween = { t0: performance.now(), dur: 2000, fp: camera.position.clone(), ft: controls.target.clone(), tp: target.clone().add(dir.multiplyScalar(pl[3])), tt: target };
         controls.autoRotate = false; interacted = true; updateHUD();
+        for (const k in labels) { labels[k].visible = k !== pl[2]; labels[k].material.opacity = 0.45; }
     }
     const govLabels = [];
     function updateGovLabels() {
@@ -626,11 +630,13 @@ function mount(root, opts) {
             o.grp.scale.y = s; o.edges.scale.y = s;
             if (!o.col.equals(o.tcol)) { o.col.lerp(o.tcol, 0.16); if ((Math.abs(o.col.r-o.tcol.r)+Math.abs(o.col.g-o.tcol.g)+Math.abs(o.col.b-o.tcol.b)) < 0.004) o.col.copy(o.tcol); o.mat.color.copy(o.col); moving = true; }
             const hv = hover === g || selectedGov === g; o.mat.opacity = 1;
-            if (hv !== o.hv) { o.hv = hv; o.edges.children.forEach(l => { l.material.opacity = hv ? 0.95 : 0.28; }); dirty = true; }
+            const eo = hv ? 0.95 : dimmedC(g.c) ? 0.1 : 0.28;                // borders of greyed countries fade back
+            if (eo !== o.eo) { o.eo = eo; o.hv = hv; o.edges.children.forEach(l => { l.material.opacity = eo; }); dirty = true; }
         }
         for (const k in hex.meshes) {
             const t = hex.meshes[k], u = t.mat.uniforms;
             if (u.uT.value < 1) { u.uT.value = u.uT.value > 0.99 ? 1 : u.uT.value + (1 - u.uT.value) * 0.13; moving = true; }
+            const gt = dimmedC(t.c) ? 1 : 0; if (u.uGrey.value !== gt) { u.uGrey.value += (gt - u.uGrey.value) * 0.2; if (Math.abs(gt - u.uGrey.value) < 0.01) u.uGrey.value = gt; moving = true; }
             if (t.grow !== t.growTo) { t.grow += (t.growTo - t.grow) * 0.14; if (Math.abs(t.growTo - t.grow) < 0.01) t.grow = t.growTo; u.uGrow.value = t.grow; moving = true; if (t.grow === 0) t.mesh.visible = false; }
         }
         lodTick(now);
@@ -646,6 +652,7 @@ function mount(root, opts) {
     const api = {
         setMonth: i => { stopPlay(); setMonth(i); }, setMode, play, flyTo: c => selectCountry(c), months, focus,
         view() { return { p: camera.position.toArray().map(v => +v.toFixed(3)), t: controls.target.toArray().map(v => +v.toFixed(3)), d: +camera.position.distanceTo(controls.target).toFixed(3), engaged }; },
+        screenOf(lon, lat) { const [x, y] = P(lon, lat); const v = new THREE.Vector3(x, 0.3, -y).project(camera), r = renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },
         setEngaged, setDetail, flyToPlace, setRes(r) { forcedRes = r; lodAt = 0; for (const c of hexReady) { const t = hex.meshes[c + ":" + r]; if (t && t.growTo !== 1) activate(c, r); } }, hexReady: () => [...hexReady],
         showNames(v) { wantLabels = v; if (lchk) lchk.checked = v; updateGovLabels(); },
         selectHexAt(lon, lat) { const res = forcedRes || 6; const t = hex.meshes[(focus || [...hexReady][0]) + ":" + res]; if (!t) return false; const [x, y] = P(lon, lat); const i = hex.cellAt(t, x, -y); if (i < 0) return false; selectedHex = { tile: t, i }; placeRing(selectedHex); updateHUD(); dirty = true; return true; },

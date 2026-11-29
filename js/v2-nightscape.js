@@ -16,7 +16,7 @@ window.stae = window.stae || {};
 
 const ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
 const MAGMA = ["#2a1a5e", "#5b1a86", "#b73779", "#fc8961", "#fdf3c4"].map(c => new THREE.Color(c));
-const UP = new THREE.Color("#2ee6a6"), DOWN = new THREE.Color("#ff4d6d"), NEUTRAL = new THREE.Color("#3b4670");
+const UP = new THREE.Color("#22d3ff"), DOWN = new THREE.Color("#ff6a1f"), NEUTRAL = new THREE.Color("#3b4670");
 const AMBER = new THREE.Color("#ffb347");
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -225,8 +225,8 @@ function mount(root, opts) {
                 let y, cc;
                 if (mode === "change") { y = yoy(g, m); cc = cChange(y); }
                 else { g.base = g.base != null ? g.base : g.v.slice(0, 12).reduce((a, b) => a + b, 0) / 12; y = g.base > 1e-6 ? g.v[m] / g.base - 1 : null; cc = cChangeCap(y, 4); }
-                cc *= clamp01(Math.log1p(g.d[m] / d0) / Math.log1p(2)); o.tgt = cc * changeH() || 0.05;
-                const k = Math.pow(Math.abs(cc), 0.7); o.tcol = NEUTRAL.clone().lerp(cc >= 0 ? UP : DOWN, y == null ? 0 : 0.25 + 0.75 * k);
+                cc *= clamp01(Math.log1p(g.d[m] / d0) / Math.log1p(2)); o.tgt = Math.abs(cc) * changeH() || 0.05;      // height = size of the change (up for both signs)
+                const k = Math.pow(Math.abs(cc), 0.7); o.tcol = NEUTRAL.clone().lerp(cc >= 0 ? UP : DOWN, y == null ? 0 : 0.3 + 0.7 * k).lerp(new THREE.Color(1, 1, 1), 0.22 * k * k);
             }
             if (dim) { o.tgt = o.tgt > 0 ? o.tgt * 0.2 + 0.05 : o.tgt * 0.2; o.tcol.lerp(PLATE, 0.45); }
         }
@@ -371,7 +371,7 @@ function mount(root, opts) {
         exploreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a1.6 1.6 0 0 1 1.6 1.6V11l1.3-.4a1.5 1.5 0 0 1 1.8.9l.2.5 1-.2a1.5 1.5 0 0 1 1.7 1.1l.6 2.4c.6 2.7-.3 5.2-2.4 6.6H11.6c-1.2-1-2.5-2.7-3.6-4.6l-1.6-2.8a1.4 1.4 0 0 1 2.3-1.5l1.3 1.3V3.6A1.6 1.6 0 0 1 12 2z"/></svg><b>Explore 3D</b>';
         exploreHint = document.createElement("div"); exploreHint.className = "scape__explore-hint"; exploreHint.textContent = "drag to tilt \u00b7 pinch to zoom \u00b7 2 fingers to pan"; exploreHint.hidden = true;
         exploreBtn.addEventListener("click", () => setEngaged(!engaged));
-        hud.appendChild(exploreBtn); hud.appendChild(exploreHint);
+        stage.appendChild(exploreBtn); stage.appendChild(exploreHint);      // bottom-right corner of the 3D area: clear of the toolbar (which grows in Change mode), legend and chips
         // leave explore mode when the view scrolls away, so the page is never left in a mode the user cannot see
         new IntersectionObserver(es => { if (!es[0].isIntersecting && engaged) setEngaged(false); }, { threshold: 0 }).observe(root);
     }
@@ -388,7 +388,7 @@ function mount(root, opts) {
         const tag = '';
         legend.innerHTML = mode === "light"
             ? '<span class="lg-bar"><span>dim</span><i class="grad grad--magma"></i><span>bright</span></span><em>Taller = brighter. ' + tag + '</em>'
-            : '<span class="lg-bar"><span>dimmer</span><i class="grad grad--div"></i><span>brighter</span></span><em>Green = brighter than ' + (mode === "since" ? "in 2020" : "a year ago") + ', red = dimmer. ' + tag + '</em>';
+            : '<span class="lg-bar"><span class="lg-dn">dimmer</span><i class="grad grad--div"></i><span class="lg-up">brighter</span></span><em>Height = size of the change. <b class="lg-up">Blue</b> = brighter, <b class="lg-dn">orange</b> = dimmer than ' + (mode === "since" ? "in 2020" : "a year ago") + '. ' + tag + '</em>';
     }
     function pct(v) { return v == null ? "n/a" : `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(0)}%`; }
     function spark(canvas, series, m) {

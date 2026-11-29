@@ -34,7 +34,7 @@ export class HexLayer {
             uMode: { value: 0 }, uShowFl: { value: 0 },
             uFogColor: { value: scene.fog.color.clone() }, uFogNear: { value: scene.fog.near }, uFogFar: { value: scene.fog.far },
             uP0: { value: col("#2a1a5e") }, uP1: { value: col("#5b1a86") }, uP2: { value: col("#b73779") }, uP3: { value: col("#fc8961") }, uP4: { value: col("#fdf3c4") },
-            uUp: { value: col("#2ee6a6") }, uDown: { value: col("#ff4d6d") }, uNeutral: { value: col("#3b4670") }, uFlare: { value: col("#ff4d6d") }
+            uUp: { value: col("#22d3ff") }, uDown: { value: col("#ff6a1f") }, uNeutral: { value: col("#3b4670") }, uFlare: { value: col("#ff4d6d") }
         };
         const cyl = new T.CylinderGeometry(1, 1, 1, 6, 1, false); cyl.translate(0, 0.5, 0);
         this.proto = cyl;
@@ -136,10 +136,10 @@ export class HexLayer {
             if (mode === "light") { h = lightNorm(v); cc = h; }
             else if (mode === "yoy" || mode === "change") {
                 if (!exact || mi < 12) { h = 0; cc = 0; }
-                else { const p = this.value(tile, mi - 12, i); const y = p > 1e-4 ? v / p - 1 : (v > 0.3 ? 4 : 0); h = chg(y, 1) * damp(Math.max(v, p)); cc = h; }
+                else { const p = this.value(tile, mi - 12, i); const y = p > 1e-4 ? v / p - 1 : (v > 0.3 ? 4 : 0); cc = chg(y, 1) * damp(Math.max(v, p)); h = Math.abs(cc); }   // height = size of the change (up for both signs), colour = sign
             } else {
                 const b = baseCache[i]; const y = b > 1e-4 ? v / b - 1 : (v > 0.3 ? 5 : 0);
-                h = chg(y, 4) * damp(Math.max(v, b)); cc = h;
+                cc = chg(y, 4) * damp(Math.max(v, b)); h = Math.abs(cc);
             }
             tile.hNow[i] = h; tile.cNow[i] = cc; tile.aH1.array[i] = h; tile.aC1.array[i] = cc;
         }
@@ -162,7 +162,7 @@ export class HexLayer {
     }
     height(tile, i) {
         const mode = tile.mode || "light", hs = (typeof window !== "undefined" && window.innerWidth < 768) ? 0.58 : 1, hm = (mode === "light" ? HMAX.light : HMAX.change)[tile.res] * hs;
-        return mode === "light" ? 0.015 + tile.hNow[i] * hm : tile.hNow[i] * hm;
+        return (mode === "light" ? 0.015 : 0.02) + tile.hNow[i] * hm;
     }
     pick(origin, dir) {
         let best = null;
@@ -203,7 +203,7 @@ uniform float uT, uHmax, uGrow, uR, uMode;
 varying float vC, vShade, vDepth, vFl;
 void main() {
     float h = mix(aH0, aH1, uT);
-    float H = (uMode < 0.5 ? (0.015 + h * uHmax) : h * uHmax) * uGrow;
+    float H = (uMode < 0.5 ? (0.015 + h * uHmax) : (0.02 + abs(h) * uHmax)) * uGrow;
     vec3 p = vec3(aPos.x + position.x * uR, position.y * H, aPos.y + position.z * uR);
     vC = mix(aC0, aC1, uT); vFl = aFl; vShade = normal.y > 0.5 ? 1.0 : (0.5 + 0.18 * position.y);
     vec4 mv = modelViewMatrix * vec4(p, 1.0); vDepth = -mv.z; gl_Position = projectionMatrix * mv;
@@ -222,7 +222,7 @@ vec3 magma(float t) {
 void main() {
     vec3 c;
     if (uMode < 0.5) c = magma(0.06 + 0.94 * pow(clamp(vC, 0.0, 1.0), 0.9));
-    else { float k = pow(abs(vC), 0.7); c = mix(uNeutral, vC >= 0.0 ? uUp : uDown, abs(vC) < 0.002 ? 0.0 : 0.25 + 0.75 * k); }
+    else { float k = pow(abs(vC), 0.7); c = mix(uNeutral, vC >= 0.0 ? uUp : uDown, abs(vC) < 0.002 ? 0.0 : 0.3 + 0.7 * k); c = mix(c, vec3(1.0), 0.22 * k * k); }   // strong changes glow
     if (uShowFl > 0.5 && vFl > 0.03) c = mix(c, uFlare, 0.55);
     c *= vShade;
     float f = clamp((vDepth - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);

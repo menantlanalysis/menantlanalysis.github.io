@@ -169,7 +169,9 @@ function mount(root, opts) {
     controls.enableDamping = true; controls.dampingFactor = 0.07;
     controls.maxPolarAngle = Math.PI * 0.485; controls.minDistance = 0.8; controls.maxDistance = 380;
     controls.enablePan = false; controls.autoRotateSpeed = 0.45;
-    controls.touches = { ONE: -1, TWO: THREE.TOUCH.DOLLY_ROTATE };      // one finger keeps scrolling the page
+    controls.touches = { ONE: -1, TWO: THREE.TOUCH.DOLLY_ROTATE };      // overridden by explore mode below (touch screens)
+    controls.screenSpacePanning = false;                                   // two-finger pan slides along the ground
+    renderer.domElement.style.touchAction = "pan-y";                       // OrbitControls forces "none", which trapped the page under the 3D view
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     controls.autoRotate = !reduceMotion && !focus;
     const DIR = new THREE.Vector3(-0.18, 0.6, 0.78).normalize();
@@ -346,6 +348,35 @@ function mount(root, opts) {
         </div>`;
     root.appendChild(hud);
     const $h = s => hud.querySelector(s);
+
+    // ---------- touch: scroll the page by default, "Explore 3D" turns on one-finger rotate / pinch zoom / two-finger pan ----------
+    // A full-width 3D view that grabs every touch would trap the page; one that grabs none cannot be navigated. So on touch screens
+    // the view starts in scroll mode and a button switches it to explore mode (and back). Mouse input is not affected.
+    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    let engaged = false, exploreBtn = null;
+    const panBox = bboxOf(ORDER);
+    function setEngaged(on) {
+        engaged = on; root.classList.toggle("scape--engaged", on);
+        controls.touches = on ? { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN } : { ONE: -1, TWO: THREE.TOUCH.DOLLY_ROTATE };
+        controls.enablePan = on; controls.rotateSpeed = on ? 0.8 : 1; renderer.domElement.style.touchAction = on ? "none" : "pan-y";
+        if (on) { interacted = true; controls.autoRotate = false; tween = null; }
+        if (exploreBtn) { exploreBtn.setAttribute("aria-pressed", on); exploreBtn.querySelector("b").textContent = on ? "Done" : "Explore 3D"; exploreBtn.querySelector("small").textContent = on ? "drag to rotate \u00b7 pinch to zoom \u00b7 two fingers to pan" : "tap to rotate and zoom";
+            exploreBtn.classList.toggle("hint", on); clearTimeout(setEngaged.t); if (on) setEngaged.t = setTimeout(() => exploreBtn.classList.remove("hint"), 3500); }
+        dirty = true;
+    }
+    if (coarse) {
+        exploreBtn = document.createElement("button"); exploreBtn.type = "button"; exploreBtn.className = "scape__explore"; exploreBtn.setAttribute("aria-pressed", "false");
+        exploreBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a1.6 1.6 0 0 1 1.6 1.6V11l1.3-.4a1.5 1.5 0 0 1 1.8.9l.2.5 1-.2a1.5 1.5 0 0 1 1.7 1.1l.6 2.4c.6 2.7-.3 5.2-2.4 6.6H11.6c-1.2-1-2.5-2.7-3.6-4.6l-1.6-2.8a1.4 1.4 0 0 1 2.3-1.5l1.3 1.3V3.6A1.6 1.6 0 0 1 12 2z"/></svg><span><b>Explore 3D</b><small>tap to rotate and zoom</small></span>';
+        exploreBtn.addEventListener("click", () => setEngaged(!engaged));
+        hud.appendChild(exploreBtn);
+        // leave explore mode when the view scrolls away, so the page is never left in a mode the user cannot see
+        new IntersectionObserver(es => { if (!es[0].isIntersecting && engaged) setEngaged(false); }, { threshold: 0 }).observe(root);
+    }
+    controls.addEventListener("change", () => {          // keep two-finger panning inside the map
+        if (!engaged) return; const t = controls.target, m = panBox.r * 0.9;
+        const dx = Math.max(panBox.cx - m, Math.min(panBox.cx + m, t.x)) - t.x, dz = Math.max(panBox.cz - m, Math.min(panBox.cz + m, t.z)) - t.z;
+        if (dx || dz) { t.x += dx; t.z += dz; camera.position.x += dx; camera.position.z += dz; }
+    });
     const range = $h("input[type=range]"), playBtn = $h(".scape__play"), info = $h(".scape__info"), legend = $h(".scape__legend");
     const ticks = $h(".scape__ticks");
     months.forEach((m, i) => { if (m.endsWith("-01")) { const t = document.createElement("i"); t.style.left = (i / (NM - 1) * 100) + "%"; t.textContent = m.slice(0, 4); ticks.appendChild(t); } });
@@ -611,7 +642,8 @@ function mount(root, opts) {
 
     const api = {
         setMonth: i => { stopPlay(); setMonth(i); }, setMode, play, flyTo: c => selectCountry(c), months, focus,
-        setDetail, flyToPlace, setRes(r) { forcedRes = r; lodAt = 0; for (const c of hexReady) { const t = hex.meshes[c + ":" + r]; if (t && t.growTo !== 1) activate(c, r); } }, hexReady: () => [...hexReady],
+        view() { return { p: camera.position.toArray().map(v => +v.toFixed(3)), t: controls.target.toArray().map(v => +v.toFixed(3)), d: +camera.position.distanceTo(controls.target).toFixed(3), engaged }; },
+        setEngaged, setDetail, flyToPlace, setRes(r) { forcedRes = r; lodAt = 0; for (const c of hexReady) { const t = hex.meshes[c + ":" + r]; if (t && t.growTo !== 1) activate(c, r); } }, hexReady: () => [...hexReady],
         showNames(v) { wantLabels = v; if (lchk) lchk.checked = v; updateGovLabels(); },
         selectHexAt(lon, lat) { const res = forcedRes || 6; const t = hex.meshes[(focus || [...hexReady][0]) + ":" + res]; if (!t) return false; const [x, y] = P(lon, lat); const i = hex.cellAt(t, x, -y); if (i < 0) return false; selectedHex = { tile: t, i }; placeRing(selectedHex); updateHUD(); dirty = true; return true; },
         showZones: v => { if (zoneGroup) { zoneGroup.visible = v; if (zchk) zchk.checked = v; dirty = true; } },

@@ -595,3 +595,14 @@ details.data-note p { margin: 0.6rem 0 0; padding: 0.6rem 0.9rem; border-left: 2
     .stat-row { grid-template-columns: 1fr !important; }
     .scape__stage { height: min(48vh, 360px); min-height: 240px; }
 }
+
+/* touch screens: "Explore 3D" switches the 3D view from page-scroll to one-finger rotate / pinch zoom / two-finger pan */
+.scape__explore { position: absolute; right: 12px; top: 64px; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem 0.5rem 0.7rem; border-radius: 999px; cursor: pointer; font: inherit; color: #fff; text-align: left;
+    background: rgba(8,12,26,0.82); border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(8px); z-index: 4; box-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+.scape__explore span { display: flex; flex-direction: column; line-height: 1.2; }
+.scape__explore b { font-size: 0.82rem; font-weight: 700; }
+.scape__explore small { font-size: 0.66rem; color: var(--color-text-secondary); }
+.scape--engaged .scape__explore { background: #fff; color: #07101f; border-color: #fff; }
+.scape--engaged .scape__explore small { color: #3a4563; }
+.scape--engaged .scape__explore:not(.hint) small { display: none; }          /* the how-to line shows for a few seconds, then only "Done" stays over the map */
+.scape--engaged .scape__stage canvas { outline: 2px solid rgba(255,179,71,0.75); outline-offset: -2px; }

@@ -15,8 +15,8 @@
     async function go() {
         const [ok, regions, zidx] = await Promise.all([
             ready(),
-            fetch(BASE + "tables/lights3d/regions.json").then(r => r.json()).catch(() => null),
-            fetch(BASE + "tables/zones/index.json").then(r => r.json()).catch(() => null)
+            (window.stae && stae.tiles ? stae.tiles.raw() : fetch(BASE + "tables/lights3d/regions.json").then(r => r.json())).catch(() => null),
+            (window.stae && stae.zones ? stae.zones.loadIndex() : fetch(BASE + "tables/zones/index.json").then(r => r.json())).catch(() => null)
         ]);
         if (!ok || !regions) { el.classList.add("scape--fallback"); el.innerHTML = '<div class="scape__fallback">The 3D view could not load. Everything below still works.</div>'; return; }
         const scape = stae.nightscape.mount(el, {

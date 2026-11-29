@@ -14,6 +14,10 @@ const lightNorm = v => clamp01(Math.log1p(v / D_REF) / Math.log1p(V_TOP / D_REF)
 const damp = v => clamp01(Math.log1p(v / D_REF) / Math.log1p(2));
 const chg = (y, cap) => Math.sign(y) * clamp01(Math.log1p(Math.abs(y) / 0.1) / Math.log1p(cap / 0.1));
 
+// JSON files are shared with the page scripts through stae.data's cache (one request per file)
+const getJSON = (base, path) => (window.stae && stae.data && (stae.data.API_BASE_URL || "") === (base || ""))
+    ? stae.data.fetchJSON(path) : fetch(base + path).then(r => { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); });
+
 async function gunzip(url) {
     const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
     const ds = new DecompressionStream("gzip");
@@ -37,11 +41,11 @@ export class HexLayer {
     }
     async init(list) {
         let avail = null;
-        try { avail = (await (await fetch(`${this.base}tables/hex/index.json`)).json()).countries; } catch (e) { return []; }
+        try { avail = (await getJSON(this.base, "tables/hex/index.json")).countries; } catch (e) { return []; }
         for (const c of list) {
             if (!avail[c]) continue;
             try {
-                const meta = await (await fetch(`${this.base}tables/hex/${c}/meta.json`)).json();
+                const meta = await getJSON(this.base, `tables/hex/${c}/meta.json`);
                 this.countries[c] = { meta, levels: {}, loading: {}, bbox: null, mi: Object.fromEntries(meta.months.map((m, i) => [m, i])) };
             } catch (e) { /* no tiles for this country yet */ }
         }
@@ -58,7 +62,16 @@ export class HexLayer {
         return C.loading[res] = gunzip(`${this.base}tables/hex/${c}/${L.file}`).then(buf => {
             const n = L.cells, M = C.meta.months.length; let o = 0;
             const q = new Int16Array(buf, o, n); o += 2 * n; const r = new Int16Array(buf, o, n); o += 2 * n;
-            const v = new Uint16Array(buf, o, M * n); o += 2 * M * n;
+            let v;
+            if (C.meta.pack === "dz16-v1") {
+                // packed (tools/pack_web_data.py): month-to-month differences, zig-zag coded, stored as a low-byte plane then a high-byte plane
+                const lo = new Uint8Array(buf, o, M * n), hi = new Uint8Array(buf, o + M * n, M * n); v = new Uint16Array(M * n);
+                for (let m = 0; m < M; m++) {
+                    const b = m * n, pb = b - n;
+                    for (let i = 0; i < n; i++) { const z = lo[b + i] | (hi[b + i] << 8); v[b + i] = (m ? v[pb + i] : 0) + ((z >>> 1) ^ -(z & 1)); }
+                }
+            } else v = new Uint16Array(buf, o, M * n);
+            o += 2 * M * n;
             const fl = new Uint8Array(buf, o, n); o += n; o += (4 - o % 4) % 4;
             const pop = new Uint32Array(buf, o, n); o += 4 * n; const did = new Uint16Array(buf, o, n);
             const tile = this.build(c, L, { q, r, v, fl, pop, did, n, M });

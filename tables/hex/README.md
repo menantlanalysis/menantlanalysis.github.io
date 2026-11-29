@@ -83,3 +83,10 @@ level per country on demand, never all of them, and falls back to the highest le
 * Libya has no ADM2 in geoBoundaries → no district table.
 * Months outside a tile's range show governorate prisms (the HUD says so) rather than extrapolating.
 * Heights per level (`HMAX` in `v2-hexlayer.js`) were tuned by eye.
+
+## Packed tiles (`"pack": "dz16-v1"` in meta.json)
+
+The `.bin.gz` tiles are re-packed by `python tools/pack_web_data.py hex` (lossless, ~20% smaller after gzip):
+after un-gzipping, the month-by-month light codes are stored as zig-zag differences, low bytes then high bytes.
+`build_hex_tiles.py` writes the plain layout; run `tools/pack_web_data.py` after each monthly build and commit the result.
+The page reads either layout (it checks `meta.pack`), so a missed repack only costs bytes, never correctness.

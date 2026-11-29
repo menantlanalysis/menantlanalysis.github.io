@@ -12,11 +12,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     let D;
     try {
         // the hex tile metadata says whether a district file exists (avoids a 404 for countries without one)
-        const meta = await fetch(`tables/hex/${country}/meta.json`).then(x => x.ok ? x.json() : {}).catch(() => ({}));
+        const meta = await stae.data.fetchJSON(`tables/hex/${country}/meta.json`).catch(() => ({}));
         if (!meta.districts) throw new Error("no districts");
-        const r = await fetch(`tables/${country}/districts.json`);
-        if (!r.ok) throw new Error(r.status);
-        D = await r.json();
+        D = await stae.data.fetchJSON(`tables/${country}/districts.json`);
     } catch (e) {
         // no district data yet: show the placeholder so the gap is explicit rather than silent
         sec.style.display = "";

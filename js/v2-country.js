@@ -63,8 +63,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const muniCount = Object.keys(country.municipalities).length;
     document.getElementById("hero-title").textContent = country.displayName;
     document.getElementById("hero-subtitle").textContent = "";
-    if (country.lightbox) document.getElementById("hero-bg").style.backgroundImage =
-        `url('${API}${country.lightbox.latest.path}')`;
+    // Faint backdrop (hidden on phones). Fetched after everything else, and not at all on small screens.
+    if (country.lightbox && window.innerWidth >= 768) {
+        const setBg = () => { document.getElementById("hero-bg").style.backgroundImage = `url('${API}${country.lightbox.latest.path}')`; };
+        window.addEventListener("load", () => setTimeout(setBg, 1500), { once: true });
+        if (document.readyState === "complete") setTimeout(setBg, 1500);
+    }
 
     // --- Satellite comparison (Juxtapose) ---
     if (country.lightbox) {
@@ -72,17 +76,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         const datesEl = document.getElementById("comparison-dates");
         datesEl.textContent = `Drag the slider to compare satellite imagery from ${lb.earliest.date} to ${lb.latest.date}.`;
 
-        new juxtapose.JXSlider("#juxtapose-container", [
-            { src: API + lb.earliest.path, label: lb.earliest.date },
-            { src: API + lb.latest.path, label: lb.latest.date }
-        ], {
-            animate: true, showLabels: true, showCredits: false,
-            startingPosition: "50%", makeResponsive: true
-        });
+        // Juxtapose (third-party script + stylesheet) and its two plates load when the fold is opened
+        stae.lazy.whenVisible("juxtapose-container", async () => {
+            await Promise.all([
+                stae.lazy.css("https://s3.amazonaws.com/cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css"),
+                stae.lazy.script("https://s3.amazonaws.com/cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.js")
+            ]);
+            new juxtapose.JXSlider("#juxtapose-container", [
+                { src: API + lb.earliest.path, label: lb.earliest.date },
+                { src: API + lb.latest.path, label: lb.latest.date }
+            ], {
+                animate: true, showLabels: true, showCredits: false,
+                startingPosition: "50%", makeResponsive: true
+            });
+        }, { plotly: false, margin: "300px 0px" });
     }
 
     // --- Diff image (countries without satellite plates: hide the "Then and now" fold) ---
-    if (country.diff) document.getElementById("diff-image").src = API + country.diff;
+    if (country.diff) stae.lazy.whenVisible("diff-image", () => { document.getElementById("diff-image").src = API + country.diff; }, { plotly: false, margin: "300px 0px" });
     if (!country.lightbox && !country.diff) {
         const f = document.getElementById("fold-then-now"); if (f) f.style.display = "none";
         const t = document.querySelector("#more .fold-group__title p"); if (t) t.textContent = "Each region on its own, and how we handle gas flares.";
@@ -107,15 +118,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // --- Load municipality data + GeoJSON ---
-    let geojsonData, allMuniData, aggregated, countryStats, muniYoY;
+    let allMuniData, aggregated, countryStats, muniYoY;
 
     try {
-        const [geo, muniData] = await Promise.all([
-            stae.data.fetchJSON(country.map),
-            stae.data.loadAllMuniData(country)
-        ]);
-        geojsonData = geo;
-        allMuniData = muniData;
+        // the boundary file is big and only the map needs it: it is fetched when the map comes into view
+        allMuniData = await stae.data.loadAllMuniData(country, countryKey);
         aggregated = stae.data.aggregateCountryData(allMuniData);
         countryStats = stae.stats.computeCountryStats(aggregated);
         muniYoY = stae.stats.computeMuniYoY(allMuniData);
@@ -147,8 +154,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         chartOpts.gapShapes = gaps.map(m => ({ type: "rect", xref: "x", yref: "paper", x0: m + "-01", x1: m + "-28", y0: 0, y1: 1, fillcolor: "rgba(255,179,71,0.16)", line: { width: 0 } }));
         chartOpts.gapNotes = gaps.map(m => ({ x: m + "-15", y: 1, yref: "paper", yanchor: "bottom", text: `No data ${stae.tiles.monthLabel(m)}`, showarrow: false, font: { size: 11, color: "#ffb347" } }));
     }
-    stae.charts.renderTimeSeries("country-chart", aggregated, allEvents,
-        `Night-time light: ${country.displayName}`, chartOpts);
+    stae.lazy.whenVisible("country-chart", () => stae.charts.renderTimeSeries("country-chart", aggregated, allEvents,
+        `Night-time light: ${country.displayName}`, chartOpts));
 
     // --- Methodology / data note ---
     if (country.data_note) {
@@ -186,13 +193,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else { const sb = document.getElementById("stat-boxes"); if (sb) sb.style.display = "none"; }
 
     // --- Country choropleth map ---
-    stae.map.renderCountryMap("country-map", muniYoY, geojsonData,
+    stae.lazy.whenVisible("country-map", geojsonData => stae.map.renderCountryMap("country-map", muniYoY, geojsonData,
         "Change vs a year ago", (muniKey) => {
             const card = document.getElementById(`muni-card-${muniKey}`);
             if (!card) return;
             card.setAttribute("open", "");
             card.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+        }), { preload: () => stae.data.fetchJSON(country.map), margin: "400px 0px" });
 
     // --- Municipality cards ---
     const muniCardsEl = document.getElementById("muni-cards");
@@ -244,7 +251,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Render sparkline immediately (small, fast)
         const muniData = allMuniData[muniKey] || [];
         if (muniData.length >= 2) {
-            stae.charts.renderSparkline(`muni-spark-${muniKey}`, muniData);
+            stae.lazy.whenVisible(`muni-spark-${muniKey}`, () => stae.charts.renderSparkline(`muni-spark-${muniKey}`, muniData), { margin: "300px 0px" });
         }
 
         // Lazy render full chart + video player on expand
@@ -264,10 +271,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                         ...(country.events || []).map(e => ({ ...e, color: "country" })),
                         ...(muni.events || []).map(e => ({ ...e, color: "muni" }))
                     ];
-                    stae.charts.renderTimeSeries(
+                    stae.lazy.plotly().then(() => stae.charts.renderTimeSeries(
                         `muni-chart-${muniKey}`, data, chartEvents,
                         `${formatName(muniKey)}, ${country.displayName}`
-                    );
+                    ));
                 }
                 // Render event timeline (country-wide + muni-specific)
                 const muniTimeline = document.getElementById(`muni-timeline-${muniKey}`);
@@ -295,7 +302,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                             return t >= eStart - 90 * MS_DAY && t <= eEnd + 90 * MS_DAY;
                         });
                         if (slice.length >= 2) {
-                            stae.charts.renderSparkline(cId, slice, { eventRange: { start: evt.start_date, end: evt.end_date } });
+                            stae.lazy.whenVisible(cId, () => stae.charts.renderSparkline(cId, slice, { eventRange: { start: evt.start_date, end: evt.end_date } }));
                         }
                     });
                 }
@@ -354,7 +361,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
 
             if (slice.length >= 2) {
-                stae.charts.renderSparkline(chartId, slice, { eventRange: { start: evt.start_date, end: evt.end_date } });
+                stae.lazy.whenVisible(chartId, () => stae.charts.renderSparkline(chartId, slice, { eventRange: { start: evt.start_date, end: evt.end_date } }), { margin: "300px 0px" });
             }
         });
     }

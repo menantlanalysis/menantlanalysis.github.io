@@ -99,21 +99,21 @@
    "R_km": 8.54,
    "cells": 149,
    "file": "r5.bin.gz",
-   "bytes": 24290
+   "bytes": 21482
   },
   {
    "res": 6,
    "R_km": 3.23,
    "cells": 671,
    "file": "r6.bin.gz",
-   "bytes": 108060
+   "bytes": 93397
   },
   {
    "res": 7,
    "R_km": 1.22,
    "cells": 1419,
    "file": "r7.bin.gz",
-   "bytes": 224316
+   "bytes": 190871
   }
  ],
  "quant": {
@@ -140,5 +140,6 @@
  "source": "Flare-mask-v3 run, VNP46A1 Jan 2020 - Oct 2026",
  "min_lit": 0.12,
  "gaps": [],
- "districts": "tables/yemen/districts.json"
+ "districts": "tables/yemen/districts.json",
+ "pack": "dz16-v1"
 }

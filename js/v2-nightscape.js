@@ -254,7 +254,7 @@ function mount(root, opts) {
         const t = h.tile, i = h.i; ring.visible = true; ring.scale.setScalar(t.R * SC);
         ring.position.set(t.pos[2 * i], Math.max(0.02, hex.height(t, i)), t.pos[2 * i + 1]);
     }
-    const hexCfg = () => opts.hexCountries || ORDER;
+    const hexCfg = () => opts.hexCountries || (focus ? [focus] : ORDER);      // a country page only draws its own country
     function wantRes(c) {
         if (forcedRes) return forcedRes;
         const bb = bboxOf([c]), d = camera.position.distanceTo(controls.target), cur = hexRes[c] || 5;
@@ -287,6 +287,8 @@ function mount(root, opts) {
             if (tile && tile.growTo === gt) continue;
             if (tile && tile.growTo > 0 && tile.mesh.visible) { tile.growTo = gt; continue; }
             if (tile) { activate(c, res); continue; }
+            // show the coarse level first (small file) while the finer one downloads
+            if (res > 5 && !hex.meshes[c + ":5"] && !hex.meshes[c + ":" + res]) hex.ensure(c, 5).then(t5 => { const w = hex.meshes[c + ":" + wantRes(c)]; if (t5 && !(w && w.mesh.visible && w.growTo > 0)) activate(c, 5); });
             hex.ensure(c, res).then(t => { if (t && wantRes(c) === res) activate(c, res); else if (t) dirty = true; });
         }
     }
@@ -414,7 +416,7 @@ function mount(root, opts) {
     const distCache = {}, distData = {};       // promise per country / loaded district table (null = none)
     function loadDistricts(c) {
         const hm = hex.countries[c]; if (hm && hm.meta && !hm.meta.districts) { distData[c] = null; return Promise.resolve(null); }
-        if (!distCache[c]) distCache[c] = fetch(`${opts.base || ""}tables/${c}/districts.json`).then(r => r.json()).catch(() => null)
+        if (!distCache[c]) distCache[c] = (window.stae && stae.data && (stae.data.API_BASE_URL || "") === (opts.base || "") ? stae.data.fetchJSON(`tables/${c}/districts.json`) : fetch(`${opts.base || ""}tables/${c}/districts.json`).then(r => r.json())).catch(() => null)
             .then(d => { distData[c] = d; if (selectedHex) updateHUD(); return d; });
         return distCache[c];
     }

@@ -61,10 +61,16 @@ stae.monthlySlider = (() => {
         range.value = images.length - 1; // Start at most recent
 
         // Create stacked images
+        // Images are big (about 1 MB each), so only the ones being looked at are fetched: the latest when the slider
+        // scrolls into view, then whichever months the user moves to (plus the neighbours, when the browser is idle).
         const imgElements = [];
+        const loadAt = i => {
+            const el = imgElements[i];
+            if (el && !el.getAttribute("src")) el.src = (baseUrl || "") + images[i].path;
+        };
+        const warm = i => { const f = () => { loadAt(i - 1); loadAt(i + 1); }; (window.requestIdleCallback || (cb => setTimeout(cb, 400)))(f); };
         images.forEach((img, i) => {
             const el = document.createElement("img");
-            el.src = (baseUrl || "") + img.path;
             el.alt = "Satellite imagery for " + formatMonth(img.month);
             el.className = "monthly-slider__image";
             el.style.opacity = (i === images.length - 1) ? "1" : "0";
@@ -92,6 +98,7 @@ stae.monthlySlider = (() => {
             const lower = Math.floor(idx);
             const upper = Math.min(Math.ceil(idx), images.length - 1);
             const frac = idx - lower;
+            if (started) { loadAt(lower); loadAt(upper); warm(Math.round(idx)); }
 
             imgElements.forEach((el, i) => {
                 if (lower === upper) {
@@ -155,8 +162,10 @@ stae.monthlySlider = (() => {
             }
         });
 
-        // Initial render
+        // Initial render (images start loading once the slider is near the viewport)
+        let started = false;
         update(range.value);
+        stae.lazy.whenVisible(viewport, () => { started = true; update(range.value); }, { plotly: false, margin: "300px 0px" });
     }
 
     return { create };

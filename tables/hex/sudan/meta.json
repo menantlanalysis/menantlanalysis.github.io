@@ -99,21 +99,21 @@
    "R_km": 8.54,
    "cells": 219,
    "file": "r5.bin.gz",
-   "bytes": 34292
+   "bytes": 30104
   },
   {
    "res": 6,
    "R_km": 3.23,
    "cells": 1039,
    "file": "r6.bin.gz",
-   "bytes": 159546
+   "bytes": 140540
   },
   {
    "res": 7,
    "R_km": 1.22,
    "cells": 2060,
    "file": "r7.bin.gz",
-   "bytes": 320052
+   "bytes": 275881
   }
  ],
  "quant": {
@@ -140,5 +140,6 @@
  "source": "Flare-mask-v3 run, VNP46A1 Jan 2020 - Oct 2026",
  "min_lit": 0.12,
  "gaps": [],
- "districts": "tables/sudan/districts.json"
+ "districts": "tables/sudan/districts.json",
+ "pack": "dz16-v1"
 }

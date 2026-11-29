@@ -2,7 +2,7 @@
    Night theme (design preview): dark night-sky aesthetic over v2.css.
    Load AFTER css/v2.css. Tokens first, then components.
    ============================================================ */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+/* Web fonts are loaded from <link> tags in the page head (an @import here would delay them behind this file). */
 
 :root {
     --font-serif: "Space Grotesk", Inter, "Helvetica Neue", Arial, sans-serif;   /* headings */

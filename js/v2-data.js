@@ -63,7 +63,35 @@ stae.data = (() => {
         return config;
     }
 
-    async function loadAllMuniData(country) {
+    /** Compact nightly series for a whole country (one request, see tools/build_compact_series.py); null if unavailable. */
+    async function fetchCompactSeries(countryKey) {
+        try {
+            const j = await fetchJSON(`tables/${countryKey}/series.json`);
+            if (!j || j.v !== 1 || !j.munis) return null;
+            const t0 = Date.UTC(+j.epoch.slice(0, 4), +j.epoch.slice(5, 7) - 1, +j.epoch.slice(8, 10));
+            const out = {};
+            for (const [key, m] of Object.entries(j.munis)) {
+                let day = 0;
+                out[key] = m.d.map((dd, i) => {
+                    day += dd;
+                    const row = { date: new Date(t0 + day * 86400000).toISOString().slice(0, 10), luminosity: m.l[i] };
+                    if (m.m !== undefined) row.method = m.m;
+                    if (m.t !== undefined) row.in_total = m.t;
+                    return row;
+                });
+            }
+            return out;
+        } catch (e) { return null; }
+    }
+
+    async function loadAllMuniData(country, countryKey) {
+        if (countryKey) {
+            const compact = await fetchCompactSeries(countryKey);
+            // use it only when it covers every governorate that has a CSV; otherwise fall back to the CSVs
+            if (compact && Object.entries(country.municipalities).every(([k, m]) => !m.csv || compact[k])) {
+                return Object.fromEntries(Object.keys(country.municipalities).map(k => [k, compact[k] || []]));
+            }
+        }
         const entries = Object.entries(country.municipalities);
         const results = await Promise.allSettled(
             entries.map(async ([key, muni]) => {

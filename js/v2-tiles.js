@@ -5,9 +5,11 @@ window.stae = window.stae || {};
 (function () {
     const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const monthLabel = m => `${MON[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
-    let cache = null;
+    let cache = null, rawP = null;
+    /** regions.json is fetched once and shared with the 3D scape (js/v2-scape-boot.js) */
+    const raw = () => rawP || (rawP = fetch(((stae.data && stae.data.API_BASE_URL) || "") + "tables/lights3d/regions.json").then(r => r.json()));
     function load() {
-        if (!cache) cache = fetch(((stae.data && stae.data.API_BASE_URL) || "") + "tables/lights3d/regions.json").then(r => r.json()).then(d => {
+        if (!cache) cache = raw().then(d => {
             const months = d.months, series = {};
             // a month with no satellite data for a country (d.gaps) stays null
             for (const [c, cd] of Object.entries(d.countries)) series[c] = months.map((_, i) => cd.govs.some(g => g.v[i] == null) ? null : cd.govs.reduce((s, g) => s + g.v[i], 0));
@@ -46,5 +48,5 @@ window.stae = window.stae || {};
         }
         return t;
     }
-    stae.tiles = { load, figures, fmtVal, fmtPct, cls, spark, statusLine, monthLabel };
+    stae.tiles = { load, raw, figures, fmtVal, fmtPct, cls, spark, statusLine, monthLabel };
 })();

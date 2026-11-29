@@ -2,7 +2,13 @@
    Night theme for Plotly: every chart and map picks up the dark palette unless it sets its own.
    ============================================================ */
 (function () {
-    if (!window.Plotly) return;
+    /* Plotly is loaded on demand (js/v2-lazy.js), so this runs once it has arrived: stae.applyPlotlyTheme() */
+    window.stae = window.stae || {};
+    stae.applyPlotlyTheme = apply;
+    apply();
+    function apply() {
+    if (!window.Plotly || Plotly.__nightThemed) return;
+    Plotly.__nightThemed = true;
     const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
     const template = {
         layout: {
@@ -16,7 +22,6 @@
             hoverlabel: { bgcolor: "#0c1224", bordercolor: "rgba(255,255,255,0.25)", font: { color: "#eef1fb", family: FONT } }
         }
     };
-    window.stae = window.stae || {};
     stae.plotlyTemplate = template;
     const wrap = name => {
         const orig = Plotly[name];
@@ -27,4 +32,5 @@
         };
     };
     wrap("newPlot"); wrap("react");
+    }
 })();

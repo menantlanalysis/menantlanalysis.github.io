@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("tg-flares").addEventListener("change", e => { state.showFlares = e.target.checked; setVis("flares", state.showFlares); });
     $("tg-stacks").addEventListener("change", e => { state.showStacks = e.target.checked; setVis("stacks", state.showStacks); });
     if (idx.status !== "prototype") $("tg-stacks-wrap").style.display = "none";
-    renderMap();
+    stae.lazy.whenVisible("zones-map", renderMap, { margin: "400px 0px" });
 
     // ---- table ----
     const tbody = document.querySelector("#ztable tbody");
@@ -114,6 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <div><dt>Outline</dt><dd>${z.polygon_source || "n/a"}</dd></div>
             <div><dt>Data</dt><dd><a href="${z.csv}" download="${z.id}.csv">Download nightly CSV &darr;</a></dd></div>`;
         let rows = []; try { rows = await Z.loadSeries(z); } catch (e) {}
+        await stae.lazy.plotly();
         const el = $("zd-chart"); el.innerHTML = "";
         const used = rows.filter(r => r.used_in_yoy === 1), unused = rows.filter(r => r.used_in_yoy !== 1);
         const meanOf = y => { const a = used.filter(r => String(r.date).startsWith(String(y)) && r.rad_per_px != null); return a.length ? a.reduce((s, r) => s + r.rad_per_px, 0) / a.length : null; };
@@ -156,7 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const items = idx.flare_method.slice();
     if (idx.status === "prototype") items.push("Refinery and LNG flare stacks are not masked in this prototype. The full recompute masks them too; until then they show as purple dots on the industrial map.");
     $("method-list").innerHTML = items.map(t => `<li>${t}</li>`).join("");
-    let rows = []; try { rows = (await Z.loadNational(country)).filter(r => r.date); } catch (e) {}
+    stae.lazy.whenVisible("flare-series", async rows => {
     Plotly.newPlot($("flare-series"), [
         { x: rows.map(r => r.date), y: rows.map(r => r.luminosity), mode: "markers", name: "All light", marker: { color: "rgba(180,190,215,0.7)", size: 6 } },
         { x: rows.map(r => r.date), y: rows.map(r => r.luminosity_flarefree), mode: "markers", name: "Flares removed", marker: { color: "#8ecbff", size: 7 } }
@@ -167,5 +168,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         margin: isMobile() ? { l: 42, r: 8, t: 44, b: 96 } : { l: 60, r: 10, t: 50, b: 80 },
         legend: { orientation: "h", y: -0.18, x: 0.5, xanchor: "center" } },
         { displayModeBar: false, responsive: true, displaylogo: false });
+    }, { preload: async () => { try { return (await Z.loadNational(country)).filter(r => r.date); } catch (e) { return []; } }, margin: "400px 0px" });
     observeReveal();
 });

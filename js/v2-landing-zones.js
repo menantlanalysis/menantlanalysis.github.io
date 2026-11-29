@@ -78,7 +78,7 @@
         try { idx = await stae.zones.loadIndex(); }
         catch (e) { document.getElementById("breakdown-section").style.display = "none"; sec.style.display = "none"; return; }
         stae.zones.fillPrelimNotices();
-        renderBreakdown(idx); renderMovers(idx);
+        stae.lazy.whenVisible("breakdown-share", () => renderBreakdown(idx), { margin: "500px 0px" }); renderMovers(idx);
 
         renderCountryLinks(idx);
     }

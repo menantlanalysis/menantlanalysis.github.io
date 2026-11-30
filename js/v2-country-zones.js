@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("industrial").style.display = ""; $("flares").style.display = "";
     Z.fillPrelimNotices();
     const n = c.national;
-    $("zones-section-sub").textContent = `${zones.length} industrial areas in ${Z.cap(country)}, tracked on their own with oil and gas flares excluded.`;
+    $("zones-section-sub").textContent = `${zones.length} industrial areas in ${Z.cap(country)}, oil and gas flares excluded.`;
 
     // ---- industrial stats ----
     const setStat = (id, txt, cls) => { const e = $(id); e.textContent = txt; e.className = `stat-box__value${cls ? " stat-box__value--" + cls : ""}`; };
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             { x: rows.map(r => r.date), y: tr, mode: "lines", name: "LOESS trend (~5-month window)", connectgaps: false, line: { color: TREND, width: 3 }, hovertemplate: "%{x|%b %Y} trend: %{y:.1f} nW<extra></extra>" }
         ], { title: { text: `Light per pixel: ${z.name}`, font: { size: isMobile() ? 14 : 17 }, x: 0.5 }, font: FONT, height: 380, shapes, yaxis: Object.assign({ title: "nW per pixel", rangemode: "tozero" }, nAbove ? { range: [0, ytop] } : {}), xaxis: { type: "date" },
             margin: { l: 55, r: 10, t: 50, b: 70 }, legend: { orientation: "h", y: -0.2, x: 0.5, xanchor: "center", font: { size: 12 } },
-            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: isMobile() ? "dotted = Jan\u2013Oct mean" : `dotted = ${Y0}/${Y1} Jan\u2013Oct mean (basis of the % change)`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
+            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: isMobile() ? "dotted = Jan\u2013Oct mean" : `dotted = ${Y0}/${Y1} Jan\u2013Oct mean (basis of % change)`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
             { displayModeBar: false, responsive: true });
         // mini map
         const mm = $("zd-map"); mm.innerHTML = "";

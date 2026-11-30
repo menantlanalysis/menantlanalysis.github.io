@@ -55,10 +55,10 @@ index = {'schema_version': 1, 'status': a.status, 'generated': dt.date.today().i
 nights = int(zn.date.nunique())
 index['sample'] = {'nights': nights, 'first': str(zn.date.min().date()), 'last': str(zn.date.max().date()),
                    'description': a.status == 'prototype' and 'the 3 clearest nights per month, Jan-Oct 2025 and Jan-Oct 2026.' or 'All nights, 2020-2026.'}
-index['flare_method'] = ['VIIRS Nightfire (VNF) upstream flare catalogue, 2 km buffer around each site',
-                         'OpenStreetMap flare stacks (man_made=flare), 1 km buffer',
-                         'persistent hot spots (bright on most nights, not a town or industrial land), 1 km buffer',
-                         'zone pixels are not removed unless a flare site sits inside them']
+index['flare_method'] = ['VIIRS Nightfire (VNF) upstream flare catalogue, 2 km around each site',
+                         'OpenStreetMap flare stacks (man_made=flare), 1 km',
+                         'persistent hot spots (bright on most nights; not towns or industrial land), 1 km',
+                         'zone pixels are removed only if a flare site lies inside the zone']
 
 outl = {}
 for c in C:

@@ -20,8 +20,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         sec.style.display = "";
         $("dt-wrap").hidden = true; $("dt-pending").hidden = false;
         $("dt-pending").textContent = country === "libya"
-            ? "District boundaries are not available for Libya in geoBoundaries (ADM2), so only governorate-level figures are shown."
-            : "District-level figures are not available for this country.";
+            ? "No ADM2 boundaries exist for Libya in geoBoundaries, so only governorate figures are shown."
+            : "No district figures for this country.";
         return;
     }
     const M = D.months, nM = M.length, last = nM - 1;
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("dt-year-head").textContent = `vs ${fmtM(M[last - 12] || M[0])}`;
     $("dt-since-head").textContent = `Since ${M[0].slice(0, 4)}`;
     const gapTxt = (D.gaps || []).length ? ` No data for ${D.gaps.map(fmtM).join(", ")}.` : "";
-    $("districts-note").innerHTML = `Monthly mean of background-subtracted light per district (3-month average), ${fmtM(M[0])} – ${fmtM(M[last])}, gas flares excluded (flare mask v3).${gapTxt} "Since ${M[0].slice(0, 4)}" compares the last 3 months with the first 12. District boundaries: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> gbOpen ADM2 (CC BY 3.0 IGO).`;
+    $("districts-note").innerHTML = `Monthly mean light per district (background-subtracted, 3-month average), gas flares excluded.${gapTxt} "Since ${M[0].slice(0, 4)}" compares the last 3 months with the first 12. Boundaries: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> gbOpen ADM2 (CC BY 3.0 IGO).`;
 
     const sel = $("dt-adm1");
     [...new Set(rows.map(r => r.adm1).filter(Boolean))].sort().forEach(a => { const o = document.createElement("option"); o.value = a; o.textContent = a; sel.appendChild(o); });

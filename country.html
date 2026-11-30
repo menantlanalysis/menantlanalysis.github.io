@@ -67,7 +67,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>How the light has changed</h2>
-            <p>Total night-time light for the whole country: each night, and the 3-month average behind the figures above.</p>
+            <p>Country-wide light: nightly values and the 3-month average behind the figures above.</p>
         </div>
         <div class="chart-container reveal" id="country-chart">
             <div class="skeleton skeleton--chart"></div>
@@ -94,7 +94,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Region by region</h2>
-            <p>Green = brighter than a year ago, red = dimmer. Click a region to see its detail.</p>
+            <p>Green = brighter than a year ago, red = dimmer. Click a region for detail.</p>
         </div>
         <div class="map-container reveal" id="country-map">
             <div class="skeleton skeleton--chart"></div>
@@ -107,7 +107,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>District by district</h2>
-            <p id="districts-sub">Finer than governorates: mean light in each district.</p>
+            <p id="districts-sub">Mean light per district.</p>
         </div>
         <p class="zone-prelim reveal" id="dt-pending" hidden></p>
         <div id="dt-wrap" class="reveal">
@@ -158,7 +158,7 @@
                 <tbody></tbody>
             </table>
         </div>
-        <p class="figure-note">Click a row to open the area. "Brighter lights" and "More area lit" split the change (log points) into how much each lit pixel brightened versus how many more pixels are lit.</p>
+        <p class="figure-note">Click a row to open it. "Brighter lights" and "More area lit" split the change (log points) into brighter pixels versus more pixels lit.</p>
 
         <div id="zdetail" style="display:none; margin-top: var(--space-xl);">
             <div class="section-header"><h3 id="zd-title" style="font-size:1.8rem">Area</h3><p id="zd-sub"></p></div>
@@ -189,7 +189,7 @@
 <!-- More detail: secondary material, collapsed -->
 <section class="section fold-group" id="more">
     <div class="container--wide">
-        <div class="fold-group__title"><h2>More detail</h2><p>Satellite images, each region on its own, and how we handle gas flares.</p></div>
+        <div class="fold-group__title"><h2>More detail</h2><p>Satellite images, per-region detail and gas-flare handling.</p></div>
     <div class="fold" id="fold-then-now">
         <button class="fold__head" aria-expanded="false"><span><h3>Then and now</h3><small>Satellite images, side by side</small></span><i class="fold__chev"></i></button>
         <div class="fold__body"><div id="then-now">
@@ -197,12 +197,12 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Then and Now</h2>
-            <p id="comparison-dates">Drag the slider to compare satellite imagery.</p>
+            <p id="comparison-dates">Drag to compare satellite imagery.</p>
         </div>
         <div class="comparison-container reveal" id="juxtapose-container"></div>
         <figure class="reveal" style="margin-top: var(--space-lg);">
             <img class="diff-image" id="diff-image" alt="Satellite difference map">
-            <figcaption class="diff-image__caption">Difference map: green indicates increased luminosity, red indicates decrease.</figcaption>
+            <figcaption class="diff-image__caption">Difference map: green = brighter, red = dimmer.</figcaption>
         </figure>
     </div>
 </div>
@@ -215,7 +215,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Monthly Satellite View</h2>
-            <p>Averaged nighttime radiance for each month over the last year.</p>
+            <p>Average nighttime radiance per month, last 12 months.</p>
         </div>
         <div class="monthly-slider reveal" id="monthly-slider">
             <div class="monthly-slider__viewport" id="monthly-viewport"></div>
@@ -240,7 +240,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Regional Details</h2>
-            <p>Expand a region to see its luminosity trend and timelapse.</p>
+            <p>Expand a region for its trend and timelapse.</p>
         </div>
         <div class="muni-grid" id="muni-cards">
             <!-- Populated by JS -->
@@ -250,13 +250,13 @@
 </div>
     </div>
     <div class="fold" id="fold-flares">
-        <button class="fold__head" aria-expanded="false"><span><h3>How we handle gas flares</h3><small>Flares burn all night and are left out of our figures</small></span><i class="fold__chev"></i></button>
+        <button class="fold__head" aria-expanded="false"><span><h3>How we handle gas flares</h3><small>Flares are left out of our figures</small></span><i class="fold__chev"></i></button>
         <div class="fold__body"><div id="flares" style="display: none;">
     <div class="container--wide">
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Setting Flares Aside</h2>
-            <p>Gas flaring is bright, constant and has nothing to do with lighting. We remove it before measuring.</p>
+            <p>Gas flares are bright, constant and unrelated to lighting. We remove them before measuring.</p>
         </div>
         <p class="zone-prelim reveal" data-zones-prelim hidden></p>
         <div class="stat-row reveal">

@@ -30,10 +30,9 @@ g['date'] = pd.to_datetime(g.date.astype(str)).dt.strftime('%Y-%m-%d')
 g['ff'] = g.sum_total - g.sum_fl2
 cfg = json.load(open(f'{SITE}/config.json'))
 
-COMMON = ("Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least "
-          "1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an "
-          "OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the "
-          "usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly.")
+COMMON = ("Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), "
+          "gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack "
+          "or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly.")
 last_pub = '0000'
 for c in OLD:
     for key, m in cfg['countries'][c]['municipalities'].items():
@@ -56,8 +55,7 @@ for c in OLD:
         d[cols].to_csv(p, index=False)
         last_pub = max(last_pub, d.date.max())
     cfg['countries'][c]['data_note'] = COMMON + (
-        " Libya has no usable nights in July 2026 (the satellite tiles covering most of the country are missing for that month); "
-        "that month is left as a gap." if c == 'libya' else '')
+        " Libya, July 2026: source tiles missing; left as a gap." if c == 'libya' else '')
 print('last published night', last_pub)
 
 def simp(geom, tol):
@@ -82,7 +80,7 @@ for c in NEW:
         munis[key] = {'csv': f'tables/{c}/{key}/data.csv', 'method': 'bgsub_v1'}
     json.dump({'type': 'FeatureCollection', 'features': feats}, open(f'{SITE}/maps/{c}.json', 'w'), separators=(',', ':'))
     cfg['countries'][c] = {'displayName': c.capitalize(), 'map': f'maps/{c}.json', 'method': 'bgsub_v1', 'municipalities': munis,
-        'data_note': COMMON + " Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a "
+        'data_note': COMMON + " Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the "
                      "governorate's pixels are cloud-free."}
 
 order = ['syria', 'lebanon', 'jordan', 'iraq', 'egypt', 'sudan', 'libya', 'yemen', 'iran']

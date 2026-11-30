@@ -44,7 +44,7 @@
     <div class="stage-hero__title">
         <span class="kicker">Nighttime lights data</span>
         <h1 id="hero-headline">Explore nighttime lights across the Middle East &amp; North Africa</h1>
-        <p id="hero-sub">Monthly satellite measurements of night-time light (NASA VIIRS) for nine countries, down to governorates and districts. 2020 to present.</p>
+        <p id="hero-sub">Monthly NASA VIIRS night-time light for nine countries, down to governorates and districts. 2020 to present.</p>
         <p class="hero-status" id="hero-status">Updated monthly</p>
     </div>
     <div class="scape" id="scape-hero"></div>
@@ -58,7 +58,7 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Countries</h2>
-            <p>Total night-time light per country. Select a country for its trend, districts and industrial areas.</p>
+            <p>Total night-time light per country. Select one for its trend, districts and industrial areas.</p>
         </div>
         <div class="ztable-wrap reveal">
             <table id="ctable" class="ctable">
@@ -72,7 +72,7 @@
                 <tbody></tbody>
             </table>
         </div>
-        <p class="figure-note reveal">Same series as the 3D explorer above. Click a column to sort.</p>
+        <p class="figure-note reveal">Same series as the 3D view. Click a header to sort.</p>
     </div>
 </section>
 
@@ -83,10 +83,10 @@
         <div class="section-header reveal">
             <hr class="section-header__rule">
             <h2>Industrial areas</h2>
-            <p id="zones-overview-sub">Industrial cities, refineries, ports and free zones, tracked on their own.</p>
+            <p id="zones-overview-sub">Industrial cities, refineries, ports and free zones.</p>
         </div>
         <div class="zone-country-links reveal" id="zone-country-links"></div>
-        <p class="figure-note reveal">To see them in 3D, open Layers in the view above and switch on Industrial areas. Each country page has its own industrial section.</p>
+        <p class="figure-note reveal">In 3D: Layers &rarr; Industrial areas. Each country page has its own industrial section.</p>
     </div>
 </section>
 
@@ -94,14 +94,14 @@
 <section class="section section--tight" id="breakdown-section">
     <div class="container--wide">
         <div class="fold">
-            <button class="fold__head" aria-expanded="false"><span><h3>Where the light comes from</h3><small>How much is gas flares, industry or everyday life, and how each changed.</small></span><i class="fold__chev"></i></button>
+            <button class="fold__head" aria-expanded="false"><span><h3>Where the light comes from</h3><small>Gas flares, industry and everyday light, and how each changed.</small></span><i class="fold__chev"></i></button>
             <div class="fold__body"><div id="breakdown-body">
                 <p class="zone-prelim" data-zones-prelim hidden></p>
                 <div class="breakdown-grid">
                     <div class="chart-container" id="breakdown-share"><div class="skeleton skeleton--chart"></div></div>
                     <div class="chart-container" id="breakdown-yoy"><div class="skeleton skeleton--chart"></div></div>
                 </div>
-                <p class="figure-note">Gas flares burn all night and can hide or fake a trend, so they are separated out. Change here compares January–October 2026 with the same months of 2025, so it can differ from the latest-month figures in the table above.</p>
+                <p class="figure-note">Gas flares burn all night and can distort a trend, so they are separated out. Change compares Jan–Oct 2026 with Jan–Oct 2025, so it differs from the latest-month figures above.</p>
             </div></div>
         </div>
     </div>
@@ -111,7 +111,7 @@
 <section class="section" id="methodology-section">
     <div class="callout reveal">
         <div class="section-divider"></div>
-        <p>Our data comes from NASA's VNP46A1 product, nightly radiance from the VIIRS Day/Night Band sensor aboard the Suomi NPP satellite, distributed via the LADSWEB archive. By tracking luminosity across municipalities, we build a proxy for economic activity, infrastructure health, and the impact of conflict on civilian life.</p>
+        <p>Data: NASA VNP46A1, nightly radiance from the VIIRS Day/Night Band on Suomi NPP (via LADSWEB). Light across governorates is a proxy for economic activity, infrastructure health and the impact of conflict on civilian life.</p>
         <a href="methodology.pdf">Read the full methodology &rarr;</a>
     </div>
 </section>

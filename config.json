@@ -141,7 +141,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
     },
     "lebanon": {
       "displayName": "Lebanon",
@@ -218,7 +218,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
     },
     "jordan": {
       "displayName": "Jordan",
@@ -274,7 +274,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
     },
     "iraq": {
       "displayName": "Iraq",
@@ -354,7 +354,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
     },
     "egypt": {
       "displayName": "Egypt",
@@ -562,7 +562,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
     },
     "sudan": {
       "displayName": "Sudan",
@@ -646,7 +646,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Governorate boundaries: geoBoundaries gbOpen ADM1. Nights are kept when at least 80% of a governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
     },
     "libya": {
       "displayName": "Libya",
@@ -825,7 +825,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly. Libya has no usable nights in July 2026 (the satellite tiles covering most of the country are missing for that month); that month is left as a gap."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Libya, July 2026: source tiles missing; left as a gap."
     },
     "yemen": {
       "displayName": "Yemen",
@@ -1008,7 +1008,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
     },
     "iran": {
       "displayName": "Iran",
@@ -1236,7 +1236,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Values are background-subtracted lit radiance (the night's dark-sky floor removed, cloud-free pixels at least 1 nW above it) with gas flares removed: pixels within 2 km of a VIIRS Nightfire upstream flare site, or 1 km of an OpenStreetMap flare stack or a persistent hot spot, are excluded (flare mask v3). Monthly values are the mean of the usable nights in each month. Data from Jan 2020 through Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
     }
   },
   "last_run_date": "2026-11-28",

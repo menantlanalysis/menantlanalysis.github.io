@@ -39,12 +39,12 @@ window.stae = window.stae || {};
         const lines = runs.filter(r => r.length).map(r => `<polyline points="${r.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`).join("");
         return `<svg class="dt-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${lines}</svg>`;
     }
-    /** html: "Data through Oct 2026 · Updated monthly · Last updated 2 Nov 2026 · Next update early Dec 2026" */
+    /** html: "Data through Oct 2026 · Updated monthly" + "Updated 2 Nov 2026 · next early Dec 2026" */
     function statusLine(D, lastRun) {
         let t = `Data through ${monthLabel(D.months[D.months.length - 1])} \u00B7 Updated monthly`;
         if (lastRun && /^\d{4}-\d{2}-\d{2}/.test(lastRun)) {
             const d = new Date(lastRun + "T12:00:00"), nx = new Date(d.getFullYear(), d.getMonth() + 1, 1);
-            t += `<small>Last updated ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} \u00B7 Next update expected early ${MON[nx.getMonth()]} ${nx.getFullYear()}</small>`;
+            t += `<small>Updated ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} \u00B7 next early ${MON[nx.getMonth()]} ${nx.getFullYear()}</small>`;
         }
         return t;
     }

@@ -53,7 +53,7 @@ function mount(root, opts) {
     root.classList.add("scape");
     if (!webglOK()) {
         root.classList.add("scape--fallback");
-        root.insertAdjacentHTML("beforeend", '<div class="scape__fallback">Your browser can\'t show the 3D view (WebGL is off). The map, charts and tables on this page show the same data.</div>');
+        root.insertAdjacentHTML("beforeend", '<div class="scape__fallback">3D view unavailable (WebGL is off). The charts and tables on this page show the same data.</div>');
         return null;
     }
     const stage = document.createElement("div"); stage.className = "scape__stage"; root.prepend(stage);
@@ -458,17 +458,17 @@ function mount(root, opts) {
         setLegend();
         if (!hexReady.size) {
             const gl0 = visibleCountries().filter(c => isGap(c, Math.round(month)));
-            el.hidden = !gl0.length; if (gl0.length) el.innerHTML = `No satellite data for ${gl0.map(cap).join(", ")} in ${monthLabel(months[Math.round(month)])} (source tiles missing), so it is left blank.`;
+            el.hidden = !gl0.length; if (gl0.length) el.innerHTML = `No satellite data for ${gl0.map(cap).join(", ")} in ${monthLabel(months[Math.round(month)])} (source tiles missing); left blank.`;
             if (dn) dn.textContent = ""; return;
         }
         const list = [...hexReady], cov = hex.coverage(list[0]), fm = x => monthLabel(x);
         const others = [...ORDER].filter(k => !hexReady.has(k) && !(focus && k !== focus));
         const cv = list.some(k => hexCovers(k));
-        if (dn) dn.textContent = `Neighbourhood detail: about 3 km areas (about 1 km when zoomed in, where available), ${fm(cov[0])} to ${fm(cov[1])}.` + (others.length ? ` ${others.map(cap).join(", ")}: shown by governorate.` : "");
+        if (dn) dn.textContent = `Neighbourhood detail: ~3 km cells (~1 km zoomed in), ${fm(cov[0])} – ${fm(cov[1])}.` + (others.length ? ` ${others.map(cap).join(", ")}: shown by governorate.` : "");
         const gl = visibleCountries().filter(c => isGap(c, Math.round(month)));
         el.hidden = !(gl.length || (fineOn() && !cv));
-        el.innerHTML = gl.length ? `No satellite data for ${gl.map(cap).join(", ")} in ${fm(months[Math.round(month)])} (source tiles missing), so it is left blank.`
-            : `Neighbourhood detail covers ${fm(cov[0])} – ${fm(cov[1])}. Other months show governorates.`;
+        el.innerHTML = gl.length ? `No satellite data for ${gl.map(cap).join(", ")} in ${fm(months[Math.round(month)])} (source tiles missing); left blank.`
+            : `Neighbourhood detail: ${fm(cov[0])} – ${fm(cov[1])}. Other months show governorates.`;
     }
     const distCache = {}, distData = {};       // promise per country / loaded district table (null = none)
     function loadDistricts(c) {
@@ -491,7 +491,7 @@ function mount(root, opts) {
             <div class="kv"><span>${ci.baselineLabel}</span><b class="${sn == null ? "" : sn >= 0 ? "up" : "down"}">${pct(sn)}</b></div>
             ${ci.pop ? `<div class="kv"><span title="GHS-POP estimate">People living here</span><b>${ci.pop.toLocaleString()}</b></div>` : ""}
             ${ci.flarePct ? `<div class="kv"><span>Gas-flare area left out</span><b>${ci.flarePct}%</b></div>` : ""}
-            <canvas width="240" height="54"></canvas>${!ci.exact ? '<p style="margin:6px 0 0">No detailed data for this month, showing the closest one.</p>' : ""}
+            <canvas width="240" height="54"></canvas>${!ci.exact ? '<p style="margin:6px 0 0">No detail for this month; showing the closest.</p>' : ""}
             ${!focus ? `<a class="scape__open" href="${opts.linkFor ? opts.linkFor(ci.country) : "#"}">Open ${cap(ci.country)} deep dive &rarr;</a>` : ""}`;
         spark(info.querySelector("canvas"), ci.series, mi);
     }

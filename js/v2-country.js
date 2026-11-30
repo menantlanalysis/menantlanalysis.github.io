@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (country.lightbox) {
         const lb = country.lightbox;
         const datesEl = document.getElementById("comparison-dates");
-        datesEl.textContent = `Drag the slider to compare satellite imagery from ${lb.earliest.date} to ${lb.latest.date}.`;
+        datesEl.textContent = `Drag to compare ${lb.earliest.date} and ${lb.latest.date}.`;
 
         // Juxtapose (third-party script + stylesheet) and its two plates load when the fold is opened
         stae.lazy.whenVisible("juxtapose-container", async () => {
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (country.diff) stae.lazy.whenVisible("diff-image", () => { document.getElementById("diff-image").src = API + country.diff; }, { plotly: false, margin: "300px 0px" });
     if (!country.lightbox && !country.diff) {
         const f = document.getElementById("fold-then-now"); if (f) f.style.display = "none";
-        const t = document.querySelector("#more .fold-group__title p"); if (t) t.textContent = "Each region on its own, and how we handle gas flares.";
+        const t = document.querySelector("#more .fold-group__title p"); if (t) t.textContent = "Satellite images, per-region detail and gas-flare handling.";
     }
 
     // --- Monthly Satellite Slider ---

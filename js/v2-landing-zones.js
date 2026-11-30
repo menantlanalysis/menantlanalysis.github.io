@@ -60,7 +60,7 @@
         const mu = document.getElementById("movers-up"), md = document.getElementById("movers-down");
         if (mu) mu.innerHTML = up.map(row).join(""); if (md) md.innerHTML = down.map(row).join("");
         document.getElementById("zones-overview-sub").textContent =
-            `${idx.zones.length} industrial cities, refineries, ports and free zones in ${Object.keys(idx.countries).length} countries, tracked on their own with gas flares excluded. Change is ${idx.yoy_period}.`;
+            `${idx.zones.length} industrial cities, refineries, ports and free zones in ${Object.keys(idx.countries).length} countries, gas flares excluded. Change: ${idx.yoy_period}.`;
     }
 
     function renderCountryLinks(idx) {

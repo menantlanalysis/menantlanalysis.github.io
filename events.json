@@ -14,73 +14,37 @@
             { "name": "Assad Regime Falls", "start_date": "2024-12-8", "end_date": "2024-12-9" },
             { "name": "Israeli Post-Fall Strikes", "start_date": "2024-12-8", "end_date": "2024-12-12" },
             { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "SDF Integration Deal", "start_date": "2025-3-10", "end_date": "2025-3-11" },
+            { "name": "US Sanctions Relief Announced", "start_date": "2025-5-13", "end_date": "2025-5-14" },
             { "name": "Sanction Waiver", "start_date": "2025-5-23", "end_date": "2025-5-24" },
-            { "name": "EU Sanctions Lifted", "start_date": "2025-5-29", "end_date": "2025-5-30" },
+            { "name": "EU Sanctions Lifted", "start_date": "2025-5-28", "end_date": "2025-5-29" },
+            { "name": "First SWIFT Transfer", "start_date": "2025-6-15", "end_date": "2025-6-16" },
+            { "name": "200% Salary Increase", "start_date": "2025-6-22", "end_date": "2025-6-23" },
             { "name": "US Sanctions Revoked", "start_date": "2025-7-1", "end_date": "2025-7-2" },
-            { "name": "200% Salary Increase", "start_date": "2025-7-30", "end_date": "2025-7-31" },
-            { "name": "Azerbaijani Gas", "start_date": "2025-8-11", "end_date": "2025-8-12" },
-            { "name": "SWIFT Return", "start_date": "2025-8-25", "end_date": "2025-8-26" }
+            { "name": "Suwayda Violence", "start_date": "2025-7-12", "end_date": "2025-7-19" },
+            { "name": "Azerbaijani Gas", "start_date": "2025-8-2", "end_date": "2025-8-3" },
+            { "name": "Caesar Act Suspended", "start_date": "2025-11-10", "end_date": "2025-11-11" },
+            { "name": "Caesar Act Repealed", "start_date": "2025-12-19", "end_date": "2025-12-20" },
+            { "name": "New Syrian Pound", "start_date": "2026-1-1", "end_date": "2026-1-2" },
+            { "name": "Northeast Offensive", "start_date": "2026-1-13", "end_date": "2026-1-18" },
+            { "name": "SDF Integration Agreed", "start_date": "2026-1-30", "end_date": "2026-1-31" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Iran War Begins", "start_date": "2026-2-28", "end_date": "2026-3-1" },
+            { "name": "EU Restores Full Trade Ties", "start_date": "2026-5-11", "end_date": "2026-5-12" },
+            { "name": "Removed from US Terror List", "start_date": "2026-8-24", "end_date": "2026-8-25" },
+            { "name": "SDF Dissolved", "start_date": "2026-8-25", "end_date": "2026-8-26" }
         ],
         "municipalities": {
-            "tartus": {
-                "events": [
-                    { "name": "Coastal Insurgency", "start_date": "2025-3-5", "end_date": "2025-3-8" }
-                ]
-            },
-            "lattakia": {
-                "events": [
-                    { "name": "Coastal Insurgency", "start_date": "2025-3-5", "end_date": "2025-3-8" }
-                ]
-            },
-            "idlib": {
-                "events": [
-                    { "name": "Idlib Offensive", "start_date": "2020-1-1", "end_date": "2020-3-5" }
-                ]
-            }
+            "tartus": { "events": [
+                { "name": "Coastal Violence", "start_date": "2025-3-6", "end_date": "2025-3-10" }
+            ] },
+            "lattakia": { "events": [
+                { "name": "Coastal Violence", "start_date": "2025-3-6", "end_date": "2025-3-10" }
+            ] },
+            "idlib": { "events": [
+                { "name": "Idlib Offensive", "start_date": "2020-1-1", "end_date": "2020-3-5" }
+            ] }
         }
-    },
-    "egypt": {
-        "events": [
-            { "name": "COVID-19 Curfew", "start_date": "2020-3-25", "end_date": "2020-6-27" },
-            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
-            { "name": "Suez Canal Blockage", "start_date": "2021-3-23", "end_date": "2021-3-29" },
-            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
-            { "name": "First Pound Devaluation", "start_date": "2022-3-21", "end_date": "2022-3-22" },
-            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
-            { "name": "IMF $3B Deal", "start_date": "2022-12-16", "end_date": "2022-12-17" },
-            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
-            { "name": "Summer Power Cuts", "start_date": "2023-7-22", "end_date": "2023-9-30" },
-            { "name": "Gaza War Begins", "start_date": "2023-10-7", "end_date": "2023-10-8" },
-            { "name": "Houthi Red Sea Attacks", "start_date": "2023-11-19", "end_date": "2024-12-31" },
-            { "name": "Ras El-Hikma UAE Deal", "start_date": "2024-2-23", "end_date": "2024-2-24" },
-            { "name": "Fourth Pound Devaluation", "start_date": "2024-3-6", "end_date": "2024-3-7" },
-            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
-            { "name": "Summer Power Cuts 2024", "start_date": "2024-4-30", "end_date": "2024-7-21" },
-            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" }
-        ],
-        "municipalities": {}
-    },
-    "iran": {
-        "events": [
-            { "name": "COVID-19 Lockdown", "start_date": "2020-2-20", "end_date": "2020-4-11" },
-            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
-            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
-            { "name": "Crypto Mining Ban", "start_date": "2021-5-26", "end_date": "2021-9-22" },
-            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
-            { "name": "Mahsa Amini Protests", "start_date": "2022-9-16", "end_date": "2022-12-31" },
-            { "name": "Internet Shutdowns", "start_date": "2022-9-21", "end_date": "2022-10-3" },
-            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
-            { "name": "Summer Heatwave Blackouts", "start_date": "2023-7-15", "end_date": "2023-8-3" },
-            { "name": "Iran Strikes Israel", "start_date": "2024-4-13", "end_date": "2024-4-14" },
-            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
-            { "name": "Iran Missiles at Israel", "start_date": "2024-10-1", "end_date": "2024-10-2" },
-            { "name": "Israeli Strikes on Iran", "start_date": "2024-10-26", "end_date": "2024-10-27" },
-            { "name": "Winter Energy Crisis", "start_date": "2024-11-10", "end_date": "2024-12-31" },
-            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
-            { "name": "12 Day War", "start_date": "2025-6-13", "end_date": "2025-6-24" },
-            { "name": "Nationwide Protests", "start_date": "2025-12-28", "end_date": "2026-1-18" }
-        ],
-        "municipalities": {}
     },
     "lebanon": {
         "events": [
@@ -100,7 +64,107 @@
             { "name": "Ceasefire Agreement", "start_date": "2024-11-27", "end_date": "2024-11-28" },
             { "name": "President Aoun Elected", "start_date": "2025-1-9", "end_date": "2025-1-10" },
             { "name": "New Govt Formed", "start_date": "2025-2-8", "end_date": "2025-2-9" },
-            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" }
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Israeli Invasion", "start_date": "2026-3-2", "end_date": "2026-4-16" },
+            { "name": "Black Wednesday Strikes", "start_date": "2026-4-8", "end_date": "2026-4-9" },
+            { "name": "10-Day Ceasefire", "start_date": "2026-4-16", "end_date": "2026-4-26" },
+            { "name": "Ceasefire Renewed", "start_date": "2026-6-3", "end_date": "2026-6-4" },
+            { "name": "Qatar Power Plan", "start_date": "2026-10-16", "end_date": "2026-10-17" }
+        ],
+        "municipalities": {}
+    },
+    "jordan": {
+        "events": [
+            { "name": "COVID-19 Lockdown", "start_date": "2020-3-21", "end_date": "2020-4-30" },
+            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
+            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
+            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
+            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
+            { "name": "Gaza War Begins", "start_date": "2023-10-7", "end_date": "2023-10-8" },
+            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
+            { "name": "Iranian Drones Intercepted", "start_date": "2024-4-13", "end_date": "2024-4-14" },
+            { "name": "Assad Regime Falls", "start_date": "2024-12-8", "end_date": "2024-12-9" },
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "Gaza Ceasefire", "start_date": "2025-10-10", "end_date": "2025-10-11" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Israeli Gas Halted", "start_date": "2026-2-28", "end_date": "2026-3-1" },
+            { "name": "Iran Missiles Over Jordan", "start_date": "2026-2-28", "end_date": "2026-4-7" },
+            { "name": "Fuel Price Rise", "start_date": "2026-4-1", "end_date": "2026-4-2" },
+            { "name": "Iran Missiles Toward Aqaba", "start_date": "2026-7-19", "end_date": "2026-7-20" }
+        ],
+        "municipalities": {}
+    },
+    "iraq": {
+        "events": [
+            { "name": "Soleimani Killed in Baghdad", "start_date": "2020-1-3", "end_date": "2020-1-4" },
+            { "name": "COVID-19 Curfew", "start_date": "2020-3-17", "end_date": "2020-4-21" },
+            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
+            { "name": "Dinar Devaluation", "start_date": "2020-12-19", "end_date": "2020-12-20" },
+            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
+            { "name": "Parliamentary Elections", "start_date": "2021-10-10", "end_date": "2021-10-11" },
+            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
+            { "name": "Green Zone Clashes", "start_date": "2022-8-29", "end_date": "2022-8-31" },
+            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
+            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "US Ends Iran Power Waiver", "start_date": "2025-3-8", "end_date": "2025-3-9" },
+            { "name": "Parliamentary Elections", "start_date": "2025-11-11", "end_date": "2025-11-12" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Nationwide Blackout", "start_date": "2026-3-4", "end_date": "2026-3-5" },
+            { "name": "Iranian Gas Cut Off", "start_date": "2026-3-18", "end_date": "2026-3-19" },
+            { "name": "Zaidi Government Sworn In", "start_date": "2026-5-14", "end_date": "2026-5-15" },
+            { "name": "Strikes on Iran-Backed Militias", "start_date": "2026-7-29", "end_date": "2026-7-30" }
+        ],
+        "municipalities": {}
+    },
+    "egypt": {
+        "events": [
+            { "name": "COVID-19 Curfew", "start_date": "2020-3-25", "end_date": "2020-6-27" },
+            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
+            { "name": "Suez Canal Blockage", "start_date": "2021-3-23", "end_date": "2021-3-29" },
+            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
+            { "name": "First Pound Devaluation", "start_date": "2022-3-21", "end_date": "2022-3-22" },
+            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
+            { "name": "IMF $3B Deal", "start_date": "2022-12-16", "end_date": "2022-12-17" },
+            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
+            { "name": "Summer Power Cuts", "start_date": "2023-7-22", "end_date": "2023-9-30" },
+            { "name": "Gaza War Begins", "start_date": "2023-10-7", "end_date": "2023-10-8" },
+            { "name": "Houthi Red Sea Attacks", "start_date": "2023-11-19", "end_date": "2025-9-29" },
+            { "name": "Ras El-Hikma UAE Deal", "start_date": "2024-2-23", "end_date": "2024-2-24" },
+            { "name": "Fourth Pound Devaluation", "start_date": "2024-3-6", "end_date": "2024-3-7" },
+            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
+            { "name": "Summer Power Cuts 2024", "start_date": "2024-4-30", "end_date": "2024-7-21" },
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "Israeli Gas Cut (12-Day War)", "start_date": "2025-6-13", "end_date": "2025-6-25" },
+            { "name": "Israel $35B Gas Deal Signed", "start_date": "2025-8-7", "end_date": "2025-8-8" },
+            { "name": "Gaza Ceasefire", "start_date": "2025-10-10", "end_date": "2025-10-11" },
+            { "name": "Israel Approves Gas Exports", "start_date": "2025-12-17", "end_date": "2025-12-18" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Israeli Gas Cut (Iran War)", "start_date": "2026-2-28", "end_date": "2026-3-1" },
+            { "name": "Pound Record Low (EGP 52)", "start_date": "2026-3-8", "end_date": "2026-3-9" }
+        ],
+        "municipalities": {}
+    },
+    "sudan": {
+        "events": [
+            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
+            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
+            { "name": "Military Coup", "start_date": "2021-10-25", "end_date": "2021-10-26" },
+            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
+            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
+            { "name": "War Begins", "start_date": "2023-4-15", "end_date": "2023-4-16" },
+            { "name": "RSF Takes Wad Madani", "start_date": "2023-12-18", "end_date": "2023-12-19" },
+            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
+            { "name": "Army Retakes Wad Madani", "start_date": "2025-1-11", "end_date": "2025-1-12" },
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "Army Retakes Khartoum Palace", "start_date": "2025-3-21", "end_date": "2025-3-22" },
+            { "name": "Port Sudan Drone Strikes", "start_date": "2025-5-4", "end_date": "2025-5-9" },
+            { "name": "RSF Takes El Fasher", "start_date": "2025-10-26", "end_date": "2025-10-27" },
+            { "name": "RSF Takes Babanusa", "start_date": "2025-12-1", "end_date": "2025-12-2" },
+            { "name": "RSF Takes Heglig Oilfield", "start_date": "2025-12-8", "end_date": "2025-12-9" },
+            { "name": "Government Returns to Khartoum", "start_date": "2026-1-11", "end_date": "2026-1-12" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" }
         ],
         "municipalities": {}
     },
@@ -121,7 +185,12 @@
             { "name": "Storm Daniel / Derna Flood", "start_date": "2023-9-10", "end_date": "2023-9-15" },
             { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
             { "name": "Central Bank Oil Crisis", "start_date": "2024-8-26", "end_date": "2024-10-3" },
-            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" }
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "Tripoli Militia Clashes", "start_date": "2025-5-12", "end_date": "2025-5-14" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Tripoli Power-Cut Protests", "start_date": "2026-7-27", "end_date": "2026-7-30" },
+            { "name": "Zawiya Drone Strikes", "start_date": "2026-8-11", "end_date": "2026-8-13" },
+            { "name": "UN Election Roadmap", "start_date": "2026-8-30", "end_date": "2026-8-31" }
         ],
         "municipalities": {}
     },
@@ -145,7 +214,46 @@
             { "name": "Israel Strikes Sanaa", "start_date": "2024-12-19", "end_date": "2024-12-20" },
             { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
             { "name": "US Strikes on Houthis", "start_date": "2025-3-15", "end_date": "2025-5-6" },
-            { "name": "Israel Strikes Sanaa Airport", "start_date": "2025-5-5", "end_date": "2025-5-6" }
+            { "name": "Israel Strikes Sanaa Airport", "start_date": "2025-5-5", "end_date": "2025-5-6" },
+            { "name": "Israel Kills Houthi PM", "start_date": "2025-8-28", "end_date": "2025-8-29" },
+            { "name": "Gaza Ceasefire", "start_date": "2025-10-10", "end_date": "2025-10-11" },
+            { "name": "STC Seizes Hadramawt", "start_date": "2025-12-3", "end_date": "2025-12-4" },
+            { "name": "Saudi-Backed Forces Retake South", "start_date": "2026-1-2", "end_date": "2026-1-9" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "Houthis Join Iran War", "start_date": "2026-3-28", "end_date": "2026-3-29" },
+            { "name": "Saudi-Led Strikes on Hodeidah", "start_date": "2026-11-20", "end_date": "2026-11-21" }
+        ],
+        "municipalities": {}
+    },
+    "iran": {
+        "events": [
+            { "name": "COVID-19 Lockdown", "start_date": "2020-2-20", "end_date": "2020-4-11" },
+            { "name": "Ramadan", "start_date": "2020-4-24", "end_date": "2020-5-23" },
+            { "name": "Ramadan", "start_date": "2021-4-13", "end_date": "2021-5-12" },
+            { "name": "Crypto Mining Ban", "start_date": "2021-5-26", "end_date": "2021-9-22" },
+            { "name": "Ramadan", "start_date": "2022-4-2", "end_date": "2022-5-1" },
+            { "name": "Mahsa Amini Protests", "start_date": "2022-9-16", "end_date": "2022-12-31" },
+            { "name": "Internet Shutdowns", "start_date": "2022-9-21", "end_date": "2022-10-3" },
+            { "name": "Ramadan", "start_date": "2023-3-23", "end_date": "2023-4-21" },
+            { "name": "Summer Heatwave Blackouts", "start_date": "2023-7-15", "end_date": "2023-8-3" },
+            { "name": "Ramadan", "start_date": "2024-3-10", "end_date": "2024-4-9" },
+            { "name": "Iran Strikes Israel", "start_date": "2024-4-13", "end_date": "2024-4-14" },
+            { "name": "Iran Missiles at Israel", "start_date": "2024-10-1", "end_date": "2024-10-2" },
+            { "name": "Israeli Strikes on Iran", "start_date": "2024-10-26", "end_date": "2024-10-27" },
+            { "name": "Winter Energy Crisis", "start_date": "2024-11-10", "end_date": "2024-12-31" },
+            { "name": "Ramadan", "start_date": "2025-2-28", "end_date": "2025-3-29" },
+            { "name": "12 Day War", "start_date": "2025-6-13", "end_date": "2025-6-24" },
+            { "name": "UN Snapback Sanctions", "start_date": "2025-9-28", "end_date": "2025-9-29" },
+            { "name": "Nationwide Protests", "start_date": "2025-12-28", "end_date": "2026-1-13" },
+            { "name": "Internet Blackout", "start_date": "2026-1-8", "end_date": "2026-1-28" },
+            { "name": "Ramadan", "start_date": "2026-2-18", "end_date": "2026-3-19" },
+            { "name": "US-Israel War on Iran", "start_date": "2026-2-28", "end_date": "2026-4-7" },
+            { "name": "South Pars Strike", "start_date": "2026-3-18", "end_date": "2026-3-19" },
+            { "name": "US Naval Blockade", "start_date": "2026-4-13", "end_date": "2026-6-14" },
+            { "name": "Fighting Resumes", "start_date": "2026-6-7", "end_date": "2026-6-10" },
+            { "name": "Interim Agreement", "start_date": "2026-6-14", "end_date": "2026-6-15" },
+            { "name": "Ceasefire Collapses", "start_date": "2026-7-7", "end_date": "2026-7-14" },
+            { "name": "War 'Effectively Over'", "start_date": "2026-11-9", "end_date": "2026-11-10" }
         ],
         "municipalities": {}
     }

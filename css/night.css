@@ -174,7 +174,6 @@ select { background: #0d1428; color: var(--color-text); border: 1px solid var(--
 .scape input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,179,71,0.35); cursor: pointer; }
 .scape__ticks { position: relative; height: 14px; }
 .scape__ticks i { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 0.66rem; color: var(--color-text-muted); }
-.scape__ticks i:first-child { transform: none; }
 
 /* overview hero */
 .stage-hero { position: relative; height: calc(100vh - 60px); min-height: 640px; max-height: 960px; }
@@ -248,7 +247,6 @@ select { background: #0d1428; color: var(--color-text); border: 1px solid var(--
     .scape__chips button { flex: 0 0 auto; }
     .scape__info { top: 60px; right: 10px; width: 168px; padding: 0.6rem 0.7rem; }
     .scape__info h4 { font-size: 0.95rem; }
-    .scape__ticks i:nth-child(even) { display: none; }
     .scape__info canvas { display: none; }
 
     .scape__bottom { left: 10px; right: 10px; bottom: 10px; padding: 8px 12px; gap: 10px; }

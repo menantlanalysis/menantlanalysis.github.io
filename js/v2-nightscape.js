@@ -389,7 +389,13 @@ function mount(root, opts) {
     });
     const range = $h("input[type=range]"), playBtn = $h(".scape__play"), info = $h(".scape__info"), legend = $h(".scape__legend");
     const ticks = $h(".scape__ticks");
-    months.forEach((m, i) => { if (m.endsWith("-01")) { const t = document.createElement("i"); t.style.left = (i / (NM - 1) * 100) + "%"; t.textContent = m.slice(0, 4); ticks.appendChild(t); } });
+    // The track runs from range.min to range.max (Change / since views start at month 12), and the thumb centre travels 9px in from each end
+    // (half the 18px thumb). Fill and year ticks use the same mapping, so they always meet the thumb exactly.
+    const thumbPos = i => `calc(9px + ${Math.max(0, Math.min(1, (i - +range.min) / ((NM - 1 - +range.min) || 1)))} * (100% - 18px))`;
+    function updateTicks() {
+        ticks.innerHTML = ""; const min = +range.min, yrs = months.map((m, i) => [m, i]).filter(([m, i]) => m.endsWith("-01") && i >= min);
+        yrs.forEach(([m, i]) => { const t = document.createElement("i"); t.style.left = thumbPos(i); t.textContent = m.slice(0, 4); ticks.appendChild(t); });
+    }
 
     function setLegend() {
         const tag = '';
@@ -425,7 +431,7 @@ function mount(root, opts) {
         $h(".scape__date b").textContent = monthLabel(months[m]);
         $h(".scape__date span").textContent = mode === "change" ? (m >= 12 ? `vs ${monthLabel(months[m - 12])}` : "needs 12 months of history") : mode === "since" ? "vs the 2020 average" : "3-month average";
         range.value = m;
-        range.style.setProperty("--p", (m / (NM - 1) * 100) + "%");
+        range.style.setProperty("--p", thumbPos(m));
         // info panel
         if (infoDismissed) { info.hidden = true; return; }
         if (selectedHex) { updateHexInfo(); return; }
@@ -496,7 +502,7 @@ function mount(root, opts) {
         hud.querySelectorAll("[data-base]").forEach(b => b.classList.toggle("active", b.dataset.base === mm));
         const bs = $h("[data-baseline]"); if (bs) bs.hidden = mm === "light";
         if (mm === "change" && month < firstChange) month = firstChange;
-        range.min = mm === "change" ? firstChange : 0;
+        range.min = mm === "change" ? firstChange : 0; updateTicks();
         setLegend(); targets(); updateNote();
     }
     function setMonth(i) { month = Math.max(+range.min, Math.min(NM - 1, i)); targets(); }
@@ -677,7 +683,7 @@ function mount(root, opts) {
         const changed = controls.update();
         if (controls.autoRotate || moving || dirty || changed) { renderer.render(scene, camera); dirty = false; }
     }
-    resize(); month = initialMonth; range.min = 0; setLegend(); setMode(opts.mode || "light"); step(performance.now());
+    resize(); month = initialMonth; range.min = 0; updateTicks(); setLegend(); setMode(opts.mode || "light"); step(performance.now());
     if (focus) { selectedCountry = focus; updateHUD(); }
 
     const api = {

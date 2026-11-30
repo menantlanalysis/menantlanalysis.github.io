@@ -97,6 +97,10 @@ function mount(root, opts) {
     for (const c of ORDER) if (data.countries[c]) sums[c] = months.map((_, i) => data.countries[c].govs.some(g => g.v[i] == null) ? null : data.countries[c].govs.reduce((s, g) => s + g.v[i], 0));
     sums.all = months.map((_, i) => ORDER.some(c => sums[c] && sums[c][i] == null) ? null : ORDER.reduce((s, c) => s + (sums[c] ? sums[c][i] : 0), 0));
     const firstChange = 12;
+    // landing page: taps and hover work on whole countries; governorate / neighbourhood cards belong to the country pages (focus)
+    const areaOf = {}; for (const c of ORDER) areaOf[c] = (data.countries[c] ? data.countries[c].govs : []).reduce((a, g) => a + Math.max(g.area_km2, 50), 0);
+    const cBright = (c, m) => sums[c] && sums[c][m] != null && areaOf[c] ? sums[c][m] / areaOf[c] * 1000 : null;
+    const cSince = (c, m) => { const s = sums[c]; if (!s || s[m] == null) return null; const b = s.slice(0, 12).filter(v => v != null); return b.length === 12 && b.reduce((x, y) => x + y, 0) > 1e-6 ? s[m] / (b.reduce((x, y) => x + y, 0) / 12) - 1 : null; };
 
     // ---------- ground ----------
     const grid = new THREE.GridHelper(260, 52, 0x1a2745, 0x101a31); grid.position.y = -0.04; scene.add(grid);
@@ -190,7 +194,7 @@ function mount(root, opts) {
         const kH = mobile ? (cs.length === 1 ? 1.08 : 1.0) : (cs.length === 1 ? (aspect < 1 ? 1.1 : focus ? 1.12 : 0.9) : (aspect < 1 ? 0.95 : 0.7));
         return { target: new THREE.Vector3(bb.cx, mobile ? 1.1 : 2, bb.cz), dist: Math.min(380, Math.max(cs.length === 1 ? (mobile ? 16 : 18) : 40, Math.max(fitV * kV, fitH * kH))) };
     }
-    let tween = null, selectedCountry = focus, selectedGov = null, hover = null;
+    let tween = null, selectedCountry = focus, selectedGov = null, hover = null, hoverC = null;
     function flyTo(cs, instant) {
         const v = viewFor(cs), mobile = small();
         const dir = TOP.clone();
@@ -407,12 +411,12 @@ function mount(root, opts) {
         box.hidden = !any;
     }
     // info card: a close button, tap-empty / tap-same-again / Escape dismiss it; phones dock it at the bottom of the 3D area and do not open it for a chip selection
-    let infoDismissed = false;
+    let infoDismissed = false, cardCountry = null;       // cardCountry: the country whose card a map tap opened (phones do not open it for a chip)
     const compactUI = () => !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
     const CLOSE_X = '<button type="button" class="scape__info-x" aria-label="Close">&times;</button>';
     function infoOpen() { return !info.hidden; }
     function dismissInfo() {
-        infoDismissed = true; selectedGov = null; selectedHex = null; hover = null; hoverHex = null; placeRing(null); tip.style.opacity = 0;
+        infoDismissed = true; cardCountry = null; selectedGov = null; selectedHex = null; hover = null; hoverHex = null; hoverC = null; placeRing(null); tip.style.opacity = 0;
         updateHUD(); dirty = true;           // the selected country (focus, greying, its chip) is kept: closing the card is not "zoom out"
     }
     function updateHUD() {
@@ -430,9 +434,9 @@ function mount(root, opts) {
             const g = selectedGov, y = yoy(g, m);
             html = `${CLOSE_X}<h4>${g.name}</h4><p>${cap(g.c)}</p><div class="kv"><span title="Light per 1,000 km²">Brightness</span><b>${g.d[m] == null ? "no data" : Math.round(g.d[m]).toLocaleString()}</b></div><div class="kv"><span>vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
             series = g.v; link = opts.linkFor ? opts.linkFor(g.c) : "";
-        } else if (selectedCountry && !(focus && selectedCountry === focus) && !compactUI()) {   // on a country page the headline above already says this
-            const s = sums[selectedCountry], y = ratio(s, m);
-            html = `${CLOSE_X}<h4>${cap(selectedCountry)}</h4><p>${(byCountry[selectedCountry] || []).length} governorates</p><div class="kv"><span>Brightness vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
+        } else if (selectedCountry && !(focus && selectedCountry === focus) && (!compactUI() || cardCountry === selectedCountry)) {   // on a country page the headline above already says this
+            const s = sums[selectedCountry], y = ratio(s, m), b = cBright(selectedCountry, m);
+            html = `${CLOSE_X}<h4>${cap(selectedCountry)}</h4><p>Whole country</p><div class="kv"><span title="Light per 1,000 km²">Brightness</span><b>${b == null ? "no data" : Math.round(b).toLocaleString()}</b></div><div class="kv"><span>vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
             series = s; link = opts.linkFor && !focus ? opts.linkFor(selectedCountry) : "";
         }
         if (html) {
@@ -516,7 +520,7 @@ function mount(root, opts) {
     const zchk = $h("[data-zones]");
     if (zchk) zchk.addEventListener("change", () => { zoneGroup.visible = zchk.checked; dirty = true; });
     function selectCountry(c) {
-        selectedCountry = c || focus; selectedGov = null; selectedHex = null; infoDismissed = false; placeRing(null); setTimeout(updateGovLabels, 0);
+        selectedCountry = c || focus; selectedGov = null; selectedHex = null; infoDismissed = false; cardCountry = null; placeRing(null); setTimeout(updateGovLabels, 0);
         if (root.parentElement) root.parentElement.classList.toggle('is-focused', !!c);
         hud.querySelectorAll("[data-fly]").forEach(b => b.classList.toggle("active", b.dataset.fly === (c || "")));
         flyTo(c ? [c] : ORDER); targets(); lodAt = 0; updatePlaces();
@@ -531,7 +535,7 @@ function mount(root, opts) {
         sanaa: [44.21, 15.36, "yemen", 2.0], aden: [45.03, 12.8, "yemen", 2.0], tehran: [51.39, 35.69, "iran", 2.8], mashhad: [59.6, 36.3, "iran", 2.3] };
     function flyToPlace(k) {
         const pl = PLACES[k]; if (!pl) return;
-        selectedCountry = pl[2]; selectedGov = null; selectedHex = null; infoDismissed = false; placeRing(null); targets();
+        selectedCountry = pl[2]; selectedGov = null; selectedHex = null; infoDismissed = false; cardCountry = null; placeRing(null); targets();
         if (root.parentElement) root.parentElement.classList.add('is-focused');
         const [x, y] = P(pl[0], pl[1]), target = new THREE.Vector3(x, 0.15, -y), dir = TOP.clone();
         tween = { t0: performance.now(), dur: 2000, fp: camera.position.clone(), ft: controls.target.clone(), tp: target.clone().add(dir.multiplyScalar(pl[3])), tt: target };
@@ -564,12 +568,16 @@ function mount(root, opts) {
     }
     renderer.domElement.addEventListener("pointermove", ev => {
         if (ev.buttons) { tip.style.opacity = 0; return; }
-        const h = pick(ev); hover = h && h.obj && h.obj.userData.gov ? h.obj.userData.gov : null;
-        hoverHex = h && h.hex ? h.hex : null; placeRing(hoverHex || selectedHex);
+        const h = pick(ev), ctry = h ? (h.hex ? h.hex.tile.c : h.obj.userData.gov ? h.obj.userData.gov.c : null) : null;
+        if (focus) { hover = h && h.obj && h.obj.userData.gov ? h.obj.userData.gov : null; hoverHex = h && h.hex ? h.hex : null; placeRing(hoverHex || selectedHex); }
+        else { hover = null; hoverHex = null; hoverC = ctry; }                       // landing page: the whole country lights up, no cell / governorate ring
         renderer.domElement.style.cursor = h ? "pointer" : "grab";
         if (h) {
             let html;
-            if (h.hex) {
+            if (!focus && ctry) {
+                const m = Math.round(month), b = cBright(ctry, m);
+                html = `<b>${cap(ctry)}</b><br>${isGap(ctry, m) ? "no data this month" : mode === "change" ? pct(ratio(sums[ctry], m)) + " vs a year ago" : mode === "since" ? pct(cSince(ctry, m)) + " vs the 2020 average" : "Brightness " + (b == null ? "n/a" : Math.round(b).toLocaleString())} · click for the country`;
+            } else if (h.hex) {
                 const ci = hex.cellInfo(h.hex.tile, h.hex.i);
                 html = `<b>${mode === "light" ? "Brightness " + (ci.v < 10 ? ci.v.toFixed(2) : ci.v.toFixed(1)) : mode === "change" ? pct(ci.yoy) + " vs a year ago" : pct(ci.since) + " " + ci.baselineLabel}</b><br>${cap(ci.country)} · click for details`;
             } else {
@@ -581,7 +589,7 @@ function mount(root, opts) {
         } else tip.style.opacity = 0;
         dirty = true;
     });
-    renderer.domElement.addEventListener("pointerleave", () => { tip.style.opacity = 0; hover = null; hoverHex = null; placeRing(selectedHex); dirty = true; });
+    renderer.domElement.addEventListener("pointerleave", () => { tip.style.opacity = 0; hover = null; hoverHex = null; hoverC = null; placeRing(selectedHex); dirty = true; });
     let downAt = null, activePtrs = 0, multiTouch = false;
     renderer.domElement.addEventListener("pointerdown", ev => { activePtrs++; if (activePtrs > 1) multiTouch = true; downAt = [ev.clientX, ev.clientY]; interacted = true; controls.autoRotate = false; tween = null; });
     renderer.domElement.addEventListener("pointercancel", () => { activePtrs = Math.max(0, activePtrs - 1); if (!activePtrs) { multiTouch = false; downAt = null; } });
@@ -590,6 +598,12 @@ function mount(root, opts) {
         if (wasMulti || !downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 5) return;      // only a plain tap selects: never at the end of a drag, pinch or pan
         const h = pick(ev);
         if (!h) { if (infoOpen() || selectedGov || selectedHex) dismissInfo(); return; }                        // tap on empty map / sea closes the card
+        if (!focus && (h.hex || (h.obj.userData.gov && !h.obj.userData.zone))) {                                // landing page: any tap inside a country selects that country, never a subdivision
+            const c = h.hex ? h.hex.tile.c : h.obj.userData.gov.c;
+            if (selectedCountry === c && infoOpen() && !infoDismissed) { dismissInfo(); return; }               // same country again closes its card
+            if (selectedCountry !== c) selectCountry(c);
+            infoDismissed = false; cardCountry = c; selectedGov = null; selectedHex = null; hoverC = c; placeRing(null); updateHUD(); dirty = true; return;
+        }
         if (h.hex) {
             if (selectedHex && selectedHex.tile === h.hex.tile && selectedHex.i === h.hex.i && !infoDismissed) { dismissInfo(); return; }
             const c = h.hex.tile.c; if (!focus && selectedCountry !== c) selectCountry(c);
@@ -646,7 +660,7 @@ function mount(root, opts) {
             const s = Math.abs(o.cur) < 0.05 ? 0.05 * (o.cur < 0 ? -1 : 1) : o.cur;
             o.grp.scale.y = s; o.edges.scale.y = s;
             if (!o.col.equals(o.tcol)) { o.col.lerp(o.tcol, 0.16); if ((Math.abs(o.col.r-o.tcol.r)+Math.abs(o.col.g-o.tcol.g)+Math.abs(o.col.b-o.tcol.b)) < 0.004) o.col.copy(o.tcol); o.mat.color.copy(o.col); moving = true; }
-            const hv = hover === g || selectedGov === g; o.mat.opacity = 1;
+            const hv = focus ? (hover === g || selectedGov === g) : hoverC === g.c; o.mat.opacity = 1;
             const eo = hv ? 0.95 : dimmedC(g.c) ? 0.1 : 0.28;                // borders of greyed countries fade back
             if (eo !== o.eo) { o.eo = eo; o.hv = hv; o.edges.children.forEach(l => { l.material.opacity = eo; }); dirty = true; }
         }

@@ -9,7 +9,12 @@
 <meta property="og:image" content="https://menantlanalysis.github.io/articles/syria-recovery-2025/images/syria_hero.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <title>Syria's Uneven Recovery, Seen From Space</title>
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../css/v2.css">
+<link rel="stylesheet" href="../../css/night.css">
 <style>
   /* ── Reset & Base ─────────────────────────────── */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -477,19 +482,22 @@
     .data-table { min-width: 520px; }
   }
 </style>
+<link rel="stylesheet" href="../../css/article-night.css">
 </head>
 <body>
 
 <!-- Masthead -->
 <header class="masthead" id="masthead">
   <div class="masthead__inner">
-    <a href="../../index.html" class="masthead__logo">Nighttime Lights</a>
+    <a href="../../index.html" class="masthead__logo"><span class="logo-dot"></span>Nighttime Lights</a>
     <button class="masthead__hamburger" id="nav-toggle" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
     <ul class="masthead__nav" id="main-nav">
-      <li><a href="../../index.html">Home</a></li>
-      <li><a href="../index.html">Articles</a></li>
+      <li><a href="../../index.html">Overview</a></li>
+      <li class="has-menu"><button class="menu-btn" aria-haspopup="true" aria-expanded="false">Countries &#9662;</button>
+        <ul class="menu"><li><a href="../../country.html?country=egypt">Egypt</a></li><li><a href="../../country.html?country=iran">Iran</a></li><li><a href="../../country.html?country=iraq">Iraq</a></li><li><a href="../../country.html?country=jordan">Jordan</a></li><li><a href="../../country.html?country=lebanon">Lebanon</a></li><li><a href="../../country.html?country=libya">Libya</a></li><li><a href="../../country.html?country=sudan">Sudan</a></li><li><a href="../../country.html?country=syria">Syria</a></li><li><a href="../../country.html?country=yemen">Yemen</a></li></ul></li>
+      <li><a href="../index.html" class="active">Articles</a></li>
       <li><a href="../../methodology.pdf">Methodology</a></li>
       <li><a href="mailto:menantlanalysis@gmail.com">Contact</a></li>
     </ul>
@@ -1073,6 +1081,8 @@ if (toggle && nav) {
   });
 }
 </script>
+
+<script src="../../js/v2-nav.js"></script>
 
 <!-- Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-20740W8TXW"></script>

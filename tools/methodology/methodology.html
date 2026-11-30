@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Methodology: Nighttime Lights Analysis</title>
+<style>
+@page { size: Letter; margin: 0.8in 0.85in 0.85in; @bottom-center { content: counter(page) " / " counter(pages); font: 8pt Inter, sans-serif; color: #7a8399; } }
+:root { --ink:#141a2b; --muted:#566079; --accent:#b9690a; --rule:#d9deea; --band:#f3f5fa; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.5 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; }
+header { border-bottom: 3px solid #0a1020; padding-bottom: 10px; margin-bottom: 16px; }
+.kicker { font: 600 8pt "Space Grotesk", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 26pt/1.1 "Space Grotesk", sans-serif; margin: 4px 0 6px; letter-spacing: -.01em; }
+.lede { color: var(--muted); font-size: 10.5pt; margin: 0; }
+.meta { margin-top: 8px; font-size: 8.5pt; color: var(--muted); }
+.meta b { color: var(--ink); }
+h2 { font: 700 13.5pt "Space Grotesk", sans-serif; margin: 20px 0 6px; padding-top: 4px; border-top: 1px solid var(--rule); break-after: avoid; }
+h2 span { color: var(--accent); margin-right: 6px; }
+h3 { font: 700 10.5pt "Space Grotesk", sans-serif; margin: 12px 0 3px; break-after: avoid; }
+p { margin: 0 0 6px; } ul { margin: 2px 0 8px; padding-left: 16px; } li { margin: 0 0 3px; }
+code { font: 8.6pt "JetBrains Mono", "DejaVu Sans Mono", monospace; background: var(--band); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.8pt; break-inside: avoid; }
+th { text-align: left; background: #0a1020; color: #fff; padding: 4px 6px; font-weight: 600; }
+td { padding: 3.5px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.box { background: var(--band); border-left: 3px solid var(--accent); padding: 7px 10px; margin: 8px 0 10px; break-inside: avoid; }
+.eq { font: 9pt "JetBrains Mono", "DejaVu Sans Mono", monospace; background: var(--band); padding: 5px 8px; margin: 4px 0 8px; break-inside: avoid; }
+footer { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 6px; font-size: 8pt; color: var(--muted); }
+</style></head><body>
+<header>
+  <div class="kicker">Nighttime Lights Analysis · MENA</div>
+  <h1>Methodology</h1>
+  <p class="lede">How nightly satellite images become the clean, comparable light series, maps and industrial-zone charts on the site.</p>
+  <div class="meta"><b>Coverage:</b> 9 countries · <b>Period:</b> January 2020 – October 2026 · <b>Last update:</b> 28 November 2026 · <b>Updated:</b> monthly</div>
+</header>
+
+<h2><span>1</span>What the site measures</h2>
+<p>Every night, a satellite records how much visible light leaves the ground. Cities, roads, farms under greenhouses, ports and factories all glow, and a conflict, a power cut or a recovery changes that glow. The site turns those nightly images into <b>light series per governorate, district, 3 km map cell and industrial zone</b>, and shows how they change from month to month and year to year. Light is a proxy for activity and infrastructure, not a direct count of anything. Every choice below aims at one goal: <b>a number from one night must be comparable with the same number from any other night</b>.</p>
+
+<h2><span>2</span>Coverage</h2>
+<table>
+<tr><th>Country</th><th class="n">Governorates</th><th class="n">Industrial zones</th><th>District layer</th></tr>
+<tr><td>Syria</td><td class="n">14</td><td class="n">5</td><td>Yes</td></tr>
+<tr><td>Lebanon</td><td class="n">8</td><td class="n">5</td><td>Yes</td></tr>
+<tr><td>Jordan</td><td class="n">12</td><td class="n">5</td><td>Yes</td></tr>
+<tr><td>Iraq</td><td class="n">18</td><td class="n">9</td><td>Yes</td></tr>
+<tr><td>Egypt</td><td class="n">27</td><td class="n">12</td><td>Yes</td></tr>
+<tr><td>Sudan</td><td class="n">19</td><td class="n">5</td><td>Yes</td></tr>
+<tr><td>Libya</td><td class="n">22</td><td class="n">6</td><td>No (no second-level boundaries available)</td></tr>
+<tr><td>Yemen</td><td class="n">22</td><td class="n">6</td><td>Yes</td></tr>
+<tr><td>Iran</td><td class="n">31</td><td class="n">14</td><td>Yes</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>173</b></td><td class="n"><b>67</b></td><td></td></tr>
+</table>
+<p>All series run from January 2020 through October 2026 (697 usable nights in the set used for the industrial-zone and flare analysis).</p>
+
+<h2><span>3</span>Source data</h2>
+<ul>
+<li><b>Product:</b> NASA <b>VNP46A1</b> (VIIRS/NPP Daily Gridded Day Night Band, Collection 5200), from the LADSWEB archive. One image per night per tile.</li>
+<li><b>Resolution:</b> 15 arc-seconds, about 500 m, on the MODIS sinusoidal tile grid, delivered as HDF5.</li>
+<li><b>Bands used:</b> (1) at-sensor radiance <code>DNB_At_Sensor_Radiance</code>, in nW/cm²/sr; (2) a cloud mask taken from the <code>QF_Cloud_Mask</code> quality flag. Both are reprojected to a plain latitude/longitude grid (EPSG:4326) before any measuring.</li>
+<li><b>Boundaries:</b> first-level (governorate) polygons for each country; second-level districts from geoBoundaries gbOpen (CC BY 3.0 IGO). All metrics are computed inside these polygons.</li>
+</ul>
+
+<h2><span>4</span>Nightly processing</h2>
+<h3>4.1 Cloud and quality filtering</h3>
+<ul>
+<li><b>Clouds.</b> Any pixel the cloud mask flags is ignored. A governorate-night is kept only when at least 80% of its pixels are clear (cloud fraction below 20%). Industrial-zone and national-flare nights need at least 50% of the area clear. Cloudy nights are left out, never filled in.</li>
+<li><b>Swath edges and bad nights.</b> Governorate-nights that touch the ragged edge of a satellite pass are flagged, and whole country-nights whose median radiance is non-positive or implausibly high are excluded as contaminated.</li>
+<li><b>Moonlight.</b> Lunar illumination and elevation are recorded for each night and kept in the tables. Image composites (before/after pictures) use only nights with under 10% lunar illumination.</li>
+<li><b>No imputation.</b> A night without a usable measurement stays missing. Charts show the real observations.</li>
+</ul>
+<h3>4.2 Background subtraction (method <code>bgsub_v1</code>)</h3>
+<p>The raw sum of radiance includes a faint glow present on every pixel of every night (airglow, stray light, sensor noise). Over dark, desert-heavy areas that glow can be a large part of the raw total and it moves from night to night for reasons unrelated to people, which would show up as false trends. So the nightly <b>dark-sky floor is removed first</b>, and only real light is added up:</p>
+<div class="eq">a pixel is lit if it is cloud-free and at least 1 nW/cm²/sr above the night's dark-sky floor<br>
+luminosity = sum over the lit pixels of (radiance − dark-sky floor), inside the polygon</div>
+<p>The site's values are these background-subtracted sums (<code>method = bgsub_v1</code> in every governorate table). The earlier un-subtracted sum is kept in the same table as <code>luminosity_raw</code> for reference.</p>
+
+<h2><span>5</span>Gas flares and the flare mask (v3)</h2>
+<p>Gas flares at oil and gas fields and refineries burn all night. They are very bright, they are not people or streets, and they can hide or fake a trend. We therefore keep two series for every polygon: <b>all light</b> (everything counted, stored as <code>luminosity_all</code>) and <b>flare-free</b> light (the one shown on the site, stored as <code>luminosity</code>). The difference is the light inside the flare mask. Flare mask v3 combines three sources:</p>
+<table>
+<tr><th>Source</th><th>What it is</th><th class="n">Radius removed</th></tr>
+<tr><td><b>VNF</b></td><td>VIIRS Nightfire upstream flare sites (EOG catalogue, MYC25Q4)</td><td class="n">2 km</td></tr>
+<tr><td><b>OSM</b></td><td>OpenStreetMap flare stacks (<code>man_made=flare</code>)</td><td class="n">1 km</td></tr>
+<tr><td><b>Hot spots</b></td><td>Persistent hot spots: bright on most nights and not a town or industrial land</td><td class="n">1 km</td></tr>
+</table>
+<p>Towns and industrial land are deliberately not treated as hot spots. In map cells, flare pixels count as zero and the flare share of each cell is kept so the site can show it. Inside industrial zones, pixels are removed only when a flare site sits inside the zone.</p>
+
+<h2><span>6</span>Monthly and 3-month averages</h2>
+<ul>
+<li><b>Monthly value</b> = the mean of the usable nights in that calendar month.</li>
+<li><b>3D map and map cells</b> use a <b>3-month centred average</b> of the monthly values, which steadies the picture where cloud leaves a month thin. Isolated missing months are interpolated before averaging, but months with no satellite data at all for a country (Libya in July 2026, when four source tiles were missing) are stored as gaps and drawn blank, never filled.</li>
+<li><b>Brightness</b> on the 3D map is light per 1,000 km². <b>Change</b> compares a month with the same month a year earlier, so seasons cancel out. <b>vs 2020</b> compares with the first year of the series (2020).</li>
+</ul>
+
+<h2><span>7</span>From pixels to places</h2>
+<h3>7.1 Governorates and districts</h3>
+<p>Governorate light is the flare-free background-subtracted sum inside the polygon. Where a district layer exists, the same sums are made per second-level district and appear in each country's district table.</p>
+<h3>7.2 Hexagonal map tiles (r5, r6, r7)</h3>
+<table>
+<tr><th>Level</th><th class="n">Cell radius</th><th>Used for</th></tr>
+<tr><td>r5</td><td class="n">8.5 km</td><td>whole-region view (phones load this first)</td></tr>
+<tr><td>r6</td><td class="n">3.2 km</td><td>default view and country fly-to</td></tr>
+<tr><td>r7</td><td class="n">1.2 km</td><td>city close-ups; loaded only when zoomed in</td></tr>
+</table>
+<p>Each level is built directly from the pixels. A cell's value is the <b>area-weighted mean radiance over the whole hexagon</b>, with flare, border-buffer and outside-country pixels counting as zero but staying in the denominator. Cells that are almost never lit (unlit land and passing specks) are dropped. At r7 in Iraq, Sudan, Yemen, Egypt, Iran and Libya a higher cut-off (0.8 nW/cm²/sr instead of 0.12) keeps files small. Tiles are stored as compact gzipped binary files that the page decodes in the browser.</p>
+
+<h2><span>8</span>Industrial zones</h2>
+<ul>
+<li><b>How zones are located.</b> Each of the 67 zones starts from a documented anchor point (a named industrial city, estate, refinery, port or free zone, with a public reference such as an OpenStreetMap or Wikipedia page). The zone outline is the set of OpenStreetMap <code>landuse=industrial</code> polygons within 3–6 km of that anchor (the radius is listed per zone). Zone types are industrial city, estate, refinery/petrochemical, heavy industry, special economic zone, free zone and industrial port.</li>
+<li><b>Per-pixel light.</b> For each night, the flare-free light of the zone divided by the number of clear pixels, in nW per pixel. Dividing by clear pixels keeps a half-cloudy night comparable with a clear one.</li>
+<li><b>2025 vs 2026.</b> The headline change compares the mean per-pixel light of <b>January–October 2026 with January–October 2025</b>, on nights at least half clear. The same ten months are used on both sides so seasons match. The change is also split (in log points) into brighter lit pixels versus more area lit.</li>
+<li><b>The chart.</b> Each night that is at least half clear is a small faint orange dot with flares removed. The line is a <b>LOESS trend</b>: a local-linear fit with tricube weights and a <b>75-day half-width</b> (a window of about five months), made robust to odd nights by two re-weighting passes, with a <b>90% band</b> for the fitted curve (not for single nights). Where fewer than six nights fall inside the window the curve is left blank, and where nights sit on one side of a gap it falls back to a local mean rather than extrapolating a slope. For zones with flare pixels, the same nights <i>with</i> flares included are shown as hollow grey circles (some can lie far above the chart; the legend counts them). The thin dotted lines are the 2025 and 2026 January–October means that the percentages come from.</li>
+<li><b>Country context.</b> For each country the build also stores nightly all-light and flare-free totals, industrial land light and the share of light that comes from flares.</li>
+</ul>
+<p>The trend is computed once at each monthly update by the build tool, not in the browser.</p>
+
+<h2><span>9</span>Comparing across time on country pages</h2>
+<ul>
+<li><b>LOESS smoothing</b> (bandwidth 0.25) of the uneven daily series gives the trend line on governorate charts.</li>
+<li><b>Year over year</b> compares the latest smoothed value with the closest date a year before: (latest − prior) / prior. <b>Year to date</b> and <b>quarter to date</b> compare with the smoothed value on 1 January and on the first day of the quarter.</li>
+<li><b>Peak versus peak</b> compares the highest smoothed value in a 60-day window around the latest date with the same window a year earlier.</li>
+<li><b>Monthly averages</b> are drawn as bars under the trend. <b>Before/after maps</b> subtract an earlier composite from the latest one (at least a year apart) with a diverging palette; extremes are clipped.</li>
+</ul>
+
+<h2><span>10</span>Key events</h2>
+<p>Charts can show shaded bands for dated events: wars and ceasefires, sanctions and policy changes, grid and fuel shocks, elections and handovers, disasters, currency moves, and Ramadan (when evening activity shifts). Each country has between 16 and 32 (plus a few local ones for Syrian cities), the list is kept in <code>events.json</code>, and dates come from published news and agency reports. Events are context for reading a chart, not a claim that an event caused a change in light. The list is revised at each update; data through October 2026 is covered up to events of November 2026.</p>
+
+<h2><span>11</span>Update cadence</h2>
+<p>The site is refreshed <b>monthly</b>. Each run (1) downloads and processes the new nights, (2) rebuilds governorate tables, district tables and the 3D map tiles, (3) rebuilds the industrial-zone tables and the flare mask, (4) recomputes the zone trend lines and compacts the data files, and (5) publishes. The footer of each page shows the date of the last run. The current release contains data through <b>October 2026</b>.</p>
+
+<h2><span>12</span>Limitations</h2>
+<ul>
+<li>Clear skies are required, so some seasons and regions have fewer usable nights (cloudier seasons and regions especially). Fewer nights make a month noisier.</li>
+<li>Background subtraction counts only pixels at least 1 nW above the night's floor, so very dim lighting (small villages, some rural roads) is under-counted.</li>
+<li>The flare mask relies on public catalogues; a new or unlisted flare can remain until it is caught by the hot-spot test, and a hot spot that is really city lighting is deliberately left in.</li>
+<li>Smoothing (LOESS, 3-month averages) flattens abrupt shocks; use the dots and the unsmoothed monthly view to see sudden events.</li>
+<li>Map cells of 1–8 km average over several settlements; tile and district boundaries do not line up exactly with administrative boundaries.</li>
+<li>Satellite light shows where lights are on, not why. Lights can drop for fuel shortages, grid failures, curfews or damage, and can rise for new lighting, relief camps or restored power.</li>
+</ul>
+
+<h2><span>13</span>Outputs</h2>
+<ul>
+<li>One CSV per governorate (date, flare-free luminosity, all-light value, raw sum, method, lunar and swath covariates) and one per industrial zone (nightly values, flare-included value, per-pixel light, clear fraction, LOESS trend and band).</li>
+<li>Compact monthly series and map-tile files that the pages load.</li>
+<li>Country before/after image pairs and monthly image sets.</li>
+</ul>
+<footer>Nighttime Lights Analysis · menantlanalysis@gmail.com · Source data: NASA VNP46A1 / VIIRS · Flare catalogue: Earth Observation Group VIIRS Nightfire · Map data © OpenStreetMap contributors · geoBoundaries (CC BY 3.0 IGO)</footer>
+</body></html>

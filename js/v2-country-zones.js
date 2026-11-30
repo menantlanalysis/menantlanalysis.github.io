@@ -118,14 +118,35 @@ document.addEventListener("DOMContentLoaded", async () => {
         const el = $("zd-chart"); el.innerHTML = "";
         const used = rows.filter(r => r.used_in_yoy === 1), unused = rows.filter(r => r.used_in_yoy !== 1);
         const meanOf = y => { const a = used.filter(r => String(r.date).startsWith(String(y)) && r.rad_per_px != null); return a.length ? a.reduce((s, r) => s + r.rad_per_px, 0) / a.length : null; };
-        const shapes = []; [Y0, Y1].forEach((y, i) => { const m = meanOf(y); if (m != null) shapes.push({ type: "line", xref: "x", yref: "y", x0: `${y}-01-01`, x1: `${y}-10-31`, y0: m, y1: m, line: { color: i ? "#2ee6a6" : "#8ecbff", width: 2, dash: "dash" } }); });
+        // thin dotted lines at the two Jan-Oct means: they are what the % change in the boxes above is computed from
+        const shapes = []; [Y0, Y1].forEach((y, i) => { const m = meanOf(y); if (m != null) shapes.push({ type: "line", xref: "x", yref: "y", x0: `${y}-01-01`, x1: `${y}-10-31`, y0: m, y1: m, line: { color: i ? "rgba(46,230,166,0.55)" : "rgba(142,203,255,0.55)", width: 1.2, dash: "dot" } }); });
+        // LOESS trend of the flare-free nights: precomputed by tools/pack_web_data.py (trend, trend_lo, trend_hi columns); smoothed here only if a CSV lacks them
+        let tr = rows.map(r => r.trend == null ? null : r.trend), lo = rows.map(r => r.trend_lo == null ? null : r.trend_lo), hi = rows.map(r => r.trend_hi == null ? null : r.trend_hi);
+        if (rows.length && !("trend" in rows[0]) && window.science) {
+            try {
+                const u = used.filter(r => r.rad_per_px != null), xs = u.map(r => Date.parse(r.date) / 864e5), ys = u.map(r => r.rad_per_px);
+                if (u.length >= 12) {
+                    const fit = science.stats.loess().bandwidth(Math.min(1, Math.max(0.08, 150 / Math.max(xs[xs.length - 1] - xs[0], 1))))(xs, ys), at = new Map(u.map((r, i) => [r.date, fit[i]]));
+                    tr = rows.map(r => { const v = at.get(r.date); return Number.isFinite(v) ? v : null; }); lo = hi = rows.map(() => null);
+                }
+            } catch (e) {}
+        }
+        const hasBand = hi.some(v => v != null);
+        // flare nights can be 100x brighter than the flare-free signal; keep the trend readable and say how many dots fall above the chart
+        const q = (a, p) => { const b = a.filter(v => v != null && Number.isFinite(v)).sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(p * b.length))] : 0; };
+        const ytop = 1.15 * Math.max(q(used.map(r => r.rad_per_px), 0.995), q(hi, 1), q(tr, 1)), flareY = rows.map(r => r.luminosity_incl_flares / Math.max(r.n_clear, 1));
+        const nAbove = z.flare_px > 0 && ytop > 0 ? flareY.filter(v => v > ytop).length : 0;
+        const TREND = "#ffb347";
         Plotly.newPlot(el, [
-            { x: rows.map(r => r.date), y: rows.map(r => r.luminosity_incl_flares / Math.max(r.n_clear, 1)), mode: "markers", name: "With flares", marker: { color: "rgba(180,190,215,0.6)", size: 6, symbol: "circle-open" }, visible: z.flare_px > 0 ? true : "legendonly" },
-            { x: unused.map(r => r.date), y: unused.map(r => r.rad_per_px), mode: "markers", name: "Mostly cloudy (not used)", marker: { color: "rgba(255,179,71,0.35)", size: 6 } },
-            { x: used.map(r => r.date), y: used.map(r => r.rad_per_px), mode: "lines+markers", name: "Flares removed", line: { color: "#ffb347", width: 1.5 }, marker: { color: "#ffb347", size: 7 } }
-        ], { title: { text: `Light per pixel: ${z.name}`, font: { size: isMobile() ? 14 : 17 }, x: 0.5 }, font: FONT, height: 380, shapes, yaxis: { title: "nW per pixel", rangemode: "tozero" }, xaxis: { type: "date" },
+            { x: rows.map(r => r.date), y: flareY, mode: "markers", name: nAbove ? `With flares (${nAbove} above chart)` : "With flares", marker: { color: "rgba(180,190,215,0.45)", size: 5, symbol: "circle-open" }, visible: z.flare_px > 0 ? true : "legendonly" },
+            { x: unused.map(r => r.date), y: unused.map(r => r.rad_per_px), mode: "markers", name: "Mostly cloudy (not used)", marker: { color: "rgba(255,179,71,0.16)", size: 4 } },
+            { x: used.map(r => r.date), y: used.map(r => r.rad_per_px), mode: "markers", name: "Each clear night (flares removed)", marker: { color: "rgba(255,179,71,0.42)", size: 4 }, hovertemplate: "%{x|%d %b %Y}: %{y:.1f} nW<extra></extra>" },
+            { x: rows.map(r => r.date), y: lo, mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip", visible: hasBand },
+            { x: rows.map(r => r.date), y: hi, mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(255,179,71,0.28)", name: "90% band of the trend", hoverinfo: "skip", visible: hasBand },
+            { x: rows.map(r => r.date), y: tr, mode: "lines", name: "LOESS trend (~5-month window)", connectgaps: false, line: { color: TREND, width: 3 }, hovertemplate: "%{x|%b %Y} trend: %{y:.1f} nW<extra></extra>" }
+        ], { title: { text: `Light per pixel: ${z.name}`, font: { size: isMobile() ? 14 : 17 }, x: 0.5 }, font: FONT, height: 380, shapes, yaxis: Object.assign({ title: "nW per pixel", rangemode: "tozero" }, nAbove ? { range: [0, ytop] } : {}), xaxis: { type: "date" },
             margin: { l: 55, r: 10, t: 50, b: 70 }, legend: { orientation: "h", y: -0.2, x: 0.5, xanchor: "center", font: { size: 12 } },
-            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: `dashed = ${Y0}/${Y1} mean`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
+            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: isMobile() ? "dotted = Jan\u2013Oct mean" : `dotted = ${Y0}/${Y1} Jan\u2013Oct mean (basis of the % change)`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
             { displayModeBar: false, responsive: true });
         // mini map
         const mm = $("zd-map"); mm.innerHTML = "";

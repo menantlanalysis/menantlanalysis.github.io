@@ -406,6 +406,15 @@ function mount(root, opts) {
         box.querySelectorAll("[data-place]").forEach(b => { b.hidden = !(hexReady.has(b.dataset.country) && b.dataset.country === c); any = any || !b.hidden; });
         box.hidden = !any;
     }
+    // info card: a close button, tap-empty / tap-same-again / Escape dismiss it; phones dock it at the bottom of the 3D area and do not open it for a chip selection
+    let infoDismissed = false;
+    const compactUI = () => !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+    const CLOSE_X = '<button type="button" class="scape__info-x" aria-label="Close">&times;</button>';
+    function infoOpen() { return !info.hidden; }
+    function dismissInfo() {
+        infoDismissed = true; selectedGov = null; selectedHex = null; hover = null; hoverHex = null; placeRing(null); tip.style.opacity = 0;
+        updateHUD(); dirty = true;           // the selected country (focus, greying, its chip) is kept: closing the card is not "zoom out"
+    }
     function updateHUD() {
         updatePlaces();
         const m = Math.round(month);
@@ -414,15 +423,16 @@ function mount(root, opts) {
         range.value = m;
         range.style.setProperty("--p", (m / (NM - 1) * 100) + "%");
         // info panel
+        if (infoDismissed) { info.hidden = true; return; }
         if (selectedHex) { updateHexInfo(); return; }
         let html = "", series = null, link = "";
         if (selectedGov) {
             const g = selectedGov, y = yoy(g, m);
-            html = `<h4>${g.name}</h4><p>${cap(g.c)}</p><div class="kv"><span title="Light per 1,000 km²">Brightness</span><b>${g.d[m] == null ? "no data" : Math.round(g.d[m]).toLocaleString()}</b></div><div class="kv"><span>vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
+            html = `${CLOSE_X}<h4>${g.name}</h4><p>${cap(g.c)}</p><div class="kv"><span title="Light per 1,000 km²">Brightness</span><b>${g.d[m] == null ? "no data" : Math.round(g.d[m]).toLocaleString()}</b></div><div class="kv"><span>vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
             series = g.v; link = opts.linkFor ? opts.linkFor(g.c) : "";
-        } else if (selectedCountry && !(focus && selectedCountry === focus)) {   // on a country page the headline above already says this
+        } else if (selectedCountry && !(focus && selectedCountry === focus) && !compactUI()) {   // on a country page the headline above already says this
             const s = sums[selectedCountry], y = ratio(s, m);
-            html = `<h4>${cap(selectedCountry)}</h4><p>${(byCountry[selectedCountry] || []).length} governorates</p><div class="kv"><span>Brightness vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
+            html = `${CLOSE_X}<h4>${cap(selectedCountry)}</h4><p>${(byCountry[selectedCountry] || []).length} governorates</p><div class="kv"><span>Brightness vs a year ago</span><b class="${y == null ? "" : y >= 0 ? "up" : "down"}">${pct(y)}</b></div>`;
             series = s; link = opts.linkFor && !focus ? opts.linkFor(selectedCountry) : "";
         }
         if (html) {
@@ -465,7 +475,7 @@ function mount(root, opts) {
         else loadDistricts(ci.country);
         const mi = ci.mi, yo = ci.yoy, sn = ci.since, f1 = v => v == null ? "n/a" : v < 10 ? v.toFixed(2) : v.toFixed(1);
         info.hidden = false;
-        info.innerHTML = `<h4>${dname || "This area"}</h4><p>${cap(ci.country)} · about ${Math.round(ci.R * 1.5)} km across</p>
+        info.innerHTML = `${CLOSE_X}<h4>${dname || "This area"}</h4><p>${cap(ci.country)} · about ${Math.round(ci.R * 1.5)} km across</p>
             <div class="kv"><span title="Average radiance, nW/cm²/sr">Brightness</span><b>${f1(ci.v)}</b></div>
             <div class="kv"><span>vs a year ago</span><b class="${yo == null ? "" : yo >= 0 ? "up" : "down"}">${pct(yo)}</b></div>
             <div class="kv"><span>${ci.baselineLabel}</span><b class="${sn == null ? "" : sn >= 0 ? "up" : "down"}">${pct(sn)}</b></div>
@@ -506,7 +516,7 @@ function mount(root, opts) {
     const zchk = $h("[data-zones]");
     if (zchk) zchk.addEventListener("change", () => { zoneGroup.visible = zchk.checked; dirty = true; });
     function selectCountry(c) {
-        selectedCountry = c || focus; selectedGov = null; selectedHex = null; placeRing(null); setTimeout(updateGovLabels, 0);
+        selectedCountry = c || focus; selectedGov = null; selectedHex = null; infoDismissed = false; placeRing(null); setTimeout(updateGovLabels, 0);
         if (root.parentElement) root.parentElement.classList.toggle('is-focused', !!c);
         hud.querySelectorAll("[data-fly]").forEach(b => b.classList.toggle("active", b.dataset.fly === (c || "")));
         flyTo(c ? [c] : ORDER); targets(); lodAt = 0; updatePlaces();
@@ -521,7 +531,7 @@ function mount(root, opts) {
         sanaa: [44.21, 15.36, "yemen", 2.0], aden: [45.03, 12.8, "yemen", 2.0], tehran: [51.39, 35.69, "iran", 2.8], mashhad: [59.6, 36.3, "iran", 2.3] };
     function flyToPlace(k) {
         const pl = PLACES[k]; if (!pl) return;
-        selectedCountry = pl[2]; selectedGov = null; selectedHex = null; placeRing(null); targets();
+        selectedCountry = pl[2]; selectedGov = null; selectedHex = null; infoDismissed = false; placeRing(null); targets();
         if (root.parentElement) root.parentElement.classList.add('is-focused');
         const [x, y] = P(pl[0], pl[1]), target = new THREE.Vector3(x, 0.15, -y), dir = TOP.clone();
         tween = { t0: performance.now(), dur: 2000, fp: camera.position.clone(), ft: controls.target.clone(), tp: target.clone().add(dir.multiplyScalar(pl[3])), tt: target };
@@ -572,20 +582,27 @@ function mount(root, opts) {
         dirty = true;
     });
     renderer.domElement.addEventListener("pointerleave", () => { tip.style.opacity = 0; hover = null; hoverHex = null; placeRing(selectedHex); dirty = true; });
-    let downAt = null;
-    renderer.domElement.addEventListener("pointerdown", ev => { downAt = [ev.clientX, ev.clientY]; interacted = true; controls.autoRotate = false; tween = null; });
+    let downAt = null, activePtrs = 0, multiTouch = false;
+    renderer.domElement.addEventListener("pointerdown", ev => { activePtrs++; if (activePtrs > 1) multiTouch = true; downAt = [ev.clientX, ev.clientY]; interacted = true; controls.autoRotate = false; tween = null; });
+    renderer.domElement.addEventListener("pointercancel", () => { activePtrs = Math.max(0, activePtrs - 1); if (!activePtrs) { multiTouch = false; downAt = null; } });
     renderer.domElement.addEventListener("pointerup", ev => {
-        if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 5) return;
-        const h = pick(ev); if (!h) return;
+        activePtrs = Math.max(0, activePtrs - 1); const wasMulti = multiTouch; if (!activePtrs) multiTouch = false;
+        if (wasMulti || !downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 5) return;      // only a plain tap selects: never at the end of a drag, pinch or pan
+        const h = pick(ev);
+        if (!h) { if (infoOpen() || selectedGov || selectedHex) dismissInfo(); return; }                        // tap on empty map / sea closes the card
         if (h.hex) {
+            if (selectedHex && selectedHex.tile === h.hex.tile && selectedHex.i === h.hex.i && !infoDismissed) { dismissInfo(); return; }
             const c = h.hex.tile.c; if (!focus && selectedCountry !== c) selectCountry(c);
-            selectedHex = h.hex; selectedGov = null; selectedCountry = c; placeRing(selectedHex); loadDistricts(c); updateHUD(); dirty = true; return;
+            infoDismissed = false; selectedHex = h.hex; selectedGov = null; selectedCountry = c; placeRing(selectedHex); loadDistricts(c); updateHUD(); dirty = true; return;
         }
         if (h.obj.userData.zone) { if (opts.onZone) opts.onZone(h.obj.userData.zone); return; }
         const g = h.obj.userData.gov;
+        if (selectedGov === g && !infoDismissed) { dismissInfo(); return; }                                         // same region again closes it
         if (!focus && selectedCountry !== g.c) { selectCountry(g.c); }
-        selectedGov = g; selectedHex = null; placeRing(null); selectedCountry = g.c; updateHUD(); dirty = true;
+        infoDismissed = false; selectedGov = g; selectedHex = null; placeRing(null); selectedCountry = g.c; updateHUD(); dirty = true;
     });
+    info.addEventListener("click", e => { if (e.target.closest(".scape__info-x")) dismissInfo(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && (infoOpen() || selectedGov || selectedHex)) dismissInfo(); });
 
     // ---------- view offset (keeps the subject clear of the title and the HUD) ----------
     const vo = { x: 0, y: 0, tx: 0, ty: 0 };

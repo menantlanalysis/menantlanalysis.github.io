@@ -607,3 +607,17 @@ details.data-note p { margin: 0.6rem 0 0; padding: 0.6rem 0.9rem; border-left: 2
 .scape--engaged .scape__stage canvas { outline: 2px solid rgba(255,179,71,0.75); outline-offset: -2px; }
 .scape__explore-hint { position: absolute; right: 14px; bottom: 52px; font-size: 0.62rem; color: var(--color-text-muted); text-shadow: 0 1px 4px #000; pointer-events: none; transition: opacity 0.5s; z-index: 4; }
 .scape__explore-hint.gone { opacity: 0; }
+
+/* info card: close button (40px tap target) */
+.scape__info-x { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--color-text-secondary); font-size: 1.6rem; line-height: 1; cursor: pointer; border-radius: 10px; z-index: 1; }
+.scape__info-x:hover, .scape__info-x:focus-visible { color: #fff; background: rgba(255,255,255,0.08); }
+.scape__info h4 { padding-right: 34px; }
+@media (max-width: 768px) {
+    /* phones: a compact card docked at the bottom-left of the 3D area; the Explore 3D pill keeps the bottom-right corner */
+    .scape__info { align-self: end; justify-self: start; margin: 0 0 12px 10px; width: calc(100% - 142px); max-width: 320px; padding: 0.5rem 0.65rem 0.55rem; border-radius: 12px; }
+    .scape__info h4 { font-size: 0.9rem; line-height: 1.2; }
+    .scape__info p { margin: 1px 0 4px; font-size: 0.7rem; }
+    .scape__info .kv { font-size: 0.72rem; padding: 1px 0; }
+    .scape__info .scape__open { margin-top: 4px; font-size: 0.74rem; }
+    .scape__info-x { top: 0; right: 0; }
+}

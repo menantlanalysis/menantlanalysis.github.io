@@ -3,8 +3,8 @@
    Figures come from stae.tiles (same series as the 3D explorer).
    ============================================================ */
 document.addEventListener("DOMContentLoaded", async () => {
-    const COUNTRY_ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
-    const cap = c => c[0].toUpperCase() + c.slice(1);
+    const COUNTRY_ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan", "turkey", "saudi_arabia"];
+    const cap = c => c.split("_").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
 
     const masthead = document.getElementById("masthead");
     window.addEventListener("scroll", () => masthead.classList.toggle("scrolled", window.scrollY > 10), { passive: true });

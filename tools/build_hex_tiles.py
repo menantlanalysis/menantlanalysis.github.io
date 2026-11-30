@@ -334,7 +334,7 @@ def build_districts(c, a, src, months, idx, V, A):
     """ADM2 polygons (geoBoundaries) -> pixel->district assignment, monthly series, table JSON."""
     import geopandas as gpd
     from shapely import contains_xy
-    iso = a.iso or {'syria': 'SYR', 'lebanon': 'LBN', 'yemen': 'YEM', 'libya': 'LBY', 'iran': 'IRN', 'egypt': 'EGY', 'iraq': 'IRQ', 'jordan': 'JOR', 'sudan': 'SDN'}[c]
+    iso = a.iso or {'syria': 'SYR', 'lebanon': 'LBN', 'yemen': 'YEM', 'libya': 'LBY', 'iran': 'IRN', 'egypt': 'EGY', 'iraq': 'IRQ', 'jordan': 'JOR', 'sudan': 'SDN', 'turkey': 'TUR', 'saudi_arabia': 'SAU'}[c]
     gdf = gpd.read_file(f'{a.geob}/{iso}-ADM2.geojson')
     gov = load_gov(c)
     lon, lat = src.pixels(); n_px = len(lon)

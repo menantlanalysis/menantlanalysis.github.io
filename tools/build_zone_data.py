@@ -18,8 +18,8 @@ import numpy as np, pandas as pd
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 
-C = ['syria', 'lebanon', 'jordan', 'iraq', 'egypt', 'sudan', 'libya', 'yemen', 'iran']
-NAMES = {c: c.capitalize() for c in C}
+C = ['syria', 'lebanon', 'jordan', 'iraq', 'egypt', 'sudan', 'libya', 'yemen', 'iran', 'turkey', 'saudi_arabia']
+NAMES = {c: c.replace('_', ' ').title() for c in C}
 ap = argparse.ArgumentParser()
 ap.add_argument('--src', default='/workspace/iz_flares')
 ap.add_argument('--site', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))

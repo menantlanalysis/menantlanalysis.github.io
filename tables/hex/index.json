@@ -69,6 +69,16 @@
     "2026-07"
    ]
   },
+  "saudi_arabia": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6
+   ],
+   "gaps": []
+  },
   "sudan": {
    "status": "final",
    "first": "2020-01",
@@ -88,6 +98,16 @@
     5,
     6,
     7
+   ],
+   "gaps": []
+  },
+  "turkey": {
+   "status": "final",
+   "first": "2020-01",
+   "last": "2026-10",
+   "levels": [
+    5,
+    6
    ],
    "gaps": []
   },

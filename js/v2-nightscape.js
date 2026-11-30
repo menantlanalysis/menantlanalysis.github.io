@@ -14,11 +14,11 @@ import { HexLayer } from "./v2-hexlayer.js";
 
 window.stae = window.stae || {};
 
-const ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
+const ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan", "turkey", "saudi_arabia"];
 const MAGMA = ["#2a1a5e", "#5b1a86", "#b73779", "#fc8961", "#fdf3c4"].map(c => new THREE.Color(c));
 const UP = new THREE.Color("#22d3ff"), DOWN = new THREE.Color("#ff6a1f"), NEUTRAL = new THREE.Color("#3b4670");
 const AMBER = new THREE.Color("#ffb347");
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const cap = s => s.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthLabel = m => { const [y, mo] = m.split("-"); return `${MON[+mo - 1]} ${y}`; };
 const clamp01 = x => Math.max(0, Math.min(1, x));
@@ -148,7 +148,7 @@ function mount(root, opts) {
         const gs = byCountry[c]; if (!gs) continue;
         const cx = gs.reduce((s, g) => s + g.lon, 0) / gs.length, cy = gs.reduce((s, g) => s + g.lat, 0) / gs.length;
         const off = { lebanon: [-4.5, -1.5], syria: [2, 2.2], egypt: [0, -1.5], jordan: [0.5, -1.2], iraq: [0.5, 0.8] }[c] || [0, 0];
-        const [x, y] = P(cx, cy); const s = labelSprite(c, c === "lebanon" || c === "jordan" ? 20 : 28); s.position.set(x + off[0], 0.3, -y - off[1]); scene.add(s); labels[c] = s;
+        const [x, y] = P(cx, cy); const s = labelSprite(cap(c), c === "lebanon" || c === "jordan" ? 20 : 28); s.position.set(x + off[0], 0.3, -y - off[1]); scene.add(s); labels[c] = s;
     }
 
     // ---------- industrial areas layer ----------
@@ -339,7 +339,7 @@ function mount(root, opts) {
                 </div>
             </div>
         </div>
-        <div class="scape__places" hidden role="group" aria-label="Close-ups"><span>Zoom to</span>${[["damascus", "syria", "Damascus"], ["aleppo", "syria", "Aleppo"], ["beirut", "lebanon", "Beirut"], ["amman", "jordan", "Amman"], ["baghdad", "iraq", "Baghdad"], ["basra", "iraq", "Basra"], ["cairo", "egypt", "Cairo"], ["alexandria", "egypt", "Alexandria"], ["khartoum", "sudan", "Khartoum"], ["tripoli", "libya", "Tripoli"], ["benghazi", "libya", "Benghazi"], ["sanaa", "yemen", "Sana'a"], ["aden", "yemen", "Aden"], ["tehran", "iran", "Tehran"], ["mashhad", "iran", "Mashhad"]].map(([k, c, n]) => `<button data-place="${k}" data-country="${c}">${n}</button>`).join("")}</div>
+        <div class="scape__places" hidden role="group" aria-label="Close-ups"><span>Zoom to</span>${[["damascus", "syria", "Damascus"], ["aleppo", "syria", "Aleppo"], ["beirut", "lebanon", "Beirut"], ["amman", "jordan", "Amman"], ["baghdad", "iraq", "Baghdad"], ["basra", "iraq", "Basra"], ["cairo", "egypt", "Cairo"], ["alexandria", "egypt", "Alexandria"], ["khartoum", "sudan", "Khartoum"], ["tripoli", "libya", "Tripoli"], ["benghazi", "libya", "Benghazi"], ["sanaa", "yemen", "Sana'a"], ["aden", "yemen", "Aden"], ["tehran", "iran", "Tehran"], ["mashhad", "iran", "Mashhad"], ["istanbul", "turkey", "Istanbul"], ["ankara", "turkey", "Ankara"], ["riyadh", "saudi_arabia", "Riyadh"], ["jeddah", "saudi_arabia", "Jeddah"], ["dammam", "saudi_arabia", "Dammam"]].map(([k, c, n]) => `<button data-place="${k}" data-country="${c}">${n}</button>`).join("")}</div>
         <div class="scape__note" hidden></div>
         ${focus ? "" : `<div class="scape__chips" role="group" aria-label="Fly to"><button data-fly="" class="active">Whole region</button>${ORDER.map(c => `<button data-fly="${c}">${cap(c)}</button>`).join("")}</div>`}
         <div class="scape__info" hidden></div>
@@ -538,7 +538,8 @@ function mount(root, opts) {
     const PLACES = { damascus: [36.292, 33.513, "syria", 2.1], aleppo: [37.16, 36.2, "syria", 2.3], beirut: [35.502, 33.894, "lebanon", 1.8],
         amman: [35.93, 31.95, "jordan", 2.2], baghdad: [44.37, 33.31, "iraq", 2.6], basra: [47.78, 30.51, "iraq", 2.3], cairo: [31.24, 30.05, "egypt", 2.8],
         alexandria: [29.92, 31.2, "egypt", 2.3], khartoum: [32.53, 15.58, "sudan", 2.6], tripoli: [13.19, 32.88, "libya", 2.2], benghazi: [20.07, 32.11, "libya", 2.0],
-        sanaa: [44.21, 15.36, "yemen", 2.0], aden: [45.03, 12.8, "yemen", 2.0], tehran: [51.39, 35.69, "iran", 2.8], mashhad: [59.6, 36.3, "iran", 2.3] };
+        sanaa: [44.21, 15.36, "yemen", 2.0], aden: [45.03, 12.8, "yemen", 2.0], tehran: [51.39, 35.69, "iran", 2.8], mashhad: [59.6, 36.3, "iran", 2.3],
+        istanbul: [28.98, 41.04, "turkey", 2.8], ankara: [32.85, 39.93, "turkey", 2.4], riyadh: [46.72, 24.71, "saudi_arabia", 2.8], jeddah: [39.19, 21.54, "saudi_arabia", 2.5], dammam: [50.1, 26.4, "saudi_arabia", 2.4] };
     function flyToPlace(k) {
         const pl = PLACES[k]; if (!pl) return;
         selectedCountry = pl[2]; selectedGov = null; selectedHex = null; infoDismissed = false; cardCountry = null; placeRing(null); targets();

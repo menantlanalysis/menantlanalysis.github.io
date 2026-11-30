@@ -7,7 +7,7 @@ window.stae = window.stae || {};
 
 stae.zones = (() => {
     const BASE = (stae.data && stae.data.API_BASE_URL) || "";
-    const COUNTRIES = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
+    const COUNTRIES = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan", "turkey", "saudi_arabia"];
     const TYPE_LABEL = {
         industrial_city: "Industrial city",
         industrial_estate: "Industrial estate",
@@ -23,7 +23,7 @@ stae.zones = (() => {
     const _cache = {};
     const state = { showZones: true, showFlares: false };
 
-    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const cap = s => s.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
     const typeLabel = t => TYPE_LABEL[t] || t;
 
     function getJSON(path) {

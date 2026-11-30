@@ -5,7 +5,7 @@ window.stae = window.stae || {};
 
 stae.map = (() => {
 
-    const COUNTRY_KEYS = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
+    const COUNTRY_KEYS = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan", "turkey", "saudi_arabia"];
 
     /**
      * Render the MENA region map on the landing page.
@@ -34,7 +34,7 @@ stae.map = (() => {
 
             const locations = geojson.features.map(f => f.properties.name);
             const zValues = locations.map(() => 1);
-            const label = key.charAt(0).toUpperCase() + key.slice(1);
+            const label = key.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
             const hoverTexts = locations.map(name => `<b>${label}</b><br>${name}`);
 
             const fillColor = "rgba(98, 150, 230, 0.30)";

@@ -10,7 +10,7 @@ import numpy as np, pandas as pd
 from shapely.geometry import shape, mapping
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-C = ['syria', 'lebanon', 'jordan', 'iraq', 'egypt', 'sudan', 'libya', 'yemen', 'iran']
+C = ['syria', 'lebanon', 'jordan', 'iraq', 'egypt', 'sudan', 'libya', 'yemen', 'iran', 'turkey', 'saudi_arabia']
 cfg = json.load(open(f'{SITE}/config.json'))
 san = lambda n: n.replace('/', '_').replace(' ', '_').strip().lower()
 rnd = lambda x: round(float(x), 3)

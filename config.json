@@ -1237,6 +1237,398 @@
       },
       "method": "bgsub_v1",
       "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+    },
+    "turkey": {
+      "displayName": "Turkey",
+      "map": "maps/turkey.json",
+      "method": "bgsub_v1",
+      "municipalities": {
+        "adana": {
+          "csv": "tables/turkey/adana/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ad\u0131yaman": {
+          "csv": "tables/turkey/ad\u0131yaman/data.csv",
+          "method": "bgsub_v1"
+        },
+        "afyonkarahisar": {
+          "csv": "tables/turkey/afyonkarahisar/data.csv",
+          "method": "bgsub_v1"
+        },
+        "a\u011fr\u0131": {
+          "csv": "tables/turkey/a\u011fr\u0131/data.csv",
+          "method": "bgsub_v1"
+        },
+        "amasya": {
+          "csv": "tables/turkey/amasya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "antalya": {
+          "csv": "tables/turkey/antalya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "artvin": {
+          "csv": "tables/turkey/artvin/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ayd\u0131n": {
+          "csv": "tables/turkey/ayd\u0131n/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bal\u0131kesir": {
+          "csv": "tables/turkey/bal\u0131kesir/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ankara": {
+          "csv": "tables/turkey/ankara/data.csv",
+          "method": "bgsub_v1"
+        },
+        "aksaray": {
+          "csv": "tables/turkey/aksaray/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ardahan": {
+          "csv": "tables/turkey/ardahan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bart\u0131n": {
+          "csv": "tables/turkey/bart\u0131n/data.csv",
+          "method": "bgsub_v1"
+        },
+        "batman": {
+          "csv": "tables/turkey/batman/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bayburt": {
+          "csv": "tables/turkey/bayburt/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bilecik": {
+          "csv": "tables/turkey/bilecik/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bing\u00f6l": {
+          "csv": "tables/turkey/bing\u00f6l/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bitlis": {
+          "csv": "tables/turkey/bitlis/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bolu": {
+          "csv": "tables/turkey/bolu/data.csv",
+          "method": "bgsub_v1"
+        },
+        "burdur": {
+          "csv": "tables/turkey/burdur/data.csv",
+          "method": "bgsub_v1"
+        },
+        "bursa": {
+          "csv": "tables/turkey/bursa/data.csv",
+          "method": "bgsub_v1"
+        },
+        "\u00e7anakkale": {
+          "csv": "tables/turkey/\u00e7anakkale/data.csv",
+          "method": "bgsub_v1"
+        },
+        "\u00e7ank\u0131r\u0131": {
+          "csv": "tables/turkey/\u00e7ank\u0131r\u0131/data.csv",
+          "method": "bgsub_v1"
+        },
+        "\u00e7orum": {
+          "csv": "tables/turkey/\u00e7orum/data.csv",
+          "method": "bgsub_v1"
+        },
+        "denizli": {
+          "csv": "tables/turkey/denizli/data.csv",
+          "method": "bgsub_v1"
+        },
+        "diyarbak\u0131r": {
+          "csv": "tables/turkey/diyarbak\u0131r/data.csv",
+          "method": "bgsub_v1"
+        },
+        "d\u00fczce": {
+          "csv": "tables/turkey/d\u00fczce/data.csv",
+          "method": "bgsub_v1"
+        },
+        "edirne": {
+          "csv": "tables/turkey/edirne/data.csv",
+          "method": "bgsub_v1"
+        },
+        "elaz\u0131\u011f": {
+          "csv": "tables/turkey/elaz\u0131\u011f/data.csv",
+          "method": "bgsub_v1"
+        },
+        "erzincan": {
+          "csv": "tables/turkey/erzincan/data.csv",
+          "method": "bgsub_v1"
+        },
+        "erzurum": {
+          "csv": "tables/turkey/erzurum/data.csv",
+          "method": "bgsub_v1"
+        },
+        "eski\u015fehir": {
+          "csv": "tables/turkey/eski\u015fehir/data.csv",
+          "method": "bgsub_v1"
+        },
+        "gaziantep": {
+          "csv": "tables/turkey/gaziantep/data.csv",
+          "method": "bgsub_v1"
+        },
+        "giresun": {
+          "csv": "tables/turkey/giresun/data.csv",
+          "method": "bgsub_v1"
+        },
+        "g\u00fcm\u00fc\u015fhane": {
+          "csv": "tables/turkey/g\u00fcm\u00fc\u015fhane/data.csv",
+          "method": "bgsub_v1"
+        },
+        "hakk\u00e2ri": {
+          "csv": "tables/turkey/hakk\u00e2ri/data.csv",
+          "method": "bgsub_v1"
+        },
+        "hatay": {
+          "csv": "tables/turkey/hatay/data.csv",
+          "method": "bgsub_v1"
+        },
+        "i\u011fd\u0131r": {
+          "csv": "tables/turkey/i\u011fd\u0131r/data.csv",
+          "method": "bgsub_v1"
+        },
+        "isparta": {
+          "csv": "tables/turkey/isparta/data.csv",
+          "method": "bgsub_v1"
+        },
+        "i\u0307stanbul": {
+          "csv": "tables/turkey/i\u0307stanbul/data.csv",
+          "method": "bgsub_v1"
+        },
+        "i\u0307zmir": {
+          "csv": "tables/turkey/i\u0307zmir/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kahramanmara\u015f": {
+          "csv": "tables/turkey/kahramanmara\u015f/data.csv",
+          "method": "bgsub_v1"
+        },
+        "karab\u00fck": {
+          "csv": "tables/turkey/karab\u00fck/data.csv",
+          "method": "bgsub_v1"
+        },
+        "karaman": {
+          "csv": "tables/turkey/karaman/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kars": {
+          "csv": "tables/turkey/kars/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kastamonu": {
+          "csv": "tables/turkey/kastamonu/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kayseri": {
+          "csv": "tables/turkey/kayseri/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kilis": {
+          "csv": "tables/turkey/kilis/data.csv",
+          "method": "bgsub_v1"
+        },
+        "k\u0131r\u0131kkale": {
+          "csv": "tables/turkey/k\u0131r\u0131kkale/data.csv",
+          "method": "bgsub_v1"
+        },
+        "k\u0131rklareli": {
+          "csv": "tables/turkey/k\u0131rklareli/data.csv",
+          "method": "bgsub_v1"
+        },
+        "k\u0131r\u015fehir": {
+          "csv": "tables/turkey/k\u0131r\u015fehir/data.csv",
+          "method": "bgsub_v1"
+        },
+        "kocaeli": {
+          "csv": "tables/turkey/kocaeli/data.csv",
+          "method": "bgsub_v1"
+        },
+        "konya": {
+          "csv": "tables/turkey/konya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "k\u00fctahya": {
+          "csv": "tables/turkey/k\u00fctahya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "malatya": {
+          "csv": "tables/turkey/malatya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "manisa": {
+          "csv": "tables/turkey/manisa/data.csv",
+          "method": "bgsub_v1"
+        },
+        "mardin": {
+          "csv": "tables/turkey/mardin/data.csv",
+          "method": "bgsub_v1"
+        },
+        "mersin": {
+          "csv": "tables/turkey/mersin/data.csv",
+          "method": "bgsub_v1"
+        },
+        "mu\u011fla": {
+          "csv": "tables/turkey/mu\u011fla/data.csv",
+          "method": "bgsub_v1"
+        },
+        "mu\u015f": {
+          "csv": "tables/turkey/mu\u015f/data.csv",
+          "method": "bgsub_v1"
+        },
+        "nev\u015fehir": {
+          "csv": "tables/turkey/nev\u015fehir/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ni\u011fde": {
+          "csv": "tables/turkey/ni\u011fde/data.csv",
+          "method": "bgsub_v1"
+        },
+        "ordu": {
+          "csv": "tables/turkey/ordu/data.csv",
+          "method": "bgsub_v1"
+        },
+        "osmaniye": {
+          "csv": "tables/turkey/osmaniye/data.csv",
+          "method": "bgsub_v1"
+        },
+        "rize": {
+          "csv": "tables/turkey/rize/data.csv",
+          "method": "bgsub_v1"
+        },
+        "sakarya": {
+          "csv": "tables/turkey/sakarya/data.csv",
+          "method": "bgsub_v1"
+        },
+        "samsun": {
+          "csv": "tables/turkey/samsun/data.csv",
+          "method": "bgsub_v1"
+        },
+        "siirt": {
+          "csv": "tables/turkey/siirt/data.csv",
+          "method": "bgsub_v1"
+        },
+        "sinop": {
+          "csv": "tables/turkey/sinop/data.csv",
+          "method": "bgsub_v1"
+        },
+        "sivas": {
+          "csv": "tables/turkey/sivas/data.csv",
+          "method": "bgsub_v1"
+        },
+        "tekirda\u011f": {
+          "csv": "tables/turkey/tekirda\u011f/data.csv",
+          "method": "bgsub_v1"
+        },
+        "tokat": {
+          "csv": "tables/turkey/tokat/data.csv",
+          "method": "bgsub_v1"
+        },
+        "trabzon": {
+          "csv": "tables/turkey/trabzon/data.csv",
+          "method": "bgsub_v1"
+        },
+        "tunceli": {
+          "csv": "tables/turkey/tunceli/data.csv",
+          "method": "bgsub_v1"
+        },
+        "u\u015fak": {
+          "csv": "tables/turkey/u\u015fak/data.csv",
+          "method": "bgsub_v1"
+        },
+        "van": {
+          "csv": "tables/turkey/van/data.csv",
+          "method": "bgsub_v1"
+        },
+        "yalova": {
+          "csv": "tables/turkey/yalova/data.csv",
+          "method": "bgsub_v1"
+        },
+        "yozgat": {
+          "csv": "tables/turkey/yozgat/data.csv",
+          "method": "bgsub_v1"
+        },
+        "zonguldak": {
+          "csv": "tables/turkey/zonguldak/data.csv",
+          "method": "bgsub_v1"
+        },
+        "\u015f\u0131rnak": {
+          "csv": "tables/turkey/\u015f\u0131rnak/data.csv",
+          "method": "bgsub_v1"
+        },
+        "\u015fanl\u0131urfa": {
+          "csv": "tables/turkey/\u015fanl\u0131urfa/data.csv",
+          "method": "bgsub_v1"
+        }
+      },
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the province's pixels are cloud-free."
+    },
+    "saudi_arabia": {
+      "displayName": "Saudi Arabia",
+      "map": "maps/saudi_arabia.json",
+      "method": "bgsub_v1",
+      "municipalities": {
+        "eastern_region": {
+          "csv": "tables/saudi_arabia/eastern_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "najran_region": {
+          "csv": "tables/saudi_arabia/najran_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "northern_borders_region": {
+          "csv": "tables/saudi_arabia/northern_borders_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "hayel_region": {
+          "csv": "tables/saudi_arabia/hayel_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "riyadh_region": {
+          "csv": "tables/saudi_arabia/riyadh_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "'asir_region": {
+          "csv": "tables/saudi_arabia/'asir_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "makkah_region": {
+          "csv": "tables/saudi_arabia/makkah_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "tabuk_region": {
+          "csv": "tables/saudi_arabia/tabuk_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al_madinah_region": {
+          "csv": "tables/saudi_arabia/al_madinah_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al-qassim_region": {
+          "csv": "tables/saudi_arabia/al-qassim_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al_bahah_region": {
+          "csv": "tables/saudi_arabia/al_bahah_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "jazan_region": {
+          "csv": "tables/saudi_arabia/jazan_region/data.csv",
+          "method": "bgsub_v1"
+        },
+        "al_jawf_region": {
+          "csv": "tables/saudi_arabia/al_jawf_region/data.csv",
+          "method": "bgsub_v1"
+        }
+      },
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the region's pixels are cloud-free."
     }
   },
   "last_run_date": "2026-11-28",

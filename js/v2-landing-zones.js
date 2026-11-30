@@ -2,7 +2,7 @@
    Overview page: "Breaking Down the Light" + "Industrial Areas"
    ============================================================ */
 (function () {
-    const ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan"];
+    const ORDER = ["syria", "lebanon", "yemen", "libya", "iran", "egypt", "iraq", "jordan", "sudan", "turkey", "saudi_arabia"];
     const FONT = { family: "Inter, Arial, sans-serif", size: 13, color: "#c7cee3" };
 
     function renderBreakdown(idx) {

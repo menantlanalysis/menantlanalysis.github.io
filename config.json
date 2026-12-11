@@ -141,7 +141,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP."
     },
     "lebanon": {
       "displayName": "Lebanon",
@@ -218,7 +218,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP."
     },
     "jordan": {
       "displayName": "Jordan",
@@ -274,7 +274,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
     },
     "iraq": {
       "displayName": "Iraq",
@@ -354,7 +354,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
     },
     "egypt": {
       "displayName": "Egypt",
@@ -562,7 +562,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP."
     },
     "sudan": {
       "displayName": "Sudan",
@@ -825,7 +825,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Libya, July 2026: source tiles missing; left as a gap."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP. Libya, July 2026: source tiles missing; left as a gap."
     },
     "yemen": {
       "displayName": "Yemen",
@@ -1008,7 +1008,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP."
     },
     "iran": {
       "displayName": "Iran",
@@ -1236,7 +1236,7 @@
         }
       },
       "method": "bgsub_v1",
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP."
     },
     "turkey": {
       "displayName": "Turkey",
@@ -1568,7 +1568,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the province's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the province's pixels are cloud-free."
     },
     "saudi_arabia": {
       "displayName": "Saudi Arabia",
@@ -1628,9 +1628,14 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the region's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the region's pixels are cloud-free."
     }
   },
-  "last_run_date": "2026-11-28",
-  "data_through": "2026-10"
+  "last_run_date": "2026-12-11",
+  "data_through": "2026-11",
+  "lights3d_gaps": {
+    "sudan": [
+      "2026-11"
+    ]
+  }
 }

@@ -91,7 +91,8 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ],
  "levels": [
   {
@@ -99,21 +100,21 @@
    "R_km": 8.54,
    "cells": 149,
    "file": "r5.bin.gz",
-   "bytes": 21482
+   "bytes": 21701
   },
   {
    "res": 6,
    "R_km": 3.23,
    "cells": 671,
    "file": "r6.bin.gz",
-   "bytes": 93397
+   "bytes": 94555
   },
   {
    "res": 7,
    "R_km": 1.22,
    "cells": 1419,
    "file": "r7.bin.gz",
-   "bytes": 190871
+   "bytes": 193452
   }
  ],
  "quant": {
@@ -137,7 +138,7 @@
   "pop:uint32[n]",
   "district:uint16[n] (65535=none)"
  ],
- "source": "Flare-mask-v3 run, VNP46A1 Jan 2020 - Oct 2026",
+ "source": "Flare-mask-v3 run: Suomi NPP VNP46A1 Jan 2020 - Oct 2026; NOAA-20 VJ146A1 scaled to Suomi NPP, Nov 2026 - Nov 2026",
  "min_lit": 0.12,
  "gaps": [],
  "districts": "tables/yemen/districts.json",

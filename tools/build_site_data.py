@@ -32,7 +32,8 @@ cfg = json.load(open(f'{SITE}/config.json'))
 
 COMMON = ("Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), "
           "gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack "
-          "or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly.")
+          "or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Nov 2026, updated monthly. "
+          "From Nov 2026: NOAA-20 (VJ146A1), scaled to Suomi NPP.")
 last_pub = '0000'
 for c in OLD:
     for key, m in cfg['countries'][c]['municipalities'].items():

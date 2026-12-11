@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const c = idx.countries[country]; if (!c) return;
     const zones = idx.zones.filter(z => z.country === country);
     const [Y0, Y1] = idx.years, byId = Object.fromEntries(zones.map(z => [z.id, z]));
+    // last month of the YoY window, from idx.yoy_period ("Jan-Nov 2026 vs 2025"); used for the dotted mean lines
+    const LM_ABBR = (/^Jan-(\w{3})/.exec(idx.yoy_period || "") || [0, "Oct"])[1], LM = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(LM_ABBR) + 1 || 10;
+    const lmEnd = y => `${y}-${String(LM).padStart(2, "0")}-${new Date(y, LM, 0).getDate()}`;
     document.querySelectorAll(".y0").forEach(e => e.textContent = Y0); document.querySelectorAll(".y1").forEach(e => e.textContent = Y1);
     $("industrial").style.display = ""; $("flares").style.display = "";
     Z.fillPrelimNotices();
@@ -118,8 +121,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         const el = $("zd-chart"); el.innerHTML = "";
         const used = rows.filter(r => r.used_in_yoy === 1), unused = rows.filter(r => r.used_in_yoy !== 1);
         const meanOf = y => { const a = used.filter(r => String(r.date).startsWith(String(y)) && r.rad_per_px != null); return a.length ? a.reduce((s, r) => s + r.rad_per_px, 0) / a.length : null; };
-        // thin dotted lines at the two Jan-Oct means: they are what the % change in the boxes above is computed from
-        const shapes = []; [Y0, Y1].forEach((y, i) => { const m = meanOf(y); if (m != null) shapes.push({ type: "line", xref: "x", yref: "y", x0: `${y}-01-01`, x1: `${y}-10-31`, y0: m, y1: m, line: { color: i ? "rgba(46,230,166,0.55)" : "rgba(142,203,255,0.55)", width: 1.2, dash: "dot" } }); });
+        // thin dotted lines at the two Jan-LM means: they are what the % change in the boxes above is computed from
+        const shapes = []; [Y0, Y1].forEach((y, i) => { const m = meanOf(y); if (m != null) shapes.push({ type: "line", xref: "x", yref: "y", x0: `${y}-01-01`, x1: lmEnd(y), y0: m, y1: m, line: { color: i ? "rgba(46,230,166,0.55)" : "rgba(142,203,255,0.55)", width: 1.2, dash: "dot" } }); });
         // LOESS trend of the flare-free nights: precomputed by tools/pack_web_data.py (trend, trend_lo, trend_hi columns); smoothed here only if a CSV lacks them
         let tr = rows.map(r => r.trend == null ? null : r.trend), lo = rows.map(r => r.trend_lo == null ? null : r.trend_lo), hi = rows.map(r => r.trend_hi == null ? null : r.trend_hi);
         if (rows.length && !("trend" in rows[0]) && window.science) {
@@ -146,7 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             { x: rows.map(r => r.date), y: tr, mode: "lines", name: "LOESS trend (~5-month window)", connectgaps: false, line: { color: TREND, width: 3 }, hovertemplate: "%{x|%b %Y} trend: %{y:.1f} nW<extra></extra>" }
         ], { title: { text: `Light per pixel: ${z.name}`, font: { size: isMobile() ? 14 : 17 }, x: 0.5 }, font: FONT, height: 380, shapes, yaxis: Object.assign({ title: "nW per pixel", rangemode: "tozero" }, nAbove ? { range: [0, ytop] } : {}), xaxis: { type: "date" },
             margin: { l: 55, r: 10, t: 50, b: 70 }, legend: { orientation: "h", y: -0.2, x: 0.5, xanchor: "center", font: { size: 12 } },
-            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: isMobile() ? "dotted = Jan\u2013Oct mean" : `dotted = ${Y0}/${Y1} Jan\u2013Oct mean (basis of % change)`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
+            annotations: [{ xref: "paper", yref: "paper", x: 0, y: 1.0, text: isMobile() ? `dotted = Jan\u2013${LM_ABBR} mean` : `dotted = ${Y0}/${Y1} Jan\u2013${LM_ABBR} mean (basis of % change)`, showarrow: false, xanchor: "left", yanchor: "bottom", font: { size: 11, color: "#7581a0" } }] },
             { displayModeBar: false, responsive: true });
         // mini map
         const mm = $("zd-map"); mm.innerHTML = "";

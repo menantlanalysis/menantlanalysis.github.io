@@ -28,7 +28,7 @@ footer { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 6px; 
   <div class="kicker">Nighttime Lights Analysis · MENA</div>
   <h1>Methodology</h1>
   <p class="lede">How nightly satellite images become the light series, maps and industrial-zone charts on the site.</p>
-  <div class="meta"><b>Coverage:</b> 9 countries · <b>Period:</b> January 2020 – October 2026 · <b>Last update:</b> 28 November 2026 · <b>Updated:</b> monthly</div>
+  <div class="meta"><b>Coverage:</b> 9 countries · <b>Period:</b> January 2020 – November 2026 · <b>Last update:</b> 11 December 2026 · <b>Updated:</b> monthly</div>
 </header>
 
 <h2><span>1</span>What the site measures</h2>
@@ -48,11 +48,12 @@ footer { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 6px; 
 <tr><td>Iran</td><td class="n">31</td><td class="n">14</td><td>Yes</td></tr>
 <tr><td><b>Total</b></td><td class="n"><b>173</b></td><td class="n"><b>67</b></td><td></td></tr>
 </table>
-<p>The industrial-zone and flare analysis uses 697 nights (20 Jan 2020 – 14 Oct 2026).</p>
+<p>The industrial-zone and flare analysis uses 706 nights (20 Jan 2020 – 13 Nov 2026).</p>
 
 <h2><span>3</span>Source data</h2>
 <ul>
 <li><b>Product:</b> NASA <b>VNP46A1</b> (VIIRS/NPP Daily Gridded Day Night Band, Collection 5200), from LADSWEB. One image per night per tile.</li>
+<li><b>Satellite switch:</b> Suomi NPP stopped delivering on 2 Nov 2026. From November 2026 the series uses NOAA-20 <b>VJ146A1</b> (same grid, bands and processing), scaled to Suomi NPP per country using the nights both satellites observed in Nov 2025 – Oct 2026. Sudan's November is held back because its scaling is not yet stable.</li>
 <li><b>Resolution:</b> 15 arc-seconds (~500 m), MODIS sinusoidal tiles, HDF5.</li>
 <li><b>Bands:</b> at-sensor radiance <code>DNB_At_Sensor_Radiance</code> (nW/cm²/sr) and a cloud mask from <code>QF_Cloud_Mask</code>. Both are reprojected to latitude/longitude (EPSG:4326).</li>
 <li><b>Boundaries:</b> governorate polygons per country; districts from geoBoundaries gbOpen ADM2 (CC BY 3.0 IGO).</li>
@@ -105,8 +106,8 @@ luminosity = sum over lit pixels of (radiance − dark-sky floor), inside the po
 <ul>
 <li><b>Location:</b> each of the 67 zones starts from a documented anchor (industrial city, estate, refinery, port or free zone, with a public reference such as OpenStreetMap or Wikipedia). The outline is the OpenStreetMap <code>landuse=industrial</code> polygons within 3–6 km of the anchor (radius listed per zone).</li>
 <li><b>Per-pixel light:</b> flare-free light divided by the number of clear pixels, in nW per pixel, so half-cloudy nights compare with clear ones.</li>
-<li><b>2025 vs 2026:</b> the headline change compares mean per-pixel light for <b>January–October 2026 vs January–October 2025</b>, on nights at least half clear. Using the same ten months keeps seasons matched. The change is split (log points) into brighter lit pixels versus more area lit.</li>
-<li><b>Chart:</b> each night at least half clear is a faint orange dot (flares removed). The line is a <b>LOESS trend</b>: local-linear, tricube weights, <b>75-day half-width</b> (a ~5-month window), two robustness passes, with a <b>90% band</b> for the curve (not for single nights). With fewer than six nights in the window the curve is blank; where nights sit on one side of a gap it falls back to a local mean. For zones with flare pixels, nights <i>with</i> flares are hollow grey circles (some lie above the chart; the legend counts them). Dotted lines are the Jan–Oct 2025 and 2026 means behind the percentages.</li>
+<li><b>2025 vs 2026:</b> the headline change compares mean per-pixel light for <b>January–November 2026 vs January–November 2025</b>, on nights at least half clear. Using the same months keeps seasons matched. The change is split (log points) into brighter lit pixels versus more area lit.</li>
+<li><b>Chart:</b> each night at least half clear is a faint orange dot (flares removed). The line is a <b>LOESS trend</b>: local-linear, tricube weights, <b>75-day half-width</b> (a ~5-month window), two robustness passes, with a <b>90% band</b> for the curve (not for single nights). With fewer than six nights in the window the curve is blank; where nights sit on one side of a gap it falls back to a local mean. For zones with flare pixels, nights <i>with</i> flares are hollow grey circles (some lie above the chart; the legend counts them). Dotted lines are the Jan–Nov 2025 and 2026 means behind the percentages.</li>
 <li><b>Country context:</b> the build also stores nightly all-light and flare-free totals, industrial-land light and flare share per country.</li>
 </ul>
 <p>The trend is computed at each monthly update by the build tool, not in the browser.</p>
@@ -123,7 +124,7 @@ luminosity = sum over lit pixels of (radiance − dark-sky floor), inside the po
 <p>Chart bands mark dated events: wars and ceasefires, sanctions and policy changes, grid and fuel shocks, elections and handovers, disasters, currency moves, and Ramadan. Each country has 16–32 (plus a few local Syrian ones), listed in <code>events.json</code> and dated from published news and agency reports, through November 2026. They give context; they do not claim that an event caused a change in light.</p>
 
 <h2><span>11</span>Update cadence</h2>
-<p>Monthly. Each run (1) processes the new nights, (2) rebuilds governorate, district and 3D tile data, (3) rebuilds industrial-zone tables and the flare mask, (4) recomputes zone trends and compacts the data files, (5) publishes. Pages show the date of the last run. This release has data through <b>October 2026</b>.</p>
+<p>Monthly. Each run (1) processes the new nights, (2) rebuilds governorate, district and 3D tile data, (3) rebuilds industrial-zone tables and the flare mask, (4) recomputes zone trends and compacts the data files, (5) publishes. Pages show the date of the last run. This release has data through <b>November 2026</b>.</p>
 
 <h2><span>12</span>Limitations</h2>
 <ul>

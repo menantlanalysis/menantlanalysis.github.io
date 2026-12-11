@@ -45,6 +45,8 @@ out = {'schema_version': 1, 'status': 'final', 'unit': 'bgsub_v1 flare-free lumi
 # gap (null), never interpolated. Jul 2026: tiles h18v05/h18v06/h19v05/h19v06 are missing, so Libya has no night.
 # Months that only lack usable nights (e.g. Lebanon after the contamination filter) are interpolated as before.
 GAPS = {'libya': ['2026-07']}
+# Months held back for a country (e.g. Sudan, Nov 2026: NOAA-20 scaling unstable) are listed in config.json lights3d_gaps.
+for _c, _ms in cfg.get('lights3d_gaps', {}).items(): GAPS[_c] = sorted(set(GAPS.get(_c, [])) | set(_ms))
 gaps = {c: [pd.Timestamp(m + '-01') for m in GAPS.get(c, [])] for c in C}
 for c in C:
     have = set().union(*[set(s.dropna().index) for (cc, k), s in series.items() if cc == c])

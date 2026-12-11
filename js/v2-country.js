@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // --- Hero: data-through line and neutral figures (same series as the 3D explorer, the trend line and the stat boxes) ---
     let D = null, F = null;
     try {
-        D = await stae.tiles.load(); const T = stae.tiles; F = T.figures(D, countryKey);
+        D = await stae.tiles.load(); const T = stae.tiles; F = T.figures(D, countryKey, true);
         document.getElementById("hero-status").innerHTML = T.statusLine(D, config.last_run_date);
         if (F) {
             const set = (id, txt, cls) => { const e = document.getElementById(id); e.textContent = txt; if (cls !== undefined) e.className = cls; };

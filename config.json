@@ -646,7 +646,7 @@
           "method": "bgsub_v1"
         }
       },
-      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free."
+      "data_note": "Background-subtracted lit radiance (night's dark-sky floor removed; cloud-free pixels at least 1 nW above it), gas flares excluded (flare mask v3: within 2 km of a VIIRS Nightfire flare site, or 1 km of an OpenStreetMap flare stack or persistent hot spot). Monthly value = mean of the usable nights. Jan 2020 \u2013 Oct 2026, updated monthly. Boundaries: geoBoundaries gbOpen ADM1. A night counts when at least 80% of the governorate's pixels are cloud-free. Sudan, Nov 2026: held back while its NOAA-20 scaling is checked; left as a gap."
     },
     "libya": {
       "displayName": "Libya",

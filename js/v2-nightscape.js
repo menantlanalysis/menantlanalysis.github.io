@@ -458,7 +458,7 @@ function mount(root, opts) {
         setLegend();
         if (!hexReady.size) {
             const gl0 = visibleCountries().filter(c => isGap(c, Math.round(month)));
-            el.hidden = !gl0.length; if (gl0.length) el.innerHTML = `No satellite data for ${gl0.map(cap).join(", ")} in ${monthLabel(months[Math.round(month)])} (source tiles missing); left blank.`;
+            el.hidden = !gl0.length; if (gl0.length) el.innerHTML = `No published data for ${gl0.map(cap).join(", ")} in ${monthLabel(months[Math.round(month)])}; left blank (see the country notes).`;
             if (dn) dn.textContent = ""; return;
         }
         const list = [...hexReady], cov = hex.coverage(list[0]), fm = x => monthLabel(x);
@@ -467,7 +467,7 @@ function mount(root, opts) {
         if (dn) dn.textContent = `Neighbourhood detail: ~3 km cells (~1 km zoomed in), ${fm(cov[0])} – ${fm(cov[1])}.` + (others.length ? ` ${others.map(cap).join(", ")}: shown by governorate.` : "");
         const gl = visibleCountries().filter(c => isGap(c, Math.round(month)));
         el.hidden = !(gl.length || (fineOn() && !cv));
-        el.innerHTML = gl.length ? `No satellite data for ${gl.map(cap).join(", ")} in ${fm(months[Math.round(month)])} (source tiles missing); left blank.`
+        el.innerHTML = gl.length ? `No published data for ${gl.map(cap).join(", ")} in ${fm(months[Math.round(month)])}; left blank (see the country notes).`
             : `Neighbourhood detail: ${fm(cov[0])} – ${fm(cov[1])}. Other months show governorates.`;
     }
     const distCache = {}, distData = {};       // promise per country / loaded district table (null = none)

@@ -100,21 +100,21 @@
    "R_km": 8.54,
    "cells": 257,
    "file": "r5.bin.gz",
-   "bytes": 35698
+   "bytes": 35705
   },
   {
    "res": 6,
    "R_km": 3.23,
    "cells": 1315,
    "file": "r6.bin.gz",
-   "bytes": 177086
+   "bytes": 177093
   },
   {
    "res": 7,
    "R_km": 1.22,
    "cells": 6923,
    "file": "r7.bin.gz",
-   "bytes": 913768
+   "bytes": 913775
   }
  ],
  "quant": {

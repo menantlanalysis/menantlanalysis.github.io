@@ -100,14 +100,14 @@
    "R_km": 8.54,
    "cells": 1023,
    "file": "r5.bin.gz",
-   "bytes": 137064
+   "bytes": 137071
   },
   {
    "res": 6,
    "R_km": 3.23,
    "cells": 6009,
    "file": "r6.bin.gz",
-   "bytes": 807379
+   "bytes": 807386
   },
   {
    "res": 7,

@@ -17,18 +17,19 @@ window.stae = window.stae || {};
         });
         return cache;
     }
-    /** latest value, change vs the same month a year earlier, change vs the first 12 months (2020) */
-    function figures(D, c) {
+    /** latest value (lastAvailable: skip a trailing gap), change vs the same month a year earlier, change vs the first 12 months (2020) */
+    function figures(D, c, lastAvailable) {
         const s = D.series[c]; if (!s) return null;
-        const n = s.length - 1, base = s.slice(0, 12).reduce((a, b) => a + b, 0) / 12;
+        let n = s.length - 1; if (lastAvailable) while (n > 0 && s[n] == null) n--;   // a country page shows its own latest month when the newest is a gap
+        const base = s.slice(0, 12).reduce((a, b) => a + b, 0) / 12;
         return {
             latest: s[n], month: D.months[n], series: s,
             yoy: n >= 12 && s[n - 12] > 0 && s[n] != null ? s[n] / s[n - 12] - 1 : null,
-            since: base > 0 ? s[n] / base - 1 : null,
+            since: base > 0 && s[n] != null ? s[n] / base - 1 : null,
             sinceFrom: D.months[0].slice(0, 4)
         };
     }
-    const fmtVal = v => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e5 ? 0 : 1) + "K" : v.toFixed(0);
+    const fmtVal = v => v == null ? "–" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e5 ? 0 : 1) + "K" : v.toFixed(0);
     const fmtPct = v => v == null ? "–" : (v >= 0 ? "+" : "\u2212") + Math.abs(v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + "%";
     const cls = v => v == null ? "" : v >= 0 ? "up" : "down";
     function spark(s, w = 96, h = 24) {

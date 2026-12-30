@@ -37,7 +37,11 @@ allm = sorted(set().union(*[set(s.index) for s in series.values()]))
 # first month with data from (almost) all areas, last month present everywhere
 cnt = pd.Series({m: sum(m in s.index and not np.isnan(s[m]) for s in series.values()) for m in allm})
 ok = cnt[cnt >= 0.9 * len(series)].index
-months = [m for m in allm if ok.min() <= m <= ok.max()]
+last = ok.max()
+if cfg.get('data_through'):   # the published month stays on the axis even if < 90% of areas have a usable night (e.g. cloudy Dec 2026)
+    thru = pd.Timestamp(cfg['data_through'] + '-01')
+    if thru in allm: last = max(last, thru)
+months = [m for m in allm if ok.min() <= m <= last]
 # Jan 2020 is partial (starts 20 Jan): keep as is, flagged by first month label
 out = {'schema_version': 1, 'status': 'final', 'unit': 'bgsub_v1 flare-free luminosity (sum of lit radiance, flare mask v3), 3-month centred mean of the monthly mean of nightly values',
        'months': [m.strftime('%Y-%m') for m in months], 'countries': {}, 'gaps': {}}
